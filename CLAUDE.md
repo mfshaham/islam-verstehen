@@ -1,0 +1,34 @@
+# Anleitung für Claude (Projekt „Islam verstehen“)
+
+## Arbeitsweise
+- Antworten auf Deutsch, einfach und kurz. Claude übernimmt alles Technische.
+- Schritt für Schritt arbeiten, keine parallelen Agenten.
+- Bei „weiter“: den nächsten Punkt aus PLAN.md erledigen, testen, bauen, veröffentlichen, kurz berichten, PLAN.md nachführen.
+
+## Feste Regeln für den Inhalt
+- Nur authentische, geprüfte Angaben. Jede neue Koran- oder Hadith-Stelle vorher online prüfen (quran.com, sunnah.com, api.alquran.cloud). Nichts erfinden.
+- Spannend wie ein Roman, aber Spannung nur durch Aufbau (Einstieg mitten im Geschehen, Rückblende, Cliffhanger), nie durch neue Fakten. Zuschreibungen behalten („Ibn Ischaq erzählt“, „Die Ausleger sagen“).
+- Belege im Feld `f`: Ampel g = sicher, y = umstritten oder spätere Überlieferung, r = schwach.
+- Sunniten und Schiiten: nur Information, ausgewogen, beide Sichten fair.
+- Bilder: keine Menschen und keine Gesichter (Embleme sind SVG ohne Personen).
+
+## Aufbau
+- `app/inhalt.js`: alle Inhalte (window.INHALT: CH Kapitel, EMB Embleme, LEX, QZ, PERS, LIB, HAD, DE, DAY, FILMS, DIFF).
+- `app/index.html`: die App (Quelle).
+- `docs/`: gebaute Web-App, wird veröffentlicht. Nie von Hand ändern, immer neu bauen.
+- `tools/`: Werkzeuge. `arbeit/`: Rohtexte (roman/*.txt) und neue Kapitel (neu/*.json).
+
+## Werkzeuge (im Projektordner aufrufen)
+- `node tools/check.js`: Datenprüfung, muss „Keine Datenfehler“ melden.
+- `node tools/ch.js <id>`: Kapitel mit Absatznummern anzeigen.
+- `python3 tools/setstory.py <id> <datei>`: Kapiteltext ersetzen (Blöcke durch Leerzeilen; „## “ = Überschrift; „@@n“ = alten Absatz n behalten).
+- `python3 tools/setitems.py <json>`, `python3 tools/fix.py <json>`: kleine Änderungen.
+- `python3 tools/newch.py <meta.json>`: neues Kapitel einfügen.
+- `python3 tools/smoke.py`: alle Kapitel im Browser testen (Playwright).
+- Bauen: `python3 tools/standalone.py && python3 tools/pwa.py`
+
+## Veröffentlichen
+1. check.js und smoke.py ohne Fehler.
+2. Bauen, dann committen und pushen.
+3. Live über GitHub Pages (Ordner docs) und, falls verknüpft, Netlify (netlify.toml veröffentlicht docs).
+4. Falls in der Sitzung ein Claude-Artefakt „Islam verstehen“ verfügbar ist: app/index.html und app/inhalt.js dort ebenfalls aktualisieren.

@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islam verstehen</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Amiri&display=swap" rel="stylesheet">
+<style>
+/* VOICE ruhig, würdig, zum Lernen für Jugendliche
+   IDEA eine illuminierte Handschrift: jedes Kapitel ein Bogenfenster, Kästen mit doppelten Goldlinien wie Rahmen im Mushaf, Bogenkante unter dem Startbild
+   PICTURE die Bogenfenster (Nachthimmel, Mond, Dünen, Symbol); keine Menschen, keine Gesichter
+   COLOUR Smaragd (grüne Kuppel) führt, Steinweiß mit Grünstich als Grund, Gold nur für feine Linien und Sterne, je Teil ein tiefer Farbton
+   TYPE Reem Kufi (kufisch) für Überschriften, Literata zum Lesen, Amiri für Arabisch
+   LAYOUT Handy: Bild, Titel, Inhalt untereinander; Computer: Seitenleiste, Inhalt bis 980px */
+:root{color-scheme:light dark;--bg:#f1f3ef;--surf:#fff;--surf2:#e7ece6;--ink:#14231c;--mut:#55645c;--line:#d9e1da;--sun:#8f600f;--shi:#0b736f;--com:#8a6a2e;--acc:#1d6b4c;--onacc:#fff;--gold:#9c7116;--goldl:#cfa548;--band:#0f3a2a;--g:#1f9d55;--y:#e0a800;--r:#d23b3b;--card:var(--surf2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1511;--surf:#122019;--surf2:#1a2b23;--ink:#e9f0eb;--mut:#a2b3a8;--line:#25382e;--sun:#e5b65e;--shi:#4fd0c4;--com:#d8bf8a;--acc:#5fca9a;--onacc:#06150e;--gold:#e4c374;--goldl:#e4c374;--band:#0a2a1e}:root:not([data-theme=light]) [data-p]{--eb:color-mix(in srgb,var(--d1) 50%,#0b1511);--ei:#f6ecd6;--el:#fffaf0}}
+:root[data-theme=dark]{--bg:#0b1511;--surf:#122019;--surf2:#1a2b23;--ink:#e9f0eb;--mut:#a2b3a8;--line:#25382e;--sun:#e5b65e;--shi:#4fd0c4;--com:#d8bf8a;--acc:#5fca9a;--onacc:#06150e;--gold:#e4c374;--goldl:#e4c374;--band:#0a2a1e}:root[data-theme=dark] [data-p]{--eb:color-mix(in srgb,var(--d1) 50%,#0b1511);--ei:#f6ecd6;--el:#fffaf0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",system-ui,sans-serif;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,6vw,46px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:21px;margin-top:1.4em}
+a{color:var(--acc)}
+button{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+/* App-Rahmen */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;height:56px;display:flex;align-items:center;gap:4px;padding:0 8px;background:var(--surf);border-bottom:1px solid var(--line)}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--surf2)}
+.ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib[hidden]{display:none}
+#ttl{font:700 18px "Reem Kufi",system-ui;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}
+.nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;background:var(--surf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;text-decoration:none;color:var(--mut);font:600 13px Literata,Georgia,serif}
+.nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;padding:2px 14px;box-sizing:content-box;border-radius:14px}
+.nav a.on{color:var(--ink)}.nav a.on svg{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.nav .more{display:none}
+main{padding:56px 0 calc(78px + env(safe-area-inset-bottom))}
+body.typing .nav{display:none}
+@media(min-width:900px){
+ body.typing .nav{display:flex}
+ .nav{top:56px;right:auto;bottom:0;width:210px;flex-direction:column;justify-content:flex-start;border-top:0;border-right:1px solid var(--line);padding:12px 10px}
+ .nav a{flex:none;flex-direction:row;justify-content:flex-start;gap:10px;min-height:46px;padding:0 10px;border-radius:12px;font-size:16px}
+ .nav a svg{padding:0;background:none!important}
+ .nav a.on{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+ .nav .more{display:flex}.nav hr{border:0;border-top:1px solid var(--line);margin:8px 6px}
+ main{padding:56px 0 30px 210px}
+}
+.view{display:none}.view.on{display:block}
+.sec{padding-top:clamp(20px,4vw,40px);padding-bottom:clamp(20px,4vw,40px)}
+/* Bausteine */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:var(--onacc);font:600 16px Literata,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--surf);color:var(--ink);border:1px solid var(--line)}
+.btn.s{background:#9a6a12;color:#fff}.btn.h{background:#0b736f;color:#fff}
+.btn:focus-visible,.ib:focus-visible,.nav a:focus-visible,.tile:focus-visible,.node:focus-visible,.opt:focus-visible,.term:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card p{margin:.3em 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.amp{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.amp::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.amp.g{--c:var(--g)}.amp.y{--c:var(--y)}.amp.r{--c:var(--r)}
+.era{color:var(--mut);font-weight:600;margin:0 0 .3em;font-size:15px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));z-index:40;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;max-width:calc(100vw - 32px)}
+.toast[hidden]{display:none}
+[data-p=p]{--eb:#f4e2d6;--ei:#6e3a22;--el:#fffaf6;--ea:#b8402f;--d1:#9b5b3a;--d2:#351a0f}
+[data-p=m]{--eb:#dcefe5;--ei:#145238;--el:#fff;--ea:#b8402f;--d1:#1f6e50;--d2:#0a2a1e}
+[data-p=g]{--eb:#e9e3ef;--ei:#4a3a5a;--el:#fff;--ea:#b8402f;--d1:#5b4a6b;--d2:#1e1726}
+[data-p=s]{--eb:#f6ead0;--ei:#7a520c;--el:#fffdf6;--ea:#b8402f;--d1:#9c6b14;--d2:#3e2605}
+[data-p=h]{--eb:#d5f0ec;--ei:#0b6e69;--el:#fff;--ea:#b8402f;--d1:#0e7a76;--d2:#042a29}
+[data-p=a]{--eb:#e6eed9;--ei:#3e5422;--el:#fcfff7;--ea:#b8402f;--d1:#5e7a3a;--d2:#1d290f}
+[data-p=e]{--eb:#e3e4f4;--ei:#2f3470;--el:#fff;--ea:#b8402f;--d1:#3b4183;--d2:#11143a}
+[data-p=z]{--eb:#f3dfe3;--ei:#7a2535;--el:#fff;--ea:#b8402f;--d1:#8a2e3e;--d2:#2a0c14}
+/* Muster und Bogenfenster */
+.pat{position:relative;isolation:isolate;background:linear-gradient(165deg,var(--d1,#1f6e50),var(--d2,#0a2a1e));color:#fff}
+.pat::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--pat);background-size:56px 56px;background-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 100%)}
+.plate{display:block;flex:none;width:var(--pw,64px);aspect-ratio:120/150;filter:drop-shadow(0 6px 14px rgba(5,12,35,.28))}
+.plate svg{display:block;width:100%;height:100%}
+.star8{clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%)}
+/* Start */
+.home{padding:clamp(26px,5vw,56px) 0 clamp(78px,9vw,104px);text-align:center}
+.homeg{display:grid;justify-items:center;gap:6px}
+.home .plate{--pw:clamp(132px,30vw,190px);margin-bottom:10px}
+.home h1{color:#fff;font-size:clamp(32px,7vw,52px);max-width:14ch;margin:0 0 .25em}
+.home p{color:#e3efe8;margin:0;max-width:44ch}
+.home .sal{font:700 22px Amiri,serif;color:var(--goldl);margin-bottom:2px}
+@media(min-width:760px){.home{text-align:left}.homeg{grid-template-columns:minmax(0,1fr) auto;justify-items:start;align-items:center;column-gap:40px}.homeg .plate{grid-column:2;grid-row:1/5;order:2}}
+.cont{margin-top:-56px;position:relative}
+.contc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--surf);border:1px solid var(--line);border-top:3px solid var(--goldl);border-radius:6px 6px 18px 18px;padding:14px 16px;box-shadow:0 10px 30px rgba(10,20,50,.12);text-decoration:none;color:var(--ink)}
+.contc .plate{--pw:60px}
+.contc small{display:block;color:var(--mut);font-size:14px}
+.contc b{font:700 21px/1.2 "Reem Kufi",system-ui;display:block;margin:2px 0}
+.em{border-radius:50%;background:var(--eb);color:var(--ei);display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--goldl) 45%,transparent)}
+.em svg{width:78%;height:78%}
+.bar2{height:5px;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:4px;overflow:hidden;margin:7px 0 5px}.bar2 i{display:block;height:100%;background:var(--goldl)}
+.journey{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;border-radius:20px;padding:18px 14px 18px 20px;text-decoration:none;overflow:hidden;min-height:128px}
+.pb b{font:700 22px/1.15 "Reem Kufi",system-ui;display:block}
+.pb small{display:block;color:rgba(255,255,255,.78);font-size:14px}
+.pb .bar2{background:rgba(255,255,255,.18);max-width:180px}
+.fan{display:flex;padding-right:6px}
+.fan .plate{--pw:48px;margin-left:-16px}
+.fan .plate:nth-child(1){transform:rotate(-9deg) translateY(4px)}.fan .plate:nth-child(3){transform:rotate(9deg) translateY(4px)}.fan .plate:nth-child(2){position:relative;z-index:1;--pw:56px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;background:var(--eb,var(--surf));border:1px solid var(--line);border-radius:18px;padding:14px;text-decoration:none;color:var(--ink);min-height:150px}
+.tile b{font:700 18px "Reem Kufi",system-ui;line-height:1.15}
+.tiles.sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.tiles.sm .tile{min-height:0;background:var(--surf);flex-direction:row;align-items:center;gap:12px;border-radius:14px}
+.ico{width:46px;height:46px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c,var(--acc)) 16%,transparent);color:var(--c,var(--acc))}
+.ico{clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h2.orn{display:flex;align-items:center;gap:10px}h2.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--goldl) 70%,transparent),transparent)}
+/* Lernpfad */
+.mapwrap{max-width:720px;margin:0 auto;padding:0 16px}
+#map{position:relative;margin:10px 0 40px}
+#map svg.road{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mh{position:absolute;left:0;right:0;text-align:center;margin:0;font-size:19px}
+.mh span{display:inline-block;padding:7px 18px;border-radius:22px;color:#fff;box-shadow:0 0 0 3px var(--bg),0 0 0 4px color-mix(in srgb,var(--goldl) 70%,transparent)}
+.ph{position:absolute;transform:translateX(-50%);font-weight:700;font-size:15px;background:var(--bg);padding:2px 10px;border-radius:14px;white-space:nowrap}
+.node{position:absolute;width:0;height:0;text-decoration:none;color:var(--ink)}
+.badge{position:absolute;left:-32px;top:-40px;width:64px;height:80px}
+.badge .plate{--pw:64px}
+.node.todo .badge .plate{filter:saturate(.55) brightness(1.05) drop-shadow(0 4px 8px rgba(5,12,35,.18))}
+.node.read .badge::after{content:"✓";position:absolute;right:-8px;bottom:-2px;z-index:1;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font:700 14px/24px sans-serif;text-align:center}
+.node.next .badge .plate{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--goldl) 90%,transparent))}}
+.lab{position:absolute;font-size:15px;line-height:1.25}.lab b{font-family:"Reem Kufi",system-ui;font-weight:500;font-size:16px}
+.lab small{display:block;color:var(--mut);font-size:13px}
+.lab.r{left:46px;top:-24px}.lab.l{right:46px;top:-24px;text-align:right}.lab.b{top:48px;text-align:center;background:var(--bg);border-radius:8px;padding:2px 6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut);justify-content:center;margin:0 16px 30px}
+/* Kapitel */
+.hero{padding:clamp(22px,4vw,44px) 0 clamp(26px,4vw,44px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:14px}
+.hero .plate{--pw:clamp(150px,36vw,210px)}
+.hero h1{color:#fff;margin:0 0 .2em;max-width:18ch}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:0 0 6px;font-size:15px;color:rgba(255,255,255,.8)}
+.meta b{color:var(--goldl);font-weight:600}
+.hero .row{justify-content:center}
+.hero .btn{background:#fff;color:#14231c}.hero .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.hero p{color:rgba(255,255,255,.88)}
+@media(min-width:760px){.hero .wrap{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;column-gap:36px;align-items:center}.meta,.hero .row{justify-content:flex-start}}
+.medal{width:clamp(120px,26vw,170px);aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle,#fff8e6 0 55%,#e8cf8f 100%);color:var(--d2)}
+.medal .mono2{color:var(--d1)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+article{max-width:36em;margin:0 auto;padding:clamp(20px,3vw,34px) 0;font-size:18.5px;line-height:1.75}
+article h3{font-size:23px;margin:1.7em 0 .45em;display:flex;align-items:center;gap:10px}
+article h3::before{content:"";flex:none;width:15px;height:15px;background:var(--goldl);clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%)}
+.dc::first-letter{font:700 3.1em/.9 "Reem Kufi",system-ui;float:left;margin:.08em .12em 0 0;color:var(--gold)}
+.reading{background:color-mix(in srgb,var(--acc) 10%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 10%,transparent);border-radius:6px;transition:background .3s}
+.info{background:color-mix(in srgb,var(--goldl) 9%,var(--surf));border:1px solid color-mix(in srgb,var(--goldl) 45%,var(--line));border-radius:16px;padding:14px 18px;margin:1.4em 0;font-size:17px;line-height:1.6}
+.info>b:first-child{display:inline-block;font:700 19px/1.3 "Reem Kufi",system-ui;color:var(--gold);margin-bottom:4px}
+.info.bib{background:color-mix(in srgb,var(--com) 8%,var(--surf));border-color:color-mix(in srgb,var(--com) 35%,var(--line));border-left:5px solid var(--com);border-radius:6px 16px 16px 6px}
+.info.bib>b:first-child{color:var(--com)}
+blockquote{margin:1.5em 0;padding:18px 20px;background:var(--surf);border-radius:18px;border:1px solid color-mix(in srgb,var(--goldl) 70%,transparent);box-shadow:inset 0 0 0 5px var(--surf),inset 0 0 0 6px color-mix(in srgb,var(--goldl) 40%,transparent);text-align:center;font-style:italic}
+.ar{font-family:Amiri,serif;font-size:27px;direction:rtl;margin:.1em 0 .5em;line-height:1.9;font-style:normal;color:var(--ink)}
+article ol{list-style:none;counter-reset:st;padding:0;margin:1.1em 0}
+article ol>li{counter-increment:st;position:relative;padding:10px 14px 10px 54px;margin:0 0 8px;background:var(--surf);border:1px solid var(--line);border-radius:14px;line-height:1.55}
+article ol>li::before{content:counter(st);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--onacc);font:700 15px/30px "Reem Kufi",system-ui;text-align:center}
+.merk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border-radius:18px;padding:14px 18px;margin:1.6em 0;font-size:17px}
+.merk .plate{--pw:58px}.merk b{color:var(--goldl)}
+.nextc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;flex:1 1 100%;border-radius:18px;padding:14px 18px;text-decoration:none}
+.nextc .plate{--pw:56px}.nextc small{display:block;color:rgba(255,255,255,.75);font-size:14px}.nextc b{font:700 21px/1.2 "Reem Kufi",system-ui}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:1em 0}
+.sv{border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--surf);font-size:17px}
+.sv h4{margin:0 0 .3em;font:700 16px Literata,sans-serif}
+.sv.s{border-top:5px solid var(--sun)}.sv.s h4{color:var(--sun)}
+.sv.h{border-top:5px solid var(--shi)}.sv.h h4{color:var(--shi)}
+.evl{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:16px;line-height:1.45}
+.evl li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surf)}
+.evl b{display:block}.evl small{display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:2px dotted var(--acc);cursor:help;line-height:inherit}
+mark{background:color-mix(in srgb,var(--acc) 28%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th.s{color:var(--sun)}th.h{color:var(--shi)}
+.scroll{overflow-x:auto}
+/* Personen, Listen */
+input[type=search],.inp{width:100%;min-height:48px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.filt button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:600 15px Literata,Georgia,serif;cursor:pointer}
+.filt button.on{background:var(--ink);color:var(--bg)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.pcard{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink)}
+.mono{width:52px;height:52px;background:linear-gradient(165deg,var(--d1),var(--d2));color:#fff;display:grid;place-items:center;font:700 22px "Reem Kufi",system-ui}.mono{clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%)}
+.pcard b{font-size:18px}.pcard small{display:block;color:var(--mut);font-size:14px}.pcard p{margin:.4em 0 0;font-size:16px;line-height:1.45}
+.mono2{font:700 clamp(48px,9vw,72px) "Reem Kufi",system-ui}
+.pch{display:flex;flex-wrap:wrap;gap:6px}
+.pch a,.pch button{font:600 14px Literata,Georgia,serif;min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--surf2);color:var(--ink);text-decoration:none;cursor:pointer}
+.ment{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 10px;font-size:16px;line-height:1.5}
+.ment a b{font-size:18px}.ment small{display:block;color:var(--mut);font-size:14px}.ment p{margin:.4em 0 0}
+.lib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin:0 0 10px}
+.libc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px}
+.libc>div:only-child{grid-column:1/-1}
+.libc .em{width:48px;height:48px}
+.libc small{display:block;color:var(--mut);font-size:14px}.libc p{margin:.3em 0 .7em;font-size:16px;line-height:1.45}
+.hads{padding-left:24px;font-size:17px}.hads li{margin:0 0 12px}.hads p{margin:0}.hads small{color:var(--mut);font-size:14px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:0}
+dl div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+dt{font-weight:700}dd{margin:2px 0 0;color:var(--mut)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.chain span{background:var(--surf2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:15px}
+/* Quiz, Spiel */
+.quiz{max-width:680px}
+.opt{display:block;width:100%;text-align:left;min-height:50px;margin:8px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:16px Literata,Georgia,serif;cursor:pointer}
+.opt.ok{border-color:var(--g);background:color-mix(in srgb,var(--g) 18%,var(--surf))}
+.opt.no{border-color:var(--r);background:color-mix(in srgb,var(--r) 15%,var(--surf))}
+.fb{background:color-mix(in srgb,var(--acc) 10%,var(--surf));border-radius:12px;padding:12px 16px}
+.gbig{width:min(220px,60vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--eb);color:var(--ei);margin:10px auto 18px}
+.gbig svg{width:78%;height:78%}
+.gbio{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:18px;margin:10px 0 14px}
+/* Film */
+.stage{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0d1530;max-width:900px}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.stage>*{animation:fin .6s ease}
+@keyframes fin{from{opacity:0}}
+.cap{max-width:900px;font-size:19px;min-height:3.4em;margin:12px 0 2px}
+.qsrc{color:var(--mut);font-size:14px;margin:10px 0}
+.player{position:relative;max-width:900px;border-radius:16px;overflow:hidden;background:#0d1530;color:#f4f1ea}
+.player .stage{border-radius:0;cursor:pointer}
+.bigplay{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(8,12,28,.62);display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.bigplay svg{width:34px;height:34px;fill:#fff;margin-left:4px}
+.sw{position:relative;container-type:inline-size}.sw.paused .bigplay{opacity:1}
+.stage .scn{position:absolute;inset:0;width:100%;height:100%}
+.stage .scn.leave{animation:xfo 1.2s ease forwards;z-index:1}
+.stage .scn.enter{animation:xfi 1.2s ease}
+@keyframes xfo{to{opacity:0}}@keyframes xfi{from{opacity:0}}
+.ak{transform-origin:0 0}
+.ak-palm,.ak-tree{animation:aksw 4.2s ease-in-out infinite alternate}@keyframes aksw{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.ak-camel,.ak-horse,.ak-cow,.ak-cowthin,.ak-sheep,.ak-ram,.ak-elephant,.ak-hoopoe,.ak-raven,.ak-frog{animation:akbr 1.9s ease-in-out infinite}@keyframes akbr{50%{transform:translateY(-.9px) scaleY(1.015)}}
+.ak-bird{animation:akfl .45s ease-in-out infinite alternate}@keyframes akfl{to{transform:scaleY(.45) translateY(-1px)}}
+.ak-dove{animation:akdv 1.6s ease-in-out infinite}@keyframes akdv{50%{transform:translateY(-2px) rotate(-3deg)}}
+.ak-fish{animation:akfi 2.4s ease-in-out infinite alternate}@keyframes akfi{from{transform:translateX(-3px) rotate(4deg)}to{transform:translateX(3px) rotate(-4deg)}}
+.ak-ship,.ak-ark,.ak-arkframe,.ak-basket{animation:akrk 3.4s ease-in-out infinite alternate}@keyframes akrk{from{transform:rotate(-3deg) translateY(.6px)}to{transform:rotate(3deg) translateY(-.6px)}}
+.ak-banner,.ak-bannerd{animation:akbn 1.3s ease-in-out infinite alternate}@keyframes akbn{to{transform:skewY(5deg)}}
+.ak-lamp{animation:aklp .35s steps(2) infinite alternate}@keyframes aklp{to{opacity:.86}}
+.ak-cloud,.ak-dark{animation:akcl 14s ease-in-out infinite alternate}@keyframes akcl{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+.ak-snake,.ak-rope{animation:aksn .9s ease-in-out infinite alternate}@keyframes aksn{to{transform:translateX(1.6px) scaleY(1.15)}}
+.ak-cup,.ak-letter,.ak-scroll,.ak-ring,.ak-cloth,.ak-leaf,.ak-shirt,.ak-gourd{animation:akfo 3.2s ease-in-out infinite}@keyframes akfo{50%{transform:translateY(-1.6px)}}
+.ak-ant{animation:akan .3s steps(2) infinite}@keyframes akan{to{transform:translateX(.6px)}}
+.ak-tent{animation:aktn 3s ease-in-out infinite alternate}@keyframes aktn{to{transform:skewX(1.5deg)}}
+.fx-cloud{animation:fxc 38s ease-in-out infinite alternate}.fx-slow{animation-duration:55s;animation-direction:alternate-reverse}
+@keyframes fxc{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.fx-star{opacity:0;animation:fxs 11s linear 2s infinite}
+@keyframes fxs{0%,90%{opacity:0;transform:translate(0,0)}92%{opacity:1}97%{opacity:0;transform:translate(-34px,15px)}100%{opacity:0}}
+.fx-mote{animation:fxm 8s ease-in-out infinite;opacity:0}
+.fx-flash{animation:fxf 1.8s ease-out .3s}@keyframes fxf{0%{opacity:0}6%{opacity:.85}30%{opacity:0}100%{opacity:0}}
+@keyframes fxm{0%{transform:translate(0,0);opacity:0}25%{opacity:.85}100%{transform:translate(5px,-16px);opacity:0}}
+.sw::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.42) 100%)}
+.grain{position:absolute;inset:-20%;pointer-events:none;z-index:3;opacity:.035;mix-blend-mode:overlay;animation:grn .6s steps(3) infinite}
+@keyframes grn{33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}}
+.sub{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:6% 6% 2.4%;text-align:center;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:opacity .35s}
+.sub.on{opacity:1}
+.sub span{display:inline;color:#fff;font:600 clamp(12px,2.9vw,24px)/1.4 Literata,Georgia,serif;font-size:clamp(11px,2.9cqw,26px);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.6)}
+.ttl{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;text-align:center;background:rgba(5,8,20,.55);color:#fff;opacity:0;pointer-events:none;transition:opacity .9s}
+.ttl.on{opacity:1}
+.ttl small{font:600 clamp(10px,1.8vw,14px) Literata,Georgia,serif;font-size:clamp(9px,1.9cqw,15px);letter-spacing:.08em;color:#f3c95c}
+.ttl b{font:400 clamp(22px,6vw,56px)/1.15 'Reem Kufi',Literata,serif;font-size:clamp(20px,6.4cqw,60px);margin:.15em 12px 0;animation:ttz 3.2s ease-out both}
+@keyframes ttz{from{letter-spacing:.12em;opacity:0}to{letter-spacing:0;opacity:1}}
+.ptool{display:flex;align-items:center}
+.player.fsx{position:fixed;inset:0;z-index:1000;max-width:none;border-radius:0;display:flex;flex-direction:column;justify-content:center;background:#000}
+.player:fullscreen{max-width:none;border-radius:0;display:flex;flex-direction:column;justify-content:center;background:#000}
+.player:fullscreen .sw,.player.fsx .sw{width:min(100%,calc((100dvh - 86px)*16/9));margin:0 auto}
+.player:fullscreen .stage,.player.fsx .stage{max-width:none}
+.player:fullscreen .pbar,.player:fullscreen .pctl,.player.fsx .pbar,.player.fsx .pctl{width:min(100%,900px);margin:0 auto;box-sizing:border-box}
+@media(prefers-reduced-motion:reduce){.grain{animation:none}.ttl b{animation:none}}
+.pbar{position:relative;display:flex;gap:3px;align-items:center;height:30px;padding:0 12px;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.pbar:focus-visible{outline:2px solid #f3c95c;outline-offset:-3px}
+.pseg{position:relative;flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden;transition:height .12s}
+.pbar:hover .pseg,.pbar.drag .pseg{height:8px}
+.pseg i{position:absolute;left:0;top:0;bottom:0;width:0;background:#e9b949}
+.pthumb{position:absolute;top:50%;left:12px;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#f3c95c;box-shadow:0 0 0 3px rgba(0,0,0,.28);pointer-events:none}
+.ptip{position:absolute;bottom:32px;left:0;transform:translateX(-50%);background:rgba(8,12,28,.94);color:#fff;font:500 13px/1.4 Literata,Georgia,serif;padding:7px 11px;border-radius:9px;pointer-events:none;display:none;width:max-content;max-width:230px}
+.ptip b{color:#f3c95c}
+.pbar.drag .ptip{display:block}
+@media(hover:hover){.pbar:hover .ptip{display:block}}
+.pctl{display:flex;align-items:center;gap:2px;padding:0 6px 6px}
+.pctl button{width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;border-radius:10px}
+.pctl button:hover{background:rgba(255,255,255,.08)}
+.pctl button:focus-visible{outline:2px solid #f3c95c}
+.pctl svg{width:24px;height:24px;fill:currentColor}
+.ptime{font:600 14px Literata,Georgia,serif;margin-left:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.psc{margin-left:auto;font-size:13px;opacity:.75;white-space:nowrap;padding-right:4px}
+.psnd{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;font-weight:600;font-size:14px;cursor:pointer}
+.psnd input{width:18px;height:18px;accent-color:#e9b949;margin:0}
+@media(max-width:440px){.psc{display:none}.psnd{margin-left:auto}}
+@media(max-width:400px){.pctl button{width:38px}}
+@media(max-width:360px){.pctl{padding:0 2px 6px}.pctl button{width:38px}.ptime{font-size:13px;margin-left:2px}.psnd{padding:0 4px 0 8px;gap:5px;font-size:13px}}
+.endc{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;text-align:center;padding:16px}
+.endc .plate{--pw:min(22%,150px)}.endc p{max-width:40ch;font-size:clamp(15px,2.4vw,20px);margin:0}
+.fl-glow{animation:flg 3s ease-in-out infinite}@keyframes flg{50%{opacity:.45}}
+.fl-bob{animation:flb 3s ease-in-out infinite}@keyframes flb{50%{transform:translateY(-3px)}}
+.fl-drift{animation:fld 10s linear forwards}@keyframes fld{from{transform:translateX(-10px)}to{transform:translateX(110px)}}
+.fl-rise{animation:flr 2.5s ease-out both}@keyframes flr{from{transform:translateY(14px);opacity:0}}
+.fl-flick{transform-box:fill-box;transform-origin:50% 100%;animation:flf .5s ease-in-out infinite alternate}@keyframes flf{to{transform:scale(1.1,.92)}}
+.fl-out{animation:flo 3.5s ease forwards}@keyframes flo{0%,40%{opacity:1}75%,100%{opacity:0}}
+.fl-in{animation:fli 3.5s ease forwards}@keyframes fli{0%,45%{opacity:0}85%,100%{opacity:1}}
+.fl-wiggle{animation:flw 1.2s ease-in-out infinite}@keyframes flw{50%{transform:translateY(-3px)}}
+.fl-left{animation:fll 4s ease-in-out .8s forwards}@keyframes fll{to{transform:translateX(-32px)}}
+.fl-right{animation:flrr 4s ease-in-out .8s forwards}@keyframes flrr{to{transform:translateX(32px)}}
+.fl-sink{animation:fls 7s ease-in forwards}@keyframes fls{to{transform:translateY(40px)}}
+.fl-wave{animation:flwv 2.4s ease-in-out infinite}@keyframes flwv{50%{transform:translateX(-10px)}}
+.fl-ken{animation:flk 16s ease-out forwards}@keyframes flk{to{transform:scale(1.07)}}
+.fl-tw{animation:fltw 2.6s ease-in-out infinite}@keyframes fltw{50%{opacity:.25}}
+.fl-set{animation:flst 10s ease-in 1.5s forwards}@keyframes flst{to{transform:translateY(34px);opacity:.15}}
+.fl-grow{transform-box:fill-box;transform-origin:50% 100%;animation:flgr 2.6s ease-out both}@keyframes flgr{from{transform:scale(.15);opacity:0}}
+.fl-walk{animation:flwk 10s linear forwards}@keyframes flwk{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.fl-out2{animation:flo 8s ease forwards}.fl-in2{animation:fli 8s ease forwards}
+.fl-sink2{animation:fls2 6s ease-in 1s forwards}@keyframes fls2{to{transform:translateY(9px)}}
+.fl-rain{animation:flrn .7s linear infinite}@keyframes flrn{from{transform:translate(2px,-8px)}to{transform:translate(-2px,8px)}}
+/* KI */
+.chat{display:grid;grid-template-columns:minmax(0,1fr);height:calc(100vh - 56px - 78px);height:calc(100dvh - 56px - 78px - env(safe-area-inset-bottom))}
+@media(min-width:900px){.chat{grid-template-columns:260px minmax(0,1fr);height:calc(100dvh - 56px)}}
+.clist{display:none;border-right:1px solid var(--line);background:var(--surf);overflow-y:auto;padding:12px}
+@media(min-width:900px){.clist{display:block}}
+.clist.open{display:block;position:fixed;inset:56px 0 calc(62px + env(safe-area-inset-bottom)) 0;z-index:15}
+.citem{display:flex;align-items:center;gap:6px;border-radius:12px;padding:2px 2px 2px 12px;margin:2px 0}
+.citem.on{background:var(--surf2)}
+.citem button.t{flex:1;text-align:left;border:0;background:none;color:var(--ink);padding:8px 0;cursor:pointer;min-height:44px}
+.citem small{display:block;color:var(--mut);font-size:13px}
+.cmain{display:flex;flex-direction:column;min-height:0}
+.chead{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surf)}
+.chead b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.small{min-height:40px;padding:0 12px;font-size:15px}
+#aiLog{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 14px;border-radius:16px;max-width:88%;font-size:17px;line-height:1.5}
+.msg.u{align-self:flex-end;background:var(--acc);color:var(--onacc);border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:var(--surf);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.a p{margin:.3em 0}
+.chipsq{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}
+.chipsq button{flex:none;min-height:36px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:18px;padding:0 12px;font:600 14px Literata,Georgia,serif;cursor:pointer}
+#aiF{display:flex;gap:6px;align-items:flex-end;padding:8px 12px 10px;border-top:1px solid var(--line);background:var(--surf)}
+#aiQ{flex:1;min-height:46px;max-height:140px;font:16px Literata,Georgia,serif;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:none}
+#mic.rec{background:var(--r);color:#fff}
+.sendb{background:var(--acc);color:var(--onacc)}.sendb:hover{background:var(--acc)}
+.note{font-size:13px;color:var(--mut);padding:2px 14px 0;margin:0}
+.welcome{margin:auto;text-align:center;max-width:44ch;color:var(--mut)}
+.welcome .em{width:90px;height:90px;margin:0 auto 10px}
+/* Suche */
+#sheet{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column}
+#sheet[hidden]{display:none}
+#sheet .bar{position:static}
+#sq{flex:1;border:0;background:none;font:18px Literata,Georgia,serif;color:var(--ink);min-height:44px;outline:none}
+#sres{flex:1;overflow-y:auto;padding:8px 16px 40px;max-width:820px;width:100%;margin:0 auto}
+.sgrp{font:700 14px Literata,Georgia,serif;color:var(--mut);margin:16px 0 6px}
+.sres{display:block;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 8px;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.45;width:100%;text-align:left;cursor:pointer}
+.sres b{display:block}.sres small{color:var(--mut)}
+/* Popover, Markieren */
+#pop{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));width:min(440px,calc(100vw - 24px));background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-height:60vh;overflow:auto}
+#pop[hidden]{display:none}
+#pop b{font-size:18px}#pop p{margin:.3em 0 .8em}
+#pop .row{margin:0}
+#selBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:24;max-width:calc(100vw - 32px);min-height:46px;padding:0 16px;border-radius:23px;border:0;background:var(--acc);color:var(--onacc);font:600 15px Literata,Georgia,serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#selBtn[hidden]{display:none}
+.ai-only{display:none!important}body.ai-on .ai-only{display:inline-flex!important}
+.speak{display:none!important}body.canspeak .speak{display:inline-flex!important}
+.foot{color:var(--mut);font-size:14px;padding:24px 0}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--mut)}.stack td:first-child::before{display:none}article{font-size:17.5px}}
+@media(prefers-reduced-motion:reduce){.node.next .badge{animation:none}.stage *{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important}}
+
+/* ÜBERARBEITUNG „Buchmalerei“: Rahmen aus feinen Goldlinien wie in alten Handschriften, Bogen-Kanten, ruhigere Flächen, keine Akzentbalken */
+.bar{background:color-mix(in srgb,var(--surf) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--goldl) 30%,var(--line))}
+#ttl{display:flex;align-items:center;gap:10px}
+#ttl::before{content:"";flex:none;width:17px;height:17px;background:var(--goldl);clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%)}
+.nav{background:color-mix(in srgb,var(--surf) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+.nav a.on{color:var(--acc)}
+.home{padding-bottom:clamp(92px,10vw,124px)}
+.home::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:13px;background:var(--bg);-webkit-mask:radial-gradient(circle at 13px 0,transparent 12px,#000 12.5px) 0 0/26px 13px repeat-x;mask:radial-gradient(circle at 13px 0,transparent 12px,#000 12.5px) 0 0/26px 13px repeat-x}
+.home .sal{letter-spacing:.02em}
+.contc{border:1px solid color-mix(in srgb,var(--goldl) 55%,var(--line));border-radius:20px;outline:1px solid color-mix(in srgb,var(--goldl) 32%,transparent);outline-offset:-7px;box-shadow:0 18px 30px -22px rgba(8,30,20,.55);padding:16px 18px}
+.contc .go{grid-column:1/-1;justify-self:stretch}
+@media(min-width:620px){.contc{grid-template-columns:auto minmax(0,1fr) auto}.contc .go{grid-column:auto}}
+h2.orn::before{content:"";flex:none;width:15px;height:15px;background:var(--goldl);clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%)}
+.pb{position:relative;border-radius:22px;transition:transform .2s}
+.pb::after{content:"";position:absolute;inset:6px;border:1px solid rgba(243,214,143,.34);border-radius:16px;pointer-events:none}
+.pb:hover{transform:translateY(-2px)}
+.tiles.sm .tile{border-color:color-mix(in srgb,var(--goldl) 22%,var(--line));transition:border-color .2s,transform .2s}
+.tiles.sm .tile:hover{border-color:var(--goldl);transform:translateY(-1px)}
+.info{background:var(--surf);border:1px solid color-mix(in srgb,var(--goldl) 42%,var(--line));border-radius:18px;outline:1px solid color-mix(in srgb,var(--goldl) 26%,transparent);outline-offset:-6px;padding:18px 22px}
+.info>b:first-child{display:flex;align-items:center;gap:9px}
+.info>b:first-child::before{content:"";flex:none;width:15px;height:15px;background:currentColor;clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%)}
+.info.bib{border:1px solid color-mix(in srgb,var(--com) 34%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--com) 7%,var(--surf));outline-color:color-mix(in srgb,var(--com) 22%,transparent)}
+.info.bib>b:first-child::before{width:20px;height:20px;clip-path:none;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%204h11a2%202%200%200%201%202%202v1H9%27/%3E%3Cpath%20d%3D%27M7%204a2%202%200%200%200-2%202v12a2%202%200%200%201-2%202h12a2%202%200%200%200%202-2V7%27/%3E%3Cpath%20d%3D%27M9%2011h5M9%2015h4%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%204h11a2%202%200%200%201%202%202v1H9%27/%3E%3Cpath%20d%3D%27M7%204a2%202%200%200%200-2%202v12a2%202%200%200%201-2%202h12a2%202%200%200%200%202-2V7%27/%3E%3Cpath%20d%3D%27M9%2011h5M9%2015h4%27/%3E%3C/svg%3E") center/contain no-repeat}
+.info.learn{border:0;color:#fff;background:linear-gradient(165deg,var(--d1,#1f6e50),var(--d2,#0a2a1e));outline:1px solid rgba(243,214,143,.42);outline-offset:-7px;padding:20px 24px;line-height:1.7}
+.info.learn>b:first-child{color:var(--goldl);font-size:20px}
+.ll{list-style:none;padding:0;margin:.5em 0 0}.ll li{position:relative;padding-left:24px;margin:.45em 0}.ll li::before{content:"";position:absolute;left:2px;top:.52em;width:11px;height:11px;background:var(--goldl);clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%)}
+.lp{margin:1em 0}
+
+.qlinks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.qlinks a{padding:8px 14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--goldl) 45%,var(--line));background:var(--surf);color:var(--ink);text-decoration:none;font:600 15px/1.2 "Reem Kufi",system-ui;min-height:40px;display:inline-flex;align-items:center}.qlinks a:hover{border-color:var(--goldl)}
+.fam{display:grid;gap:10px;margin-bottom:6px}.fam b{display:block;font:600 15px/1.2 "Reem Kufi",system-ui;color:var(--mut);margin-bottom:4px}.pch span{display:inline-block;padding:6px 12px;border-radius:16px;border:1px dashed var(--line);margin:0 6px 6px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.tabs button{font:600 16px/1 "Reem Kufi",system-ui;padding:10px 16px;border-radius:22px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.tlegend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tlegend .nd{font-size:14px;padding:4px 10px}
+.treebox{overflow-x:auto;padding:4px 2px 10px;--tl:color-mix(in srgb,var(--goldl) 55%,var(--line))}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:8px}
+.tree li{position:relative;padding:7px 0 0 18px}
+.tree li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid var(--tl)}
+.tree li:last-child::before{bottom:auto;height:27px}
+.tree li::after{content:"";position:absolute;left:0;top:27px;width:14px;border-top:1.5px solid var(--tl)}
+.tree li.far::after{border-top-style:dashed}.tree li.far>.nd{border-style:dashed}
+.tl-far{font-size:14px;color:var(--mut);align-self:center}
+.ichain{list-style:none;margin:8px 0 0 10px;padding:0;counter-reset:im 3}
+.tree .ichain li{position:relative;padding:0 0 10px 22px}
+.tree .ichain li::before{content:"";position:absolute;left:5px;top:0;bottom:0;border-left:1.5px solid color-mix(in srgb,var(--shi) 45%,var(--line))}
+.tree .ichain li:last-child::before{bottom:auto;height:20px}
+.tree .ichain li::after{content:"";position:absolute;left:0;top:14px;width:12px;height:12px;border-radius:50%;background:var(--shi);box-shadow:0 0 0 3px var(--bg)}
+.tree>li{padding-left:0}.tree>li::before,.tree>li::after{display:none}
+.nd{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:0;padding:6px 13px;border-radius:18px;background:var(--surf);border:1px solid var(--line);color:var(--ink);text-decoration:none;max-width:100%}
+a.nd:hover{border-color:var(--goldl)}
+.nd .nl{font:600 16px/1.3 "Reem Kufi",system-ui;display:inline-flex;align-items:center;gap:7px}
+.nd .nt{font-size:14px;color:var(--mut);line-height:1.35}
+.nd.k-pr{border-color:color-mix(in srgb,var(--goldl) 70%,var(--line));background:color-mix(in srgb,var(--goldl) 10%,var(--surf))}
+.nd.k-pr .nl::before{content:"";width:12px;height:12px;background:var(--gold);clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%);flex:none}
+.nd.k-im{border-color:color-mix(in srgb,var(--shi) 45%,var(--line));background:color-mix(in srgb,var(--shi) 8%,var(--surf))}
+.nd.k-im .nl::before{content:"☾";color:var(--shi);font-size:15px}
+.nd.k-ka{border-color:color-mix(in srgb,var(--sun) 50%,var(--line));background:color-mix(in srgb,var(--sun) 9%,var(--surf))}
+.nd.k-ka .nl::before{content:"☀";color:var(--sun);font-size:14px}
+.nd.k-ki{border-color:color-mix(in srgb,var(--sun) 40%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,var(--sun) 10%,var(--surf)),color-mix(in srgb,var(--shi) 10%,var(--surf)))}
+.nd.k-ki .nl::before{content:"☀ ☾";color:var(--sun);font-size:13px}
+.nd.k-gap{border-style:dashed;background:none}.nd.k-gap .nl{font:italic 400 15px/1.3 Literata,Georgia,serif;color:var(--mut)}
+.nd.k-fa{}
+.nd.k-x{background:color-mix(in srgb,var(--line) 30%,var(--surf))}
+.daily{margin:18px 0 0;padding:22px 22px 16px;border-radius:20px;background:color-mix(in srgb,var(--goldl) 9%,var(--surf));border:1px solid color-mix(in srgb,var(--goldl) 45%,var(--line));outline:1px solid color-mix(in srgb,var(--goldl) 28%,transparent);outline-offset:-7px;position:relative}
+.daily figcaption{display:flex;align-items:center;gap:9px;font:700 15px/1 "Reem Kufi",system-ui;color:var(--gold)}
+.daily figcaption::before{content:"";width:14px;height:14px;background:var(--goldl);clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%)}
+.daily blockquote{margin:12px 0 10px;padding:0;background:none;border:0;outline:0;box-shadow:none;text-align:left;border-radius:0;font:500 clamp(19px,2.4vw,23px)/1.5 Literata,Georgia,serif;color:var(--ink);text-wrap:pretty}
+.daily blockquote::before,.daily blockquote::after{display:none}
+.daily .dsrc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut)}
+.zmini{font-size:13px;padding:2px 9px;vertical-align:1px}
+.zera{margin:22px 0 6px}
+.zera h3{font-size:22px;margin:0 0 4px}
+.zd{color:var(--mut);margin:0 0 8px;font-size:15px}
+.zl{list-style:none;margin:0;padding:0;position:relative}
+.zl::before{content:"";position:absolute;left:calc(var(--zyw) + 11px);top:8px;bottom:8px;border-left:2px solid color-mix(in srgb,var(--goldl) 55%,var(--line))}
+.zl{--zyw:clamp(78px,22vw,132px)}
+.zl li{display:grid;grid-template-columns:var(--zyw) minmax(0,1fr);gap:22px;padding:7px 0;position:relative}
+.zl li::before{content:"";position:absolute;left:calc(var(--zyw) + 5px);top:17px;width:14px;height:14px;border-radius:50%;background:var(--surf);border:2.5px solid var(--gold);box-sizing:border-box}
+.zl li.zs::before{border-color:var(--sun);background:var(--sun)}.zl li.zh::before{border-color:var(--shi);background:var(--shi)}
+.zy{font:700 clamp(17px,4.4vw,22px)/1.25 "Reem Kufi",system-ui;color:var(--gold);text-align:right;padding-top:6px;overflow-wrap:anywhere}
+.zl a{display:block;padding:8px 14px;border-radius:14px;background:var(--surf);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.zl a:hover{border-color:var(--goldl)}
+.zl b{display:block;font:600 17px/1.3 "Reem Kufi",system-ui}.zl small{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
+.zl li.zs a{border-color:color-mix(in srgb,var(--sun) 35%,var(--line))}.zl li.zh a{border-color:color-mix(in srgb,var(--shi) 40%,var(--line))}
+.kmap{position:relative;width:100%;max-height:72vh;margin:10px auto 14px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--goldl) 45%,var(--line));outline:1px solid color-mix(in srgb,var(--goldl) 26%,transparent);outline-offset:-7px;--land:light-dark(#efe6cf,#25302a);--sea:light-dark(#8fb7b5,#0d2530);--rv:light-dark(#4e8fa0,#3d7f8f)}
+:root[data-theme=dark] .kmap{--land:#25302a;--sea:#0d2530;--rv:#3d7f8f}:root[data-theme=light] .kmap{--land:#efe6cf;--sea:#8fb7b5;--rv:#4e8fa0}
+.kmap svg{position:absolute;inset:0;width:100%;height:100%}
+.kmap .land{fill:var(--land)}.kmap .sea{fill:var(--sea)}.kmap .riv{fill:none;stroke:var(--rv);stroke-width:2}
+.mk{position:absolute;transform:translate(-11px,-11px);display:flex;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
+.mk i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--onacc);font:700 12px/1 system-ui;font-style:normal;box-shadow:0 0 0 2px var(--surf)}
+.mk span{font:600 13px/1.1 "Reem Kufi",system-ui;padding:2px 6px;border-radius:8px;background:color-mix(in srgb,var(--surf) 88%,transparent);white-space:nowrap}
+.kmap.ov .mk span{display:none}@media(min-width:700px){.kmap.ov .mk span{display:block}}
+.mk.lft{flex-direction:row-reverse;transform:translate(calc(-100% + 11px),-11px)}
+.mk.dwn{flex-direction:column;gap:2px;transform:translate(-50%,-11px)}
+.olist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.olist li{display:flex;gap:12px;padding:12px 14px;border-radius:14px;background:var(--surf);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s}
+.olist li.flash{border-color:var(--goldl);box-shadow:0 0 0 3px color-mix(in srgb,var(--goldl) 30%,transparent)}
+.olist i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--onacc);font:700 12px/1 system-ui;font-style:normal}
+.olist b{font:600 17px/1.3 "Reem Kufi",system-ui}.olist p{margin:2px 0 4px;font-size:15px}.olist a{font-size:15px}
+.kg{margin:0 0 1.4em;padding:16px 20px 12px;border-radius:18px;background:color-mix(in srgb,var(--acc) 7%,var(--surf));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line))}
+.kg b{display:block;font:700 16px/1.2 "Reem Kufi",system-ui;color:var(--acc);margin-bottom:6px}
+.kg ul{list-style:none;margin:0;padding:0}
+.kg li{position:relative;padding-left:22px;margin:.35em 0;font-size:16.5px;line-height:1.5}
+.kg li::before{content:"";position:absolute;left:1px;top:.5em;width:10px;height:10px;background:var(--acc);clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%)}
+.cq{margin:1.6em 0 .6em;padding:18px 20px;border-radius:18px;background:var(--surf);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line))}
+.cq>b{display:block;font:700 17px/1.2 "Reem Kufi",system-ui;color:var(--acc)}
+.cq>p{margin:.5em 0}
+.cqo{display:grid;gap:8px}
+.cqo button{font:500 16px/1.35 Literata,Georgia,serif;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.cqo button:hover:not(:disabled){border-color:var(--acc)}
+.cqo button.ok{background:color-mix(in srgb,#2e8b57 18%,var(--surf));border-color:#2e8b57}
+.cqo button.no{background:color-mix(in srgb,#c0392b 14%,var(--surf));border-color:#c0392b}
+.cqr{font-size:15.5px;color:var(--mut);min-height:1.4em}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.bdg{display:grid;justify-items:center;text-align:center;gap:4px;padding:12px 6px;border-radius:16px;background:var(--surf);border:1px solid var(--line)}
+.bdg .bem{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;filter:grayscale(1);opacity:.45}
+.bdg .bem svg{width:42px;height:42px}
+.bdg b{font:600 14px/1.2 "Reem Kufi",system-ui}.bdg small{font-size:13px;color:var(--mut)}
+.bdg.got{border-color:var(--goldl);background:color-mix(in srgb,var(--goldl) 10%,var(--surf))}.bdg.got .bem{filter:none;opacity:1;box-shadow:0 0 0 3px var(--goldl)}
+.qprog{display:flex;gap:4px;margin:2px 0 14px}.qprog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.qprog i.d{background:var(--g)}.qprog i.c{background:var(--gold)}
+.qscore{font-size:20px}.qmiss{padding-left:18px}.qmiss li{margin:0 0 12px;line-height:1.5}
+.lcbar{display:flex;align-items:center;gap:12px;font:600 14px system-ui;color:var(--mut);margin:6px 0 10px}.lcm{flex:1;height:7px;border-radius:4px;background:var(--line);overflow:hidden}.lcm i{display:block;height:100%;background:var(--g);border-radius:4px;transition:width .3s}
+.lcpos{margin:0 0 8px;color:var(--mut);font-size:14px}
+.lcard{display:grid;width:100%;min-height:230px;padding:0;border:0;background:none;cursor:pointer;perspective:1000px;color:var(--ink);font:inherit;text-align:center}
+.lcf,.lcb{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px 22px;border-radius:18px;border:1px solid var(--line);backface-visibility:hidden;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.lcf{background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 14%,var(--surf)),var(--surf));box-shadow:inset 0 0 0 6px color-mix(in srgb,var(--gold) 10%,transparent)}
+.lcf b{font:600 30px/1.2 "Reem Kufi",system-ui;color:var(--acc)}.lcf small{color:var(--mut);font-size:13px}
+.lcb{background:var(--surf);transform:rotateY(180deg)}.lcb b{font:600 20px "Reem Kufi",system-ui;color:var(--gold)}.lcb span{font-size:17px;line-height:1.55}
+.lcard.on .lcf{transform:rotateY(-180deg)}.lcard.on .lcb{transform:rotateY(0)}
+.lcard:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:18px}
+.lcbtn{justify-content:center;margin-top:14px}.lcbtn .btn{min-width:130px}
+.lcdone{text-align:center;padding:26px 10px}
+@media (prefers-reduced-motion:reduce){.lcf,.lcb{transition:none}}
+.info.learn i.st{display:inline-block;width:11px;height:11px;margin:0 9px 0 1px;background:var(--goldl);clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%);vertical-align:0}
+.sv{border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--c) 6%,var(--surf))}
+.sv.s,.sv.h{border-top:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+.sv.s{--c:var(--sun)}.sv.h{--c:var(--shi)}
+.sv h4{display:block;width:fit-content;padding:3px 12px;border-radius:20px;background:color-mix(in srgb,var(--c) 14%,transparent);margin-bottom:.5em}
+.evl{gap:0;border:1px solid var(--line);border-radius:18px;background:var(--surf);overflow:hidden}
+.evl li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 16px;background:none}
+.evl li:first-child{border-top:0}
+.evl .amp{grid-row:1/3;align-self:start;margin-top:2px;font-size:12.5px;padding:2px 9px 2px 6px;border-radius:12px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--ink)}
+.evl .amp::before{width:9px;height:9px}
+.evl b,.evl small{grid-column:2}
+.merk{outline:1px solid rgba(243,214,143,.38);outline-offset:-6px}
+.nextc{outline:1px solid rgba(243,214,143,.36);outline-offset:-6px;border-radius:20px}
+blockquote{border-radius:20px}
+.lexl{display:flex;align-items:center;gap:12px;font-size:26px;color:var(--gold);margin:1.2em 0 .3em}
+.lexl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--goldl) 60%,transparent),transparent)}
+#lex dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 28px}
+#lex dl div{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px}
+#lex dt{font:700 18px/1.3 "Reem Kufi",system-ui}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.fcard{position:relative;display:grid;grid-template-rows:auto 1fr;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:3/4;padding:18px 14px 14px;outline:1px solid rgba(243,214,143,.32);outline-offset:-6px;transition:transform .2s}
+.fcard:hover{transform:translateY(-2px)}
+.fcard .plate{--pw:min(62%,92px);justify-self:center;margin-top:6px}
+.fcard .ft{align-self:end}
+.fcard b{display:block;font:700 17px/1.2 "Reem Kufi",system-ui}
+.fcard small{display:block;color:rgba(255,255,255,.78);font-size:14px;margin-top:2px}
+.fcard .pl{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.fcard .pl svg{width:16px;height:16px;fill:#fff;margin-left:2px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,196px),1fr));gap:14px}
+.gcard{display:grid;grid-template-rows:auto 1fr;border-radius:20px;overflow:hidden;background:var(--surf);border:1px solid var(--line)}
+.gcard .gtop{display:grid;place-items:center;padding:22px 0 26px}
+.gcard .gtop .em{width:84px;height:84px}
+.gcard .gb{display:flex;flex-direction:column;gap:4px;padding:14px 18px 18px}
+.gcard h3{margin:0}.gcard p{margin:0}.gcard .bst{color:var(--mut);font-size:15px;margin:2px 0 10px}
+.gcard .btn{align-self:flex-start;margin-top:auto}
+.pcard,.libc,.card{border-color:color-mix(in srgb,var(--goldl) 18%,var(--line))}
+.pcard{transition:border-color .2s}.pcard:hover{border-color:var(--goldl)}
+.filt button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+</style>
+</head>
+<body>
+<header class="bar">
+<button class="ib" id="back" type="button" aria-label="Zurück" hidden><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div id="ttl">Islam verstehen</div>
+<button class="ib" id="srch" type="button" aria-label="Suchen"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+</header>
+<nav class="nav" id="nav" aria-label="Hauptmenü">
+<a href="#start" data-v="start"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Start</a>
+<a href="#pfad" data-v="pfad"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg>Lernpfad</a>
+<a href="#bibliothek" data-v="bibliothek"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M8 7h8M8 11h6"/></svg>Bibliothek</a>
+<a href="#personen" data-v="personen"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h5M7 14h8M16 9.5h1"/></svg>Personen</a>
+<a href="#ki" data-v="ki"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>KI-Helfer</a>
+<hr class="more">
+<a class="more" href="#filme" data-v="filme"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Lernfilme</a>
+<a class="more" href="#spiel" data-v="spiel"><svg viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>Spiel & Quiz</a>
+<a class="more" href="#zeitstrahl" data-v="zeitstrahl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Zeitstrahl</a>
+<a class="more" href="#karte" data-v="karte"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Orte</a>
+<a class="more" href="#stammbaum" data-v="stammbaum"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><circle cx="5" cy="19.5" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="19" cy="19.5" r="2"/><path d="M12 6.5v13M12 12H5v5.5M12 12h7v5.5"/></svg>Stammbaum</a>
+<a class="more" href="#lexikon" data-v="lexikon"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Lexikon</a>
+<a class="more" href="#quellen" data-v="quellen"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Quellen prüfen</a>
+</nav>
+
+<main id="main">
+<section class="view" id="v-start">
+<div class="home pat" data-p="m"><div class="wrap homeg"><span id="homePlate" style="display:contents"></span><p class="sal" lang="ar">السلام عليكم</p><h1>Die ganze Geschichte des Islams</h1><p>Von Adam bis heute: die Propheten, das Leben Mohammeds ﷺ, zwei Wege nach 632, der Glaube im Alltag und das Ende der Zeit.</p></div></div>
+<div class="wrap cont"><a class="contc" id="contc" href="#k-islam"></a></div>
+<div class="wrap"><figure class="daily" id="daily"></figure></div>
+<div class="wrap sec">
+<h2 class="orn">Deine Reise</h2>
+<div class="journey" id="parts"></div>
+<h2 class="orn" style="margin-top:1.3em">Deine Abzeichen</h2>
+<div class="badges" id="badges"></div>
+<h2 class="orn" style="margin-top:1.3em">Entdecken</h2>
+<div class="tiles sm" id="explore"></div>
+<p class="foot">Recherchiert von Claude, Stand Dezember 2026. Fehler sind möglich, prüfe Wichtiges über die Belege. Symbole statt Personen: Propheten und Gefährten werden bewusst nicht gezeigt.</p>
+</div>
+</section>
+
+<section class="view" id="v-pfad"><div class="wrap sec" style="padding-bottom:0"><h2>Lernpfad</h2><p style="margin:0">Jeder Halt ist ein Kapitel. Nach 632 kannst du zwei Pfade gehen, die sich bei „Heute“ wieder treffen.</p><div class="qlinks"><a href="#zeitstrahl">Zeitstrahl</a><a href="#karte">Orte auf der Karte</a><a href="#stammbaum">Stammbaum</a></div></div>
+<div class="mapwrap"><div id="map" aria-label="Lernkarte"></div></div>
+<div class="legend"><span><span class="amp g">sicher</span> belegt</span><span><span class="amp y">umstritten</span></span><span><span class="amp r">schwach</span> oder Legende</span></div>
+</section>
+
+<section class="view" id="v-kap"><div id="chap"></div></section>
+<section class="view" id="v-person"><div id="persPage"></div></section>
+<section class="view" id="v-bibliothek"><div class="wrap sec" id="libPage"></div></section>
+<section class="view" id="v-filme"><div class="wrap sec" id="filmList"></div></section>
+<section class="view" id="v-film"><div class="wrap sec" id="filmBox"></div></section>
+
+<section class="view" id="v-personen"><div class="wrap sec">
+<h2>Wer war wer?</h2>
+<p style="margin-top:0">Tippe auf eine Person und du siehst alles über sie aus allen Kapiteln. Ohne Bilder, denn Propheten und Gefährten werden nicht gezeigt.</p>
+<input type="search" id="persQ" placeholder="Person suchen, z. B. Bilal, Fatima, Musa" aria-label="Person suchen">
+<div class="filt" id="persF"></div>
+<div class="pgrid" id="pers"></div>
+</div></section>
+
+<section class="view" id="v-ki"><div class="chat">
+<aside class="clist" id="clist"></aside>
+<div class="cmain">
+<div class="chead"><button class="btn ghost small" type="button" id="histBtn">Verlauf</button><b id="chatTitle">Neuer Chat</b><button class="btn small" type="button" id="newChat">+ Neu</button></div>
+<div id="aiLog"></div>
+<div class="chipsq" id="aiChips"></div>
+<form id="aiF"><label for="aiQ" style="position:absolute;left:-9999px">Deine Frage</label><textarea id="aiQ" rows="1" placeholder="Frag etwas, z. B. Wer war Abu Talib?"></textarea><button class="ib" id="mic" type="button" aria-label="Sprechen"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="ib sendb" type="submit" aria-label="Senden"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+<p class="note" id="aiNote">Antwortet einfach und kurz, kann sich aber irren. <a href="#" id="usulBtn">Frage bei Usul.ai nachprüfen</a></p>
+</div></div></section>
+
+<section class="view" id="v-spiel"><div class="wrap sec"><div class="quiz" id="game"></div></div></section>
+<section class="view" id="v-quiz"><div class="wrap sec"><div class="quiz" id="quizBox"></div></div></section>
+<section class="view" id="v-lexikon"><div class="wrap sec"><h2>Lexikon</h2><div class="tabs" id="lexTabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-lm="liste">Liste</button><button type="button" role="tab" aria-selected="false" data-lm="karten">Lernkarten</button></div><div id="lexList"><input type="search" id="lexQ" placeholder="Begriff suchen, z. B. Hidschra, Maula, ﷺ" aria-label="Begriff suchen" style="margin-bottom:16px"><div id="lex"></div></div><div id="lexCards" hidden></div></div></section>
+<section class="view" id="v-zeitstrahl"><div class="wrap sec" id="zeitPage"></div></section>
+<section class="view" id="v-karte"><div class="wrap sec" id="kartePage"></div></section>
+<section class="view" id="v-stammbaum"><div class="wrap sec" id="treePage"></div></section>
+<section class="view" id="v-quellen"><div class="wrap sec">
+<h2>Wie prüft man, ob etwas echt ist?</h2>
+<div class="cards">
+<div class="card"><h3 style="margin-top:0">Koran zuerst</h3><p>Für Muslime ist der Koran sicher überliefert. Alles andere wird geprüft. Viele schöne Geschichten stammen nicht aus dem Koran, sondern aus späteren Erzählungen.</p></div>
+<div class="card"><h3 style="margin-top:0">Ein Hadith hat zwei Teile</h3><p><b>Kette (Isnad):</b> wer es von wem gehört hat.</p><div class="chain"><span>Prophet</span>→<span>Gefährte</span>→<span>Schüler</span>→<span>…</span>→<span>Sammler</span></div><p><b>Text (Matn):</b> Passt er zu Koran und sicherem Wissen?</p></div>
+<div class="card"><h3 style="margin-top:0">Die Stufen</h3><p><b>Mutawatir:</b> so oft überliefert, dass Lüge ausgeschlossen ist. <b>Sahih:</b> echt. <b>Hasan:</b> gut. <b>Da'if:</b> schwach. <b>Maudu':</b> erfunden.</p></div>
+</div>
+<h3>Deine 5 Prüffragen</h3>
+<ol class="card" style="padding-left:36px;margin:0">
+<li><b>Wo steht es?</b> Buch und Nummer. Ohne Quelle: Vorsicht.</li>
+<li><b>Wie ist es bewertet, und von wem?</b></li>
+<li><b>Ist es echt und eindeutig?</b> Ein echter Text kann mehrere Deutungen haben.</li>
+<li><b>Passt es zu Koran und sicherer Geschichte?</b></li>
+<li><b>Ist es ausgeschmückt?</b> Predigten, Filme und Videos erzählen oft mehr, als die Quellen hergeben.</li>
+</ol>
+<h3 id="herkunft">Woher die Inhalte dieser App kommen</h3>
+<div class="cards">
+<div class="card"><h3 style="margin-top:0">Koran</h3><p>Jeder Vers ist mit <a href="https://quran.com/de">quran.com</a> verlinkt. In der App stehen die Verse <b>sinngemäß in einfachem Deutsch</b>, nicht als wörtliche Übersetzung. Für den genauen Wortlaut tippst du den Link an und wählst dort eine deutsche Übersetzung.</p></div>
+<div class="card"><h3 style="margin-top:0">Hadithe</h3><p>Jeder Hadith ist mit Buch und Nummer bei <a href="https://sunnah.com">sunnah.com</a> verlinkt. Buchari und Muslim gelten bei Sunniten als die zuverlässigsten Sammlungen. Bei Tirmidhi, Abu Dawud, Ibn Madscha und Nasa'i steht die Bewertung dabei, wo sie wichtig ist. Schiitische Werke wie al-Kafi oder Nahdsch al-Balagha zeigen die schiitische Sicht.</p></div>
+<div class="card"><h3 style="margin-top:0">Geschichte</h3><p>Frühe Geschichtswerke wie Ibn Ischaq, at-Tabari und Ibn Saad, dazu Chroniken, Augenzeugen und Fachbücher. Viele Berichte darin haben schwache Überliefererketten. Darum sind sie oft gelb markiert.</p></div>
+<div class="card"><h3 style="margin-top:0">Geprüft im Dezember 2026</h3><p>Alle rund 450 Hadith-Nummern wurden auf sunnah.com und alle rund 550 Koranstellen auf quran.com nachgeschlagen und mit dem Text in der App verglichen. Danach wurden alle Kapitel, Personen, das Lexikon, das Quiz und die Filmtexte Satz für Satz geprüft. Was nur in späteren Erzählungen, bei Auslegern oder in der Sira steht, ist jetzt auch im Text so gekennzeichnet („Die Ausleger sagen …“, „Ibn Ischaq erzählt …“). Die Geschichten sind spannend wie ein Roman erzählt, aber ohne neue Fakten: Spannung entsteht durch den Aufbau, nicht durch Erfundenes. Vier neue Kapitel (Leute der Höhle, Luqman, die Halskette, Ka'b ibn Malik) kamen danach dazu. Jede Angabe darin wurde vorher an der Quelle nachgeschlagen. Trotzdem gilt: Diese App ersetzt keinen Gelehrten. Bei religiösen Fragen frag einen Imam oder eine Gelehrte.</p></div>
+</div>
+</div></section>
+</main>
+
+<div id="sheet" hidden role="dialog" aria-label="Suche">
+<div class="bar"><button class="ib" id="sClose" type="button" aria-label="Suche schließen"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><input id="sq" type="search" placeholder="Suchen: Kapitel, Personen, Begriffe, Hadithe" aria-label="Suchbegriff"></div>
+<div id="sres"></div>
+</div>
+<div id="pop" hidden role="dialog"></div>
+<button id="selBtn" type="button" hidden></button>
+<div class="toast" id="toast" hidden></div>
+
+<script src="inhalt.js"></script>
+<script>
+{
+const {CH,EMB,LEX,QZ,DIFF,PERS,LIB,DE,HAD,FILMS,DAY}=window.INHALT;
+const $=id=>document.getElementById(id);
+const AL={g:'sicher',y:'umstritten',r:'schwach'};
+const PART={p:'Teil 1: Die Propheten',m:'Teil 2: Der Prophet Mohammed ﷺ',g:'Teil 3: Die Weggabelung',s:'☀ Pfad der Sunniten',h:'☾ Pfad der Schiiten',z:'Teil 4: Heute',a:'Teil 5: Glaube im Alltag',e:'Teil 6: Das Ende der Zeit'};
+const GR={prophet:['Propheten und ihre Familien','p'],familie:['Familie des Propheten','m'],frau:['Frauen des Propheten','m'],gefaehrte:['Gefährten','s'],imam:['Imame','h'],herrscher:['Herrscher und Gegner','z'],andere:['Weitere Personen','z'],gelehrter:['Gelehrte','g']};
+const by=k=>CH.filter(c=>c.p===k);
+const PM=[...by('p'),...by('m')],G=by('g')[0],S=by('s'),H=by('h'),Z=by('z')[0],A=by('a'),E=by('e');
+const svg=e=>`<svg viewBox="0 0 100 100" aria-hidden="true">${EMB[e]||''}</svg>`;
+/* Sternmuster (Khatam) und Bogenfenster */
+const oct=(cx,cy,R)=>{const r=R*.7654;let d='';for(let k=0;k<16;k++){const a=Math.PI/8*k-Math.PI/2,q=k%2?r:R;d+=(k?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1)}return d+'Z'};
+document.documentElement.style.setProperty('--pat',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='#f3d68f' stroke-opacity='.2' stroke-width='1.1'><path d='${[[0,0],[56,0],[0,56],[56,56]].map(([x,y])=>oct(x,y,28)).join('')}${oct(28,28,11)}'/><circle cx='28' cy='28' r='3.2'/></svg>`)}")`);
+const PLT={p:['#2a130b','#9b5b3a','#f8dcc4','#2e150c'],m:['#06231a','#1f6e50','#e3f4ea','#072a1e'],g:['#1b1322','#5b4a6b','#ede4f3','#1d1525'],s:['#2b1904','#b07a17','#fbe9c2','#2f1c05'],h:['#03201f','#0b7a74','#d8f6f1','#032624'],z:['#24080f','#8a2e3e','#f8dde2','#290a12'],a:['#141e0b','#5e7a3a','#eef4e2','#18230d'],e:['#0c0e26','#3b4183','#e3e4f4','#0e1130']};
+const hsh=t=>{let h=2166136261;for(const ch of t)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
+let PN=0;
+function plate(c,w){const P=PLT[c.p]||PLT.m,n=++PN,R=hsh(c.id||c.e);let r=R;const rnd=()=>((r=Math.imul(r^r>>>15,2246822507)^Math.imul(r^r>>>13,3266489909))>>>0)/4294967296;
+ let st='';for(let i=0;i<15;i++){const x=10+rnd()*100,y=10+rnd()*58,z=.5+rnd()*1.1;if(Math.abs(x-60)<30&&y>44)continue;st+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${z.toFixed(2)}" fill="#fff" opacity="${(.45+rnd()*.5).toFixed(2)}"/>`}
+ const d1=118+rnd()*8,d2=128+rnd()*6,a1=rnd()*30,a2=rnd()*30;
+ const arch='M6 150V64C6 35 28 15 60 4C92 15 114 35 114 64V150Z';
+ return `<span class="plate"${w?` style="--pw:${w}px"`:''} aria-hidden="true"><svg viewBox="0 0 120 150"><defs><linearGradient id="pg${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset=".72" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}" stop-opacity=".9"/></linearGradient><radialGradient id="pm${n}"><stop offset=".55" stop-color="${P[2]}"/><stop offset="1" stop-color="${P[2]}" stop-opacity="0"/></radialGradient><clipPath id="pc${n}"><path d="${arch}"/></clipPath></defs>
+ <g clip-path="url(#pc${n})"><rect width="120" height="150" fill="url(#pg${n})"/>${st}<circle cx="60" cy="82" r="46" fill="url(#pm${n})" opacity=".45"/><circle cx="60" cy="82" r="31" fill="${P[2]}"/>
+ <svg x="34" y="56" width="52" height="52" viewBox="0 0 100 100" style="color:${P[0]};--el:#fffaf0;--ea:#c8402b">${EMB[c.e]||''}</svg>
+ <path d="M0 ${d1}Q${30+a1} ${d1-10} 64 ${d1+2}T120 ${d1-4}V150H0Z" fill="${P[3]}" opacity=".55"/><path d="M0 ${d2}Q${40+a2} ${d2-9} 80 ${d2}T120 ${d2-3}V150H0Z" fill="${P[3]}"/></g>
+ <path d="${arch}" fill="none" stroke="#d9b25c" stroke-width="3"/><path d="M12 150V66C12 40 32 22 60 12C88 22 108 40 108 66V150" fill="none" stroke="#e8cd8a" stroke-opacity=".55" stroke-width="1"/></svg></span>`}
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const escH=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const slug=n=>n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const mono=n=>n.replace(/^(al-|asch-|at-|as-)/,'').charAt(0);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const PBY={};PERS.forEach(p=>PBY[slug(p[0])]=p);
+const ICO={zeit:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',karte:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',baum:'<circle cx="12" cy="4.5" r="2"/><circle cx="5" cy="19.5" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="19" cy="19.5" r="2"/><path d="M12 6.5v13M12 12H5v5.5M12 12h7v5.5"/>',buch:'<path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M8 7h8M8 11h6"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',pers:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h5M7 14h8M16 9.5h1"/>',lex:'<path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/>',spiel:'<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17h.01"/>',ki:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',quelle:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>'};
+const ico=(k,c)=>`<span class="ico" style="--c:${c}"><svg viewBox="0 0 24 24">${ICO[k]}</svg></span>`;
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
+
+/* Speicher: sofort im Gerät, dauerhaft in der App-Datenbank, wenn verfügbar */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ST={db:null,uid:null,q:{},ready:null};
+ST.ready=(async()=>{try{if(!window.claude||!window.claude.use)return;const [db,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(db&&u){const id=await u.id();if(id){ST.db=db;ST.uid=id}}}catch(e){}})();
+function dbDoc(k){return ST.db.collection('data/users/'+ST.uid).doc(k)}
+function dbSet(k,v){if(!ST.db)return;const prev=ST.q[k]||Promise.resolve();ST.q[k]=prev.then(()=>dbDoc(k).set(v)).catch(()=>{})}
+function dbDel(k){if(!ST.db)return;const prev=ST.q[k]||Promise.resolve();ST.q[k]=prev.then(()=>dbDoc(k).delete()).catch(()=>{})}
+
+let read=LS.get('iv2-read',{}),path=LS.get('iv2-path',''),cqs=LS.get('iv2-cq',{});if(typeof path!=='string')path='';
+function saveProg(){LS.set('iv2-read',read);LS.set('iv2-path',path);dbSet('progress',{read,path,t:Date.now()})}
+ST.ready.then(async()=>{if(!ST.db)return;try{const s=await dbDoc('progress').get();if(s.exists){const d=s.data();read={...d.read,...read};if(!path&&d.path)path=d.path;LS.set('iv2-read',read);if($('v-start').classList.contains('on'))renderStart();if($('v-pfad').classList.contains('on'))drawMap()}}catch(e){}});
+const cnt=a=>a.filter(c=>read[c.id]).length;
+function nextUp(){const f=a=>a.find(c=>!read[c.id]);const a=f(PM)||(!read.gabelung&&G);if(a)return a;const first=path==='h'?H:S,second=path==='h'?S:H;return f(first)||(!read.heute&&Z)||f(second)||f(A)||f(E)||null}
+
+/* Start */
+function renderStart(){
+ const n=nextUp()||CH[0],any=Object.keys(read).length,all=CH.length,done=cnt(CH);
+ $('homePlate').innerHTML=plate({p:'m',e:'kaaba',id:'start-kaaba'});
+ $('contc').href='#k-'+n.id;$('contc').innerHTML=`${plate(n)}<span><small>${any?'Weiterlesen':'Hier beginnen'}: ${PART[n.p]}</small><b>${n.t}</b><span class="bar2"><i style="width:${done/all*100}%"></i></span><small>${done} von ${all} Kapiteln gelesen</small></span><span class="btn go">${any?'Weiterlesen':'Jetzt anfangen'}</span>`;
+ const parts=[['p',by('p'),'pfad-p'],['m',by('m'),'pfad-m'],['s',S,'pfad-s'],['h',H,'pfad-h'],['a',A,'pfad-a'],['e',E,'pfad-e']];
+ $('parts').innerHTML=parts.map(([k,l,h])=>{const t=PART[k].split(': '),pick=[l[1]||l[0],l[0],l[2]||l[0]];return `<a class="pb pat" data-p="${k}" href="#${h}"><span><small>${t.length>1?t[0]+', ':''}${l.length} Kapitel</small><b>${t[t.length-1]}</b><span class="bar2"><i style="width:${cnt(l)/l.length*100}%"></i></span><small>${cnt(l)} von ${l.length} gelesen</small></span><span class="fan">${pick.map(c=>plate(c)).join('')}</span></a>`}).join('');
+ {const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),it=DAY[(n+d.getFullYear())%DAY.length],lab={v:'Vers des Tages',h:'Hadith des Tages',w:'Wort des Tages'}[it[0]];$('daily').innerHTML=`<figcaption>${lab}</figcaption><blockquote>${it[1]}</blockquote><div class="dsrc"><span>${it[2]}</span><button class="btn ghost small" type="button" id="dcopy">Kopieren</button></div>`;$('dcopy').onclick=()=>{const t=`„${it[1]}“ (${$('daily').querySelector('.dsrc span').textContent})`;try{navigator.clipboard.writeText(t).then(()=>toast('Kopiert. Du kannst es jetzt teilen.'),()=>toast('Kopieren ging nicht.'))}catch(e){toast('Kopieren ging nicht.')}}}
+ {const B=Object.keys(PART).map(k=>{const l=by(k),n=l.filter(c=>read[c.id]).length;return {k,t:PART[k].replace(/^Teil \d: |^[☀☾] /,''),n,all:l.length,c:l[0]}}).filter(b=>b.all);const nq=CH.filter(c=>cqs[c.id]).length;$('badges').innerHTML=B.map(b=>`<div class="bdg${b.n===b.all?' got':''}" title="${b.n} von ${b.all} Kapiteln gelesen"><span class="bem pat" data-p="${b.k}">${b.c?svg(b.c.e):''}</span><b>${b.t}</b><small>${b.n===b.all?'Geschafft':b.n+' von '+b.all}</small></div>`).join('')+`<div class="bdg${nq===CH.length?' got':''}"><span class="bem pat" data-p="a">${svg('buch')}</span><b>Alle Kapitel-Checks</b><small>${nq===CH.length?'Geschafft':nq+' von '+CH.length}</small></div>`}
+ $('explore').innerHTML=[['bibliothek','buch','Hadith-Bibliothek','var(--sun)'],['filme','film','Lernfilme','var(--acc)'],['personen','pers','Personen','var(--shi)'],['ki','ki','KI-Helfer','var(--gold)'],['spiel','spiel','Spiel','var(--sun)'],['quiz','quiz','Quiz','var(--shi)'],['zeitstrahl','zeit','Zeitstrahl','var(--acc)'],['karte','karte','Orte','var(--shi)'],['stammbaum','baum','Stammbaum','var(--gold)'],['lexikon','lex','Lexikon','var(--com)'],['quellen','quelle','Quellen prüfen','var(--g)']].map(t=>`<a class="tile" href="#${t[0]}">${ico(t[1],t[3])}<b style="font-size:17px">${t[2]}</b></a>`).join('');
+}
+/* Stammbaum */
+const TREES=[
+{id:'propheten',t:'Von Adam bis Isa',d:'Viele Propheten gehören zu einer großen Familie. Gestrichelte Linien bedeuten: Dazwischen liegen viele Generationen. Manche Verbindungen kennen wir nur aus der Überlieferung.',n:
+['Adam','Adam','pr','und Hawwa, die ersten Menschen',[
+ ['viele Generationen','','gap','',[
+  ['Nuh','Nuh','pr','die Arche',[
+   ['viele Generationen','','gap','',[['Hud','Hud','pr','zum Volk Ad'],['Salih','Salih','pr','zum Volk Thamud']]],
+   ['viele Generationen','','gap','',[
+    ['Azar','Azar','x','Vater Ibrahims',[
+     ['Ibrahim','Ibrahim','pr','Freund Gottes, mit Hadschar und Sara',[
+      ['Ismail','Ismail','pr','Sohn Hadschars, baut mit Ibrahim die Kaaba',[
+       ['etwa 2500 Jahre: die Araber von Mekka','','gap','',[['Mohammed ﷺ','','pr','der letzte Prophet, siehe zweiter Baum']]]]],
+      ['Ishaq','Ishaq','pr','Sohn Saras',[
+       ['Yaqub','Yaqub','pr','auch Israel genannt, zwölf Söhne',[
+        ['Yusuf','Yusuf','pr','und sein Bruder Binyamin'],
+        ['viele Generationen','','gap','über Yaqubs Sohn Levi',[['Musa','Musa','pr','die Tora'],['Harun','Harun','pr','Musas Bruder']]],
+        ['viele Generationen','','gap','über Yaqubs Sohn Yehuda',[['Dawud','Dawud','pr','die Psalmen',[['Sulaiman','Sulaiman','pr','sein Sohn']]]]],
+        ['viele Generationen','','gap','die Familie Imran',[['Zakariya','Zakariya','pr','Onkel Maryams',[['Yahya','Yahya','pr','Johannes']]],['Maryam','Maryam','fa','Tochter Imrans',[['Isa','Isa','pr','Jesus, ohne Vater geboren']]]]],
+        ['','','gap','',[['Yunus','Yunus','pr','aus den Kindern Israels, nach der Überlieferung']]]]],
+       ['','','gap','',[['Ayyub','Ayyub','pr','nach der Überlieferung über Ishaqs Sohn Esau']]]]],
+      ['','','gap','',[['Schu\'aib','Schu\'aib','pr','zu Madyan, nach der Überlieferung ein Nachkomme Ibrahims']]]]],
+     ['','','gap','über Ibrahims Bruder Haran',[['Lut','Lut','pr','Neffe Ibrahims']]]]]]]]]]]]]},
+{id:'familie',t:'Die Familie des Propheten',d:'Alle stammen aus dem Stamm Quraisch in Mekka. Hier siehst du, warum Haschimiten und Umayyaden Verwandte und doch oft Rivalen waren, und wie die zwölf Imame von Mohammed ﷺ abstammen.',n:
+['Abd Manaf','','x','Urgroßvater des Großvaters',[
+ ['Haschim','','x','nach ihm heißt die Familie „Haschimiten“',[
+  ['Abd al-Muttalib','Abd al-Muttalib','fa','Großvater des Propheten',[
+   ['Abdullah','Abdullah ibn Abd al-Muttalib','fa','und Amina, die Eltern',[
+    ['Mohammed ﷺ','','pr','mit Chadidscha sechs Kinder, mit Maria ein Sohn',[
+     ['Qasim','','fa','starb als Kind'],['Zainab','Zainab bint Mohammed','fa',''],['Ruqayya','Ruqayya','fa','heiratete Uthman'],['Umm Kulthum','Umm Kulthum bint Mohammed','fa','heiratete nach Ruqayyas Tod Uthman'],
+     ['Fatima','Fatima','fa','heiratete Ali',[
+      ['Hasan','Hasan','im','2. Imam',[['Qasim','Qasim ibn al-Hasan','fa','fiel in Kerbela']]],
+      ['Husain','Husain','im','3. Imam, Kerbela',[
+       ['Ali al-Akbar und Ali al-Asghar','Ali al-Akbar','fa','fielen in Kerbela'],
+       ['Die Imame 4 bis 12','','chain','jeweils vom Vater zum Sohn',[['Ali Zain al-Abidin','Ali Zain al-Abidin','im','4. Imam, überlebte Kerbela'],['Muhammad al-Baqir','Muhammad al-Baqir','im','5. Imam; sein Bruder Zaid ist Namensgeber der Zaiditen'],['Dschafar as-Sadiq','Dschafar as-Sadiq','im','6. Imam'],['Musa al-Kazim','Musa al-Kazim','im','7. Imam'],['Ali ar-Rida','Ali ar-Rida','im','8. Imam'],['Muhammad al-Dschawad','Muhammad al-Dschawad','im','9. Imam'],['Ali al-Hadi','Ali al-Hadi','im','10. Imam'],['Hasan al-Askari','Hasan al-Askari','im','11. Imam'],['Muhammad al-Mahdi','Muhammad al-Mahdi','im','12. Imam, für Schiiten verborgen']]]]],
+      ['Zainab','Zainab bint Ali','fa','die Stimme nach Kerbela'],['Umm Kulthum','','fa','']]],
+     ['Abdullah','','fa','starb als Kind'],['Ibrahim','','fa','Sohn Marias, starb mit anderthalb Jahren']]]]],
+   ['Abu Talib','Abu Talib','fa','zog den Propheten groß',[
+    ['Ali','Ali','ki','4. Kalif und 1. Imam, heiratete Fatima'],['Dschafar','Dschafar ibn Abi Talib','fa','führte die Muslime nach Abessinien'],['Aqil','','fa','',[['Muslim ibn Aqil','Muslim ibn Aqil','fa','Husains Bote nach Kufa']]]]],
+   ['Hamza','Hamza','fa','„Löwe Gottes“, fiel bei Uhud'],
+   ['Abbas','Abbas ibn Abd al-Muttalib','fa','',[['viele Generationen','','gap','',[['die Abbasiden','','x','Kalifen in Bagdad, z. B. Harun ar-Raschid']]]]],
+   ['Abu Lahab','Abu Lahab','x','Onkel und Gegner']]]]],
+ ['Abd Schams','','x','',[
+  ['Umayya','','x','nach ihm heißen die „Umayyaden“',[
+   ['Harb','','x','',[['Abu Sufyan','Abu Sufyan','x','lange Gegner, dann Muslim',[['Muawiya','Muawiya','x','erster Umayyaden-Kalif',[['Yazid','Yazid','x','Kerbela']]]]]]],
+   ['Abu l-As','','x','',[['Affan','','x','',[['Uthman','Uthman','ka','3. Kalif, heiratete Ruqayya und Umm Kulthum']]],['al-Hakam','','x','',[['Marwan','Marwan','x','von ihm stammen die späteren Umayyaden ab']]]]]]]]]]]},
+];
+function treeChip(n,pre){const [l,p,k,no]=n,href=p?'#p-'+slug(p):'';const nt=[pre,no].filter(Boolean).join(', ');const lab=`<span class="nl">${l}</span>${nt?`<span class="nt">${nt}</span>`:''}`;return href?`<a class="nd k-${k}" href="${href}">${lab}</a>`:`<span class="nd k-${k}">${lab}</span>`}
+function treeKids(ch){return (ch||[]).flatMap(c=>c[2]==='gap'?(c[4]||[]).map(x=>({n:x,far:1,pre:c[3]})):[{n:c}])}
+function treeNode(it){const n=it.n||it,ch=n[4];if(n[2]==='chain')return `<li class="far0"><span class="nd k-gap"><span class="nl">${n[0]}</span><span class="nt">${n[3]}</span></span><ol class="ichain">${ch.map(x=>`<li>${treeChip(x)}</li>`).join('')}</ol></li>`;const kids=treeKids(ch);return `<li${it.far?' class="far"':''}>${treeChip(n,it.pre)}${kids.length?`<ul>${kids.map(treeNode).join('')}</ul>`:''}</li>`}
+function renderTree(){const t=TREES.find(x=>x.id===treeTab)||TREES[0];$('treePage').innerHTML=`<h2>Stammbaum</h2><div class="tabs" role="tablist">${TREES.map(x=>`<button type="button" role="tab" aria-selected="${x.id===t.id}" data-tree="${x.id}">${x.t}</button>`).join('')}</div><p>${t.d}</p><div class="tlegend"><span class="nd k-pr"><span class="nl">Prophet</span></span><span class="nd k-im"><span class="nl">Imam</span></span><span class="nd k-ka"><span class="nl">Kalif</span></span><span class="tl-far">gestrichelt: viele Generationen dazwischen</span></div><div class="treebox"><ul class="tree">${treeNode({n:t.n})}</ul></div><p class="foot">Tippe auf einen Namen, um alles über die Person zu lesen. Abu Bakr und Umar gehören zu anderen Familien der Quraisch. Ihre Töchter Aischa und Hafsa waren Frauen des Propheten. Viele Schiiten halten nur Fatima für eine leibliche Tochter des Propheten und Zainab, Ruqayya und Umm Kulthum für Töchter aus Chadidschas Verwandtschaft.</p>`;
+ $('treePage').querySelectorAll('[data-tree]').forEach(b=>b.onclick=()=>{location.hash='stammbaum-'+b.dataset.tree})}
+let treeTab='propheten';
+const FAM={};(function(){const walk=(n,par,tid,far)=>{if(n[2]==='gap'){(n[4]||[]).forEach(c=>walk(c,par,tid,1));return}
+ if(n[2]==='chain'){let pr=par;(n[4]||[]).forEach((c,i)=>{walk(c,pr,tid,0);if(i&&pr[1]&&FAM[pr[1]])FAM[pr[1]].kids.push([c,0]);pr=c});return}
+ const me=n[1];if(me){const f=FAM[me]||(FAM[me]={par:null,far:0,kids:[],tree:tid});if(par&&!f.par){f.par=par;f.far=far}}
+ if(par&&par[1]&&me){}
+ (n[4]||[]).forEach(c=>{walk(c,n,tid,0)});
+ if(me){const f=FAM[me];const add=(c,fr)=>{if(c[2]==='gap'){(c[4]||[]).forEach(x=>add(x,1));return}if(c[2]==='chain'){if(c[4]&&c[4][0])add(c[4][0],0);return}f.kids.push([c,fr])};(n[4]||[]).forEach(c=>add(c,0))}};
+ TREES.forEach(t=>walk(t.n,null,t.id,0))})();
+const PAR2={'Ismail':['Hadschar','Hadschar'],'Ishaq':['Sara','Sara'],'Hasan':['Ali','Ali'],'Husain':['Ali','Ali'],'Zainab bint Ali':['Ali','Ali'],'Mohammed':['Amina','Amina'],'Zainab bint Mohammed':['Chadidscha','Chadidscha'],'Ruqayya':['Chadidscha','Chadidscha'],'Umm Kulthum bint Mohammed':['Chadidscha','Chadidscha'],'Fatima':['Chadidscha','Chadidscha'],'Yahya':['Zakariyas Frau',''],'Ali':['Fatima bint Asad','']};
+function famHTML(p){const f=FAM[p[0]];if(!f)return '';const chip=(n,fr)=>{const l=n[0]+(fr?' <small>(Nachfahre)</small>':'');return n[1]?`<a href="#p-${slug(n[1])}">${l}</a>`:`<span>${l}</span>`};const p2=PAR2[p[0]];if(p2&&f.par&&!f.far&&!f._p2){f._p2=1}
+ return `<h3>Familie</h3><div class="fam">${f.par?`<div><b>${f.far?'Vorfahr':'Eltern'}</b><div class="pch">${chip(f.par,0)}${p2&&!f.far?chip([p2[0],p2[1]],0):''}</div></div>`:''}${f.kids.length?`<div><b>${f.kids.some(k=>!k[1])?'Kinder':'Nachkommen'}</b><div class="pch">${f.kids.map(k=>chip(k[0],k[1])).join('')}</div></div>`:''}</div><p><a class="btn ghost small" href="#stammbaum-${f.tree}">Im Stammbaum ansehen</a></p>`}
+/* Zeitstrahl */
+const ZEIT=[
+['Vor Mohammed ﷺ','Die Jahreszahlen der frühen Propheten kennt niemand genau. Die Reihenfolge stammt aus Koran, Tora und Überlieferung.',[
+ ['?','Adam, Nuh, Hud und Salih','Die frühesten Propheten, lange vor jeder Geschichtsschreibung','adam'],
+ ['um 2000 v. Chr.?','Ibrahim','Er baut mit Ismail die Kaaba. Datum sehr unsicher','ibrahim'],
+ ['um 1300 v. Chr.?','Musa','Auszug aus Ägypten, die Tora','musa'],
+ ['um 1000 v. Chr.','Dawud und Sulaiman','Könige und Propheten in Jerusalem','dawud-sulaiman'],
+ ['um Christi Geburt','Isa','Geboren von Maryam, ohne Vater','isa']]],
+['Das Leben des Propheten','',[
+ ['570','Geburt Mohammeds ﷺ','Im „Jahr des Elefanten“ in Mekka','jugend'],
+ ['595','Heirat mit Chadidscha','','familie'],
+ ['610','Die erste Offenbarung','In der Höhle Hira: „Lies!“','offenbarung'],
+ ['615','Flucht nach Abessinien','Muslime finden Schutz beim christlichen König','mekka-zeit'],
+ ['619','Das Jahr der Trauer','Chadidscha und Abu Talib sterben','mekka-zeit'],
+ ['um 620','Die Nachtreise','Nach Jerusalem und durch die Himmel','nachtreise'],
+ ['622','Die Hidschra','Auswanderung nach Medina. Hier beginnt der islamische Kalender','hidschra'],
+ ['624','Schlacht von Badr','','medina'],
+ ['625','Schlacht von Uhud','','medina'],
+ ['um 627','Die Verleumdung','Aischas Halskette und die Verse der Sure an-Nur','ifk'],
+ ['628','Vertrag von Hudaibiya','','medina'],
+ ['630','Befreiung Mekkas','Fast ohne Blutvergießen','befreiung'],
+ ['630','Feldzug nach Tabuk','Ka\'b ibn Malik und die drei, die zurückblieben','kab'],
+ ['632','Abschied und Tod','Abschiedspredigt, Ghadir Chumm, Tod in Medina','abschied']]],
+['Nach 632: zwei Wege','',[
+ ['632','Abu Bakr wird Kalif','Für Sunniten der erste Kalif','abu-bakr','s'],
+ ['632','Ali ist der erste Imam','Für Schiiten vom Propheten bestimmt','ali-imam','h'],
+ ['634','Umar wird Kalif','Jerusalem wird 637/638 friedlich übergeben','umar','s'],
+ ['644','Uthman wird Kalif','Der Koran wird in einer Fassung abgeschrieben','uthman','s'],
+ ['656','Ali wird Kalif','Kamelschlacht, ein Jahr später Siffin','ali-kalif'],
+ ['661','Ali wird ermordet','Hasan schließt Frieden, Muawiya herrscht','hasan-imam'],
+ ['680','Kerbela','Husain und seine Familie sterben am 10. Muharram','husain'],
+ ['691','Der Felsendom','In Jerusalem gebaut','umayyaden','s']]],
+['Reiche und Gelehrte','',[
+ ['711','Al-Andalus','Muslime kommen nach Spanien','andalus'],
+ ['750','Die Abbasiden','Bagdad wird die Hauptstadt der Welt','bagdad'],
+ ['765','Tod Dschafar as-Sadiqs','Lehrer vieler Gelehrter, 6. Imam','imame','h'],
+ ['818','Tod Ali ar-Ridas','Der 8. Imam, begraben in Maschhad','imame','h'],
+ ['um 830','Haus der Weisheit','Übersetzer und Forscher in Bagdad','bagdad'],
+ ['870','Tod al-Bucharis','Seine Sammlung gilt Sunniten als die sicherste','gelehrte','s'],
+ ['874','Die kleine Verborgenheit','Der 12. Imam zieht sich zurück','ghaiba','h'],
+ ['941','Die große Verborgenheit','','ghaiba','h'],
+ ['1099','Kreuzfahrer in Jerusalem','','osmanen'],
+ ['1187','Saladin befreit Jerusalem','','osmanen','s'],
+ ['1258','Die Mongolen zerstören Bagdad','','bagdad'],
+ ['1453','Istanbul','Die Osmanen erobern Konstantinopel','osmanen','s'],
+ ['1492','Fall von Granada','Ende von al-Andalus','andalus'],
+ ['1501','Iran wird schiitisch','Die Safawiden kommen an die Macht','iran','h']]],
+['Neuzeit und heute','',[
+ ['1924','Ende des Kalifats','Die Türkei schafft es ab','osmanen'],
+ ['1932','Saudi-Arabien','Der Staat wird gegründet','moderne'],
+ ['1979','Revolution im Iran','Und im selben Jahr der Angriff auf die heilige Moschee in Mekka','iran'],
+ ['heute','Fast zwei Milliarden Muslime','Etwa 85 bis 90 von 100 sind Sunniten','heute']]]];
+function renderZeit(){$('zeitPage').innerHTML=`<h2>Zeitstrahl</h2><p>Von Adam bis heute auf einen Blick. Tippe auf ein Ereignis, um das Kapitel zu öffnen. <span class="nd k-ka zmini"><span class="nl">sunnitisch</span></span> <span class="nd k-im zmini"><span class="nl">schiitisch</span></span></p>`+ZEIT.map((e,ei)=>`<section class="zera" data-e="${ei}"><h3>${e[0]}</h3>${e[1]?`<p class="zd">${e[1]}</p>`:''}<ol class="zl">${e[2].map(z=>{const c=CH.find(x=>x.id===z[3]);return `<li class="${z[4]?'z'+z[4]:''}"><span class="zy">${z[0]}</span><a href="#k-${z[3]}" data-p="${c?c.p:''}"><b>${z[1]}</b>${z[2]?`<small>${z[2]}</small>`:''}</a></li>`}).join('')}</ol></section>`).join('')}
+/* Karte */
+const ORTE=[
+['Mekka',39.83,21.42,'Die Kaaba. Hier wurde der Prophet geboren und empfing die erste Offenbarung.','mekka',1,'l'],
+['Medina',39.61,24.47,'Die Stadt des Propheten nach der Hidschra. Hier ist sein Grab.','hidschra',1],
+['Badr',38.77,23.73,'Erste große Schlacht der Muslime, 624.','medina',0],
+['Taif',40.6,21.1,'Der Prophet wurde hier mit Steinen vertrieben.','mekka-zeit',0],
+['Jemen',44.2,15.35,'Von hier zog Abraha mit dem Elefanten gegen Mekka.','jugend',0],
+['Aksum',38.72,14.13,'Das Reich des gerechten Königs von Abessinien, der die Muslime schützte.','mekka-zeit',0,'l'],
+['al-Hidschr',37.95,26.79,'Felsenstadt, die mit dem Volk Thamud verbunden wird.','hud-salih',0],
+['al-Ahqaf',48.6,17.2,'Sanddünen im Süden Arabiens, die Heimat des Volkes Ad nach der Überlieferung.','hud-salih',0],
+['Jerusalem',35.23,31.78,'Al-Aqsa, Ziel der Nachtreise, die erste Gebetsrichtung. Nahebei Hebron mit dem Grab Ibrahims.','nachtreise',1,'l'],
+['Damaskus',36.29,33.51,'Hauptstadt der Umayyaden. Hier soll Isa beim weißen Minarett herabkommen.','umayyaden',0],
+['Sinai',33.97,28.54,'Der Berg, an dem Gott zu Musa sprach.','musa',0,'l','arab'],
+['Madyan',35.0,28.2,'Hierhin floh Musa. Das Volk Schu\'aibs.','lut-schuaib',0,'d'],
+['Siffin',38.8,35.95,'Schlacht zwischen Ali und Muawiya, 657.','ali-kalif',0],
+['Kairo',31.24,30.04,'Ägypten am Nil: das Land Yusufs und Musas, später die al-Azhar-Universität.','yusuf',1,'l'],
+['Bagdad',44.36,33.31,'Hauptstadt der Abbasiden, Haus der Weisheit.','bagdad',1,'l'],
+['Kufa und Nadschaf',44.4,32.0,'Alis Hauptstadt und sein Grab.','ali-kalif',0],
+['Kerbela',44.02,32.62,'Hier starb Husain 680.','husain',0],
+['Samarra',43.87,34.2,'Gräber des 10. und 11. Imams. Hier begann die Verborgenheit.','ghaiba',0],
+['Basra',47.8,30.5,'Kamelschlacht 656, Stadt Hasan al-Basris und Rabias.','ali-kalif',0],
+['Ur',46.1,30.96,'Nach alter Überlieferung die Heimat Ibrahims.','ibrahim',0],
+['Ninive',43.15,36.36,'Die Stadt, zu der Yunus geschickt wurde, beim heutigen Mosul.','yunus-ayyub',0],
+['Tabuk',36.57,28.38,'Ziel des letzten Feldzugs des Propheten, 630. Ka\'b ibn Malik blieb in Medina zurück.','kab',0],
+['Ephesus',27.34,37.94,'Hier verortet die christliche Legende die Siebenschläfer. Der Koran nennt keinen Ort.','kahf',0],
+['Córdoba und Granada',-4.2,37.6,'Hauptstädte von al-Andalus, die große Moschee und die Alhambra.','andalus',1],
+['Istanbul',28.98,41.01,'Hauptstadt der Osmanen seit 1453.','osmanen',1],
+['Qom',50.88,34.64,'Wichtige Stadt schiitischer Gelehrsamkeit.','iran',0],
+['Isfahan',51.67,32.65,'Prachtstadt der Safawiden.','iran',1],
+['Maschhad',59.6,36.3,'Grab des 8. Imams Ali ar-Rida.','imame',1],
+['Buchara',64.4,39.77,'Heimat al-Bucharis.','gelehrte',1]];
+const REG={'all':['Übersicht',-10,66,11,46.5],'arab':['Arabien',33.5,50,12.5,29.0],'sham':['Syrien und Palästina',32.5,40.5,26.9,37.2],'irak':['Irak',41.5,48.8,29.6,37],'iran':['Iran',47,66,28,41]};
+const SEAS=[
+[[-10,46.5],[-1.2,46.5],[-1.5,43.4],[-3.8,43.5],[-8,43.7],[-9.3,43],[-8.8,41.5],[-9.5,38.7],[-8.9,37],[-6.3,36.5],[-5.6,36.05],[-5.9,35.8],[-6.8,34],[-7.6,33.6],[-9.6,30.4],[-10,29.5]],
+[[-5.6,36.1],[-4.4,36.7],[-2.5,36.8],[-1,37.6],[-0.3,39.5],[2.2,41.4],[3.2,42.3],[5.4,43.3],[8.9,44.4],[10.3,43.5],[12.3,41.7],[14.3,40.8],[15.7,38],[17.1,39],[18.5,40.1],[19.4,41.8],[20.1,39.5],[21.1,37.7],[22.5,36.4],[23.7,37.9],[24,38.8],[22.9,40.6],[26,40.8],[26.4,40],[27.1,38.4],[27.4,37],[28.5,36.6],[30.6,36.8],[32.5,36.1],[34.6,36.8],[36,36.6],[35.8,35.5],[35.5,33.9],[34.9,32.8],[34.5,31.5],[32.3,31.3],[30,31.4],[25.2,31.6],[20.1,32.1],[19,30.3],[15.2,32.4],[13.2,32.9],[10.9,33.8],[10.2,36.8],[9.9,37.3],[7.8,36.9],[3.1,36.8],[-0.6,35.7],[-2.9,35.3],[-5.3,35.9]],
+[[28.9,41.2],[28.6,43.4],[29.7,45.3],[30.7,46.5],[33.5,46.1],[33.6,44.5],[36.5,45.3],[37.6,44.7],[39.7,43.6],[41.6,41.6],[39.7,41],[36.3,41.3],[34,42],[31.4,41.2]],
+[[46.7,44.5],[47.5,43],[49.9,40.4],[49,38.3],[50.3,37.3],[53.9,36.9],[53.9,40],[52.8,41.5],[51.2,43.4],[53,45.3],[50,46.5],[47.5,46.5]],
+[[32.5,29.9],[34.2,27.8],[34.9,29.5],[35.2,28],[36.5,26],[37.9,24.1],[39.1,21.5],[40.5,19],[42.6,16.4],[43.4,12.7],[43.1,12.6],[42.2,13.6],[39.5,15.6],[37.3,18.7],[35.6,23.9],[34,26.3]],
+[[43.4,12.7],[45,12.8],[48.7,14],[52.2,15.6],[55,17],[57.8,18.9],[59.8,22.5],[58.6,23.6],[56.3,24.9],[56.4,26.4],[55.3,25.3],[54.4,24.5],[51.6,24.2],[51.6,25.9],[51,26.1],[50.2,26.2],[49.7,27],[48,29.4],[48.8,30],[50.3,29.3],[50.8,28.9],[52.6,27.4],[54.8,26.5],[56.3,27.2],[57.3,25.8],[61.6,25.2],[66,25],[66,11],[51.2,11.8],[45,10.4],[43.2,11.6]]];
+const ISL=[[[12.4,38.1],[15.6,38.3],[15.1,36.7],[12.6,37.6]],[[23.5,35.6],[26.3,35.3],[26.2,35],[23.6,35.2]],[[32.3,35.1],[34.6,35.7],[34,34.6],[32.5,34.7]],[[8.2,41.2],[9.8,41.1],[9.6,39.1],[8.4,38.9]],[[8.6,42.9],[9.5,43],[9.4,41.4],[8.8,41.6]]];
+const RIV=[[[31.2,30.1],[30.9,27.5],[32.9,24.1],[33.3,21],[32.5,15.6],[32.5,11]],[[38,37.5],[38.3,36],[40.1,35.3],[42,34.4],[44.3,32.5],[46.4,31],[47.6,30.6],[48.8,30]],[[40.2,37.9],[43.1,36.3],[44.4,33.3],[46,31.9],[47.4,31]]];
+const PX=(lo,la)=>[lo*.87,-la];
+let REGK='all';
+function renderKarte(){const r=REG[REGK],[x0,y1]=PX(r[1],r[3]),[x1,y0]=PX(r[2],r[4]),W=x1-x0,H=y1-y0;const pts=a=>a.map(p=>PX(...p).map(v=>v.toFixed(2)).join(',')).join(' ');
+ const svg=`<svg viewBox="${x0} ${y0} ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect x="${x0}" y="${y0}" width="${W}" height="${H}" class="land"/>${SEAS.map(s=>`<polygon class="sea" points="${pts(s)}"/>`).join('')}${ISL.map(s=>`<polygon class="land" points="${pts(s)}"/>`).join('')}${RIV.map(s=>`<polyline class="riv" points="${pts(s)}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`;
+ const vis=ORTE.map((o,i)=>[o,i]).filter(([o])=>(REGK==='all'?o[5]:1)&&o[1]>=r[1]&&o[1]<=r[2]&&o[2]>=r[3]&&o[2]<=r[4]&&!(o[7]||'').includes(REGK));
+ const mk=vis.map(([o,i],k)=>{const [x,y]=PX(o[1],o[2]);const l=(x-x0)/W*100,t=(y-y0)/H*100;return `<button type="button" class="mk${o[6]==='d'?' dwn':l>70||o[6]==='l'?' lft':''}" style="left:${l}%;top:${t}%" data-o="${i}"><i>${k+1}</i><span>${o[0]}</span></button>`}).join('');
+ $('kartePage').innerHTML=`<h2>Wichtige Orte</h2><p>Eine vereinfachte Karte. Wähle eine Gegend und tippe auf einen Ort.</p><div class="tabs">${Object.entries(REG).map(([k,v])=>`<button type="button" aria-selected="${k===REGK}" data-r="${k}">${v[0]}</button>`).join('')}</div><div class="kmap${REGK==='all'?' ov':''}" style="aspect-ratio:${W.toFixed(2)}/${H.toFixed(2)}">${svg}${mk}</div><ol class="olist">${vis.map(([o,i],k)=>`<li><i>${k+1}</i><div><b>${o[0]}</b><p>${o[3]}</p><a href="#k-${o[4]}">Zum Kapitel „${(CH.find(c=>c.id===o[4])||{}).t}“</a></div></li>`).join('')}</ol>`;
+ $('kartePage').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.r==='all'?'karte':'karte-'+b.dataset.r});
+ $('kartePage').querySelectorAll('.mk').forEach(b=>b.onclick=()=>{const li=$('kartePage').querySelectorAll('.olist li')[[...$('kartePage').querySelectorAll('.mk')].indexOf(b)];li.scrollIntoView({behavior:'smooth',block:'center'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash')})}
+/* Lernpfad */
+const map=$('map');let mapScroll=null;
+function drawMap(){
+ const W=map.clientWidth;if(!W)return;
+ const nx=nextUp();let y=20,k=0,html='';const P={};
+ const head=(t,id)=>{html+=`<h3 class="mh" data-part="${id}" style="top:${y}px"><span class="pat" data-p="${id}">${t}</span></h3>`;y+=78};
+ const node=(c,x,yy,side,lw)=>{P[c.id]=[x,yy];const st=read[c.id]?'read':(nx&&nx.id===c.id?'next':'todo');const pos=side==='b'?`left:${-lw/2}px;width:${lw}px`:`width:${lw}px`;
+  html+=`<a class="node ${st}" data-p="${c.p}" href="#k-${c.id}" style="left:${x}px;top:${yy}px"><span class="badge">${plate(c)}</span><span class="lab ${side}" style="${pos}"><small>${c.y}</small><b>${c.t}</b></span></a>`};
+ const single=list=>list.forEach(c=>{y+=44;const x=W/2+Math.sin(k++*1.2)*W*.2,side=x<=W/2?'r':'l';node(c,x,y,side,(side==='r'?W-x:x)-62);y+=80});
+ head(PART.p,'p');single(by('p'));y+=10;head(PART.m,'m');single(by('m'));y+=10;
+ head(PART.g,'g');y+=44;node(G,W/2,y,'b',Math.min(300,W*.8));y+=150;
+ const xs=W*.25,xh=W*.75,lw=W*.46,step=176,ys=y+30;
+ html+=`<span class="ph" data-part="s" style="left:${xs}px;top:${y-14}px;color:var(--sun)">☀ Sunniten</span><span class="ph" data-part="h" style="left:${xh}px;top:${y-14}px;color:var(--shi)">☾ Schiiten</span>`;
+ S.forEach((c,i)=>node(c,xs,ys+30+i*step,'b',lw));
+ const hs=step*(S.length-1)/(H.length-1);H.forEach((c,i)=>node(c,xh,ys+30+i*hs,'b',lw));
+ y=ys+30+(S.length-1)*step+140;head(PART.z,'z');y+=44;node(Z,W/2,y,'b',Math.min(300,W*.8));y+=150;head(PART.a,'a');single(A);y+=10;head(PART.e,'e');single(E);y+=60;
+ const cr=pts=>{let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=`C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6},${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6},${p2[0]} ${p2[1]}`}return d};
+ const road=(ids,col)=>{const d=cr(ids.map(i=>P[i]));return `<path d="${d}" stroke="color-mix(in srgb,var(--goldl) 30%,var(--line))" stroke-width="18" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${col}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".9"/><path d="${d}" stroke="var(--goldl)" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>`};
+ map.style.height=y+'px';
+ map.innerHTML=`<svg class="road" viewBox="0 0 ${W} ${y}" aria-hidden="true">${road(['heute',...A.map(c=>c.id),...E.map(c=>c.id)],'var(--com)')}${road([...PM.map(c=>c.id),'gabelung'],'var(--com)')}${road(['gabelung',...S.map(c=>c.id),'heute'],'var(--sun)')}${road(['gabelung',...H.map(c=>c.id),'heute'],'var(--shi)')}</svg>${html}`;
+ if(mapScroll){const el=map.querySelector(`[data-part="${mapScroll}"]`);mapScroll=null;if(el)window.scrollTo(0,el.getBoundingClientRect().top+scrollY-80)}
+}
+const ro=new ResizeObserver(()=>{if($('v-pfad').classList.contains('on'))drawMap()});ro.observe(map);
+
+/* Kapitel */
+let cur=null,hl='';
+function navHTML(c){
+ const L=x=>`<a class="nextc pat" data-p="${x.p}" href="#k-${x.id}">${plate(x)}<span><small>Weiter mit</small><b>${x.t}</b></span></a>`,Bk=x=>`<a class="btn ghost" href="#k-${x.id}">Zurück: ${x.t}</a>`;
+ if(c.p==='p'||c.p==='m'){const i=PM.indexOf(c);return `${L(PM[i+1]||G)}${i>0?Bk(PM[i-1]):''}`}
+ if(c.p==='g')return `${Bk(PM[PM.length-1])}<span class="row" style="margin:0"><a class="btn s" href="#k-${S[0].id}">☀ Pfad der Sunniten</a><a class="btn h" href="#k-${H[0].id}">☾ Pfad der Schiiten</a></span>`;
+ if(c.p==='s'||c.p==='h'){const X=c.p==='s'?S:H,i=X.indexOf(c);return `${L(X[i+1]||Z)}${Bk(X[i-1]||G)}`}
+ if(c.p==='a'){const i=A.indexOf(c),nx=A[i+1]||E[0];return `${nx?L(nx):'<a class="btn" href="#pfad">Zum Lernpfad</a>'}${Bk(A[i-1]||Z)}`}
+ if(c.p==='e'){const i=E.indexOf(c);return `${E[i+1]?L(E[i+1]):'<a class="btn" href="#pfad">Zum Lernpfad</a>'}${Bk(E[i-1]||A[A.length-1])}`}
+ const other=path==='h'?S:H,o=other.find(x=>!read[x.id]);
+ return `${L(A[0])}<a class="btn ghost" href="#pfad">Lernpfad</a>${o?`<a class="btn ${path==='h'?'s':'h'}" href="#k-${o.id}">Den anderen Pfad gehen</a>`:''}`;
+}
+const PL={};
+const plain=c=>PL[c.id]||(PL[c.id]=[...c.s,c.mk||'',...c.f.map(f=>f[1]+': '+f[2])].map(t=>{const d=document.createElement('div');d.innerHTML=t;return d.textContent.replace(/\s+/g,' ').trim()}).filter(Boolean));
+function renderChap(id){
+ const c=CH.find(x=>x.id===id)||CH[0];cur=c;read[c.id]=1;if(c.p==='s'||c.p==='h')path=c.p;saveProg();
+ const list=c.p==='p'||c.p==='m'||c.p==='a'||c.p==='e'?by(c.p):c.p==='s'?S:c.p==='h'?H:[c];
+ const film=Object.entries(FILMS).find(([k,f])=>f.ch===c.id);
+ const mins=Math.max(1,Math.round(plain(c).join(' ').split(/\s+/).length/170));
+ $('chap').innerHTML=`<div class="hero pat" data-p="${c.p}"><div class="wrap">${plate(c)}<div><p class="meta"><b>${PART[c.p]}</b>${list.length>1?`<span>Kapitel ${list.indexOf(c)+1} von ${list.length}</span>`:''}<span>${c.y}</span><span>${mins} Min. Lesezeit</span></p><h1>${c.t}</h1><div class="row">${film?`<a class="btn" href="#film-${film[0]}">▶ Lernfilm</a>`:''}<button class="btn ghost speak" type="button" id="spk">▶ Vorlesen</button><button class="btn ghost ai-only" type="button" id="askChap">KI fragen</button><button class="btn ghost" type="button" id="shareChap">Teilen</button></div></div></div></div>
+ <div class="wrap"><article id="art">
+ ${c.s.map(p=>/^<(h\d|div|blockquote|table|ul|ol|p|figure)\b/.test(p)?p:`<p>${p}</p>`).join('')}
+ ${c.diff?`<h3>Die Unterschiede kurz</h3><div class="scroll"><table class="stack"><thead><tr><th>Thema</th><th class="s">☀ Sunniten</th><th class="h">☾ Schiiten</th></tr></thead><tbody>${DIFF.map(d=>`<tr><td><b>${d[0]}</b></td><td data-l="☀ Sunniten">${d[1]}</td><td data-l="☾ Schiiten">${d[2]}</td></tr>`).join('')}</tbody></table></div>`:''}
+ ${c.lib?`<p><a class="btn" href="#bibliothek">Zur Hadith-Bibliothek →</a></p>`:''}
+ ${c.mk?`<div class="merk pat" data-p="${c.p}">${plate(c)}<span><b>Merkbild:</b> ${c.mk}</span></div>`:''}
+ <h3>Belege und Echtheit</h3><ul class="evl">${c.f.map(f=>`<li><span class="amp ${f[0]}">${AL[f[0]]}</span><b>${f[1]}</b><small>${f[2]}</small></li>`).join('')}</ul>
+ <div class="pn">${navHTML(c)}</div></article></div>`;
+ {const fp=$('art').querySelector(':scope>p');if(fp)fp.classList.add('dc')}decorate($('art'));
+ if(c.cq){const q=c.cq,ok=cqs[c.id];($('art').querySelector(':scope>.merk')||$('art').querySelector(':scope>.evl')||$('art').lastElementChild).insertAdjacentHTML('beforebegin',`<section class="cq" id="cq"><b>Teste dich</b><p>${q[0]}</p><div class="cqo">${q[1].map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><p class="cqr" id="cqr" aria-live="polite">${ok?'Schon richtig beantwortet. ':''}</p></section>`);$('cq').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,r=i===q[2];$('cq').querySelectorAll('[data-i]').forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add('ok');else if(x===b)x.classList.add('no')});$('cqr').textContent=(r?'Richtig! ':'Leider falsch. ')+q[3];if(r){cqs[c.id]=1;LS.set('iv2-cq',cqs)}})}
+ if(c.kg)$('art').insertAdjacentHTML('afterbegin',`<aside class="kg"><b>Kurz gesagt</b><ul>${c.kg.map(x=>`<li>${x}</li>`).join('')}</ul></aside>`);
+ $('art').querySelectorAll('.info').forEach(b=>{const t=b.querySelector(':scope>b');if(t&&/^Was wir daraus lernen/.test(t.textContent)){b.classList.add('learn','pat');b.dataset.p=c.p}});
+ $('art').querySelectorAll(':scope>p,.info').forEach(el=>{if(!el.innerHTML.includes('•'))return;let out='',ul=false;el.innerHTML.split(/<br\s*\/?>/).forEach(seg=>{const m=seg.match(/^\s*•\s?([\s\S]*)$/);if(m){if(!ul){out+='<ul class="ll">';ul=true}out+=`<li>${m[1]}</li>`}else{if(ul){out+='</ul>';ul=false}out+=seg+(seg.trim()?'<br>':'')}});if(ul)out+='</ul>';el.innerHTML=out.replace(/<br>(<ul)/,'$1');if(el.tagName==='P'){const d=document.createElement('div');d.className='lp';d.innerHTML=el.innerHTML;el.replaceWith(d)}});
+ $('spk').onclick=()=>toggleSpeak(c);setSpk();
+ $('shareChap').onclick=()=>{const t=`Lies das Kapitel „${c.t}“ in der App „Islam verstehen“: https://claude.ai/artifact/TngTVDgpf9SGpUJpHKSzKu#k-${c.id}`;try{navigator.clipboard.writeText(t).then(()=>toast('Link kopiert. Füge ihn in WhatsApp ein.'),()=>toast('Kopieren ging nicht.'))}catch(e){toast('Kopieren ging nicht.')}};
+ $('askChap').onclick=()=>askAI('Erklär mir dieses Kapitel ganz einfach in 5 kurzen Punkten.',ctxChap(c));
+ if(hl){const t=hl;hl='';highlight($('art'),t)}
+}
+function highlight(root,t){
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const lt=t.toLowerCase();
+ while(tw.nextNode()){const n=tw.currentNode,i=n.nodeValue.toLowerCase().indexOf(lt);if(i<0)continue;
+  const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+t.length);const m=document.createElement('mark');try{r.surroundContents(m)}catch(e){return}
+  setTimeout(()=>m.scrollIntoView({block:'center'}),60);return}
+}
+/* Begriffe und Namen antippbar */
+const ENT={};LEX.forEach(l=>ENT[l[0]]={k:'lex',d:l});PERS.forEach(p=>[p[0],...p[1]].forEach(a=>{ENT[a]={k:'pers',d:p}}));
+const keys=Object.keys(ENT).sort((a,b)=>b.length-a.length);
+const RX=new RegExp(`(^|[^\\p{L}\\p{N}])(${keys.map(esc).join('|')})(?![\\p{L}\\p{N}])`,'u');
+const chapLinks=ids=>ids.map(i=>CH.find(c=>c.id===i)).filter(Boolean).map(c=>`<a href="#k-${c.id}">${c.t}</a>`).join('');
+function decorate(root){
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,th,h1,h3,h4,.amp,.nl,mark,.dc')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);const used=new Set();
+ nodes.forEach(n=>{
+  const t=n.nodeValue.replace(/Mohammed(?![\s ]*ﷺ)(?![\p{L}])/gu,'Mohammed ﷺ');
+  const frag=document.createDocumentFragment();let rest=t,m,g=0;
+  while(rest&&(m=rest.match(RX))&&g++<30){const w=m[2],ix=m.index+m[1].length;
+   const id=ENT[w]&&ENT[w].k==='pers'?'p:'+ENT[w].d[0]:w;
+   if(used.has(id)){frag.append(rest.slice(0,ix+w.length));rest=rest.slice(ix+w.length);continue}
+   used.add(id);frag.append(rest.slice(0,ix));const b=document.createElement('button');b.type='button';b.className='term';b.dataset.t=w;b.textContent=w;frag.append(b);rest=rest.slice(ix+w.length)}
+  frag.append(rest);if(frag.childNodes.length>1||t!==n.nodeValue)n.replaceWith(frag)});
+}
+const pop=$('pop');
+document.addEventListener('click',e=>{
+ const t=e.target.closest('.term');
+ if(t){const en=ENT[t.dataset.t];if(!en)return;let q;
+  if(en.k==='lex'){pop.innerHTML=`<b>${en.d[0]}</b><p>${en.d[1]}</p>`;q=`Erklär mir „${en.d[0]}“ genauer, mit einem Beispiel.`}
+  else{const p=en.d;pop.innerHTML=`<b>${p[0]}</b><small style="display:block;color:var(--mut)">${GR[p[2]][0]}: ${p[3]}</small><p>${p[4]}</p><div class="pch" style="margin-bottom:10px"><a href="#p-${slug(p[0])}" style="border-color:var(--acc)">Alles über ${p[0]} →</a></div>`;q=`Wer war ${p[0]}? Erzähl mir das Wichtigste und warum die Person wichtig ist.`}
+  pop.insertAdjacentHTML('beforeend',`<div class="row"><button class="btn ai-only" type="button" id="popAi">KI: mehr dazu</button><button class="btn ghost" type="button" id="popX">Schließen</button></div>`);pop.hidden=false;
+  $('popX').onclick=()=>pop.hidden=true;$('popAi').onclick=()=>{pop.hidden=true;askAI(q,cur?ctxChap(cur):'')};return}
+ if(!e.target.closest('#pop')||e.target.closest('#pop a'))pop.hidden=true;
+});
+/* Vorlesen */
+let tts=null,speaking=false,readTok=0;const ws='speechSynthesis' in window;if(ws)document.body.classList.add('canspeak');
+let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};if(ws){loadV();try{speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}}
+const deVoice=()=>voices.find(v=>/^de(-|_|$)/i.test(v.lang))||null;
+(async()=>{try{if(window.claude&&window.claude.use)tts=await window.claude.use('tts')}catch(e){tts=null}if(tts){document.body.classList.add('canspeak');try{tts.onState(({state})=>{if(state==='idle'&&speaking){speaking=false;markPara(-9);setSpk()}});tts.onLine(({id})=>{if(id!=null&&readQ[+id])markPara(readQ[+id].pi)})}catch(e){}}})();
+function setSpk(){const b=$('spk');if(b)b.textContent=speaking?'■ Stopp':'▶ Vorlesen'}
+let readQ=[],readI=0;
+function markPara(pi){const art=$('art');if(!art)return;art.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));if(pi<0)return;const el=art.children[pi];if(!el)return;el.classList.add('reading');const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({block:'center',behavior:'smooth'})}
+function speechChunks(c){
+ const out=[];const push=(t,pi)=>{t=t.replace(/ﷺ/g,', sallallahu alaihi wa sallam,').replace(/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]+/g,' ').replace(/[•]/g,'. ').replace(/\s+/g,' ').trim();if(!t)return;if(!/[.!?…:“”"»]$/.test(t))t+='.';
+  const ss=t.match(/[^.!?…]+[.!?…]*[“”"«»]?\s*/g)||[t];let buf='';for(const x of ss){if((buf+x).length>230&&buf){out.push({t:buf.trim(),pi});buf=''}buf+=x}if(buf.trim())out.push({t:buf.trim(),pi})};
+ push(c.t+'.',-1);c.s.forEach((h,i)=>{if(h.includes('<table'))return;const d=document.createElement('div');d.innerHTML=h;push(d.textContent,i)});if(c.mk)push('Merkbild: '+c.mk,-1);return out}
+function stopSpeak(){readTok++;speaking=false;try{if(tts)tts.stop()}catch(e){}if(ws)try{speechSynthesis.cancel()}catch(e){}markPara(-9);setSpk()}
+function wsNext(tok){
+ if(tok!==readTok)return;if(readI>=readQ.length){speaking=false;markPara(-9);setSpk();return}
+ const ch=readQ[readI];markPara(ch.pi);const u=new SpeechSynthesisUtterance(ch.t);u.lang='de-DE';u.rate=.95;const v=deVoice();if(v)u.voice=v;
+ let done=false;const next=()=>{if(done||tok!==readTok)return;done=true;clearTimeout(wd);readI++;setTimeout(()=>wsNext(tok),120)};
+ u.onend=next;u.onerror=next;const wd=setTimeout(next,ch.t.split(' ').length*750+7000);
+ try{speechSynthesis.speak(u)}catch(e){next()}}
+function toggleSpeak(c){
+ if(speaking){stopSpeak();return}
+ stopSpeak();const tok=readTok;readQ=speechChunks(c);readI=0;speaking=true;setSpk();
+ if(tts){tts.speak(readQ.map((x,i)=>({text:x.t,language:'de',id:String(i)}))).then(()=>{if(tok===readTok){speaking=false;markPara(-9);setSpk()}},e=>{if(tok!==readTok)return;speaking=false;setSpk();if(e&&e.code==='not_granted'){tts=null;if(ws)toggleSpeak(c)}});return}
+ if(ws){try{speechSynthesis.cancel()}catch(e){}wsNext(tok)}
+}
+/* Personen */
+let pf='alle';
+function renderPers(){
+ const t=$('persQ').value.trim().toLowerCase();
+ $('persF').innerHTML=[['alle','Alle'],...Object.entries(GR).map(([k,v])=>[k,v[0]])].map(f=>`<button type="button" data-f="${f[0]}" class="${pf===f[0]?'on':''}">${f[1]}</button>`).join('');
+ $('pers').innerHTML=PERS.filter(p=>(pf==='alle'||p[2]===pf)&&(!t||(p[0]+p[1].join(' ')+p[3]+p[4]).toLowerCase().includes(t))).map(p=>`<a class="pcard" data-p="${GR[p[2]][1]}" href="#p-${slug(p[0])}"><span class="mono" aria-hidden="true">${mono(p[0])}</span><span><b>${p[0]}</b>${p[1].length?` <small style="display:inline">(${p[1].join(', ')})</small>`:''}<small>${p[3]}</small><p>${p[4]}</p></span></a>`).join('')||'<p>Niemand gefunden.</p>';
+}
+$('persQ').addEventListener('input',renderPers);
+$('persF').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pf=b.dataset.f;renderPers()}});
+let curP=null;
+function snip(t,i,l){const a=Math.max(0,i-110),z=Math.min(t.length,i+l+150);return (a?'…':'')+escH(t.slice(a,i))+'<mark>'+escH(t.slice(i,i+l))+'</mark>'+escH(t.slice(i+l,z))+(z<t.length?'…':'')}
+function mentions(p){
+ const names=[p[0],...p[1]],rx=new RegExp(`(^|[^\\p{L}\\p{N}])(${names.map(esc).join('|')})(?![\\p{L}\\p{N}])`,'gu');
+ const longer=keys.filter(k=>ENT[k].d!==p&&names.some(n=>k!==n&&k.startsWith(n+' ')));
+ const res=[];CH.forEach(c=>{const hits=[];plain(c).forEach(t=>{if(hits.length>=2)return;rx.lastIndex=0;let m;while((m=rx.exec(t))){const ix=m.index+m[1].length;if(longer.some(k=>t.startsWith(k,ix)))continue;hits.push(snip(t,ix,m[2].length));break}});if(hits.length||p[5].includes(c.id))res.push([c,hits])});
+ return res;
+}
+function renderPerson(sl){
+ const p=PBY[sl];if(!p){location.hash='personen';return}curP=p;
+ const ms=mentions(p),names=[p[0],...p[1]];
+ const has=(txt,ns)=>ns.some(n=>new RegExp(`(^|[^\\p{L}])${esc(n)}(?![\\p{L}])`,'u').test(txt));
+ const rel=PERS.filter(q=>q!==p&&(has(p[4],[q[0],...q[1]])||has(q[4],names))).slice(0,14);
+ $('persPage').innerHTML=`<div class="hero pat" data-p="${GR[p[2]][1]}"><div class="wrap"><div class="medal star8"><span class="mono2">${mono(p[0])}</span></div><div><p class="meta"><b>${GR[p[2]][0]}</b></p><h1>${p[0]}</h1>${p[1].length?`<p style="margin:0 0 4px">auch: ${p[1].join(', ')}</p>`:''}<p style="font-size:19px;margin:0">${p[3]}</p><div class="row"><button class="btn ai-only" type="button" id="askP">KI: Alles über ${p[0]}</button></div></div></div></div>
+ <div class="wrap"><article id="part"><p class="dc" style="font-size:19px;margin-top:0">${p[4]}</p>
+ <h3>Kommt in ${ms.length} ${ms.length===1?'Kapitel':'Kapiteln'} vor</h3>
+ ${ms.map(([c,h])=>`<div class="ment"><a href="#k-${c.id}" style="color:inherit"><b>${c.t}</b></a><small>${PART[c.p]}, ${c.y}</small>${h.map(x=>`<p>${x}</p>`).join('')}</div>`).join('')||'<p>Noch in keinem Kapitel erwähnt.</p>'}
+ ${famHTML(p)}
+ ${rel.length?`<h3>Verbunden mit</h3><div class="pch">${rel.map(q=>`<a href="#p-${slug(q[0])}">${q[0]}</a>`).join('')}</div>`:''}</article></div>`;
+ $('askP').onclick=()=>askAI(`Erzähl mir alles Wichtige über ${p[0]}: Herkunft, Rolle, wichtigste Ereignisse, und wie Sunniten und Schiiten die Person sehen, falls verschieden.`,`[Seite über ${p[0]}: ${p[3]}. ${p[4]}]`);
+}
+/* Bibliothek */
+function renderLib(){
+ $('libPage').innerHTML=`<h2>Bibliothek</h2><p style="margin-top:0">Koran und Hadith-Bücher zum Lesen. Alle Links öffnen die Originalseiten.</p>
+ <h3>Der Koran</h3><div class="lib"><div class="libc" data-p="m"><span class="em">${svg('buch')}</span><div><b>Der Koran</b><small>114 Suren, Arabisch mit Übersetzungen</small><p>Lesen und anhören, auch mit deutscher Übersetzung.</p><a class="btn ghost" href="https://quran.com/de">Auf quran.com öffnen</a></div></div>
+ <div class="libc" data-p="a"><span class="em">${svg('kette')}</span><div><b>Usul.ai</b><small>KI-Recherche in klassischen Texten</small><p>Durchsucht tausende klassische islamische Bücher. Gut, um Antworten nachzuprüfen.</p><a class="btn ghost" href="https://usul.ai/chat">Usul öffnen</a></div></div></div>
+ <h3>Hadith-Bücher</h3><div class="lib">${LIB.map(b=>`<div class="libc" data-p="${b[2]}"><span class="em">${svg('kette')}</span><div><b>${b[0]}</b><small>${b[1]}, ${b[2]==='h'?'☾ schiitisch':'☀ sunnitisch'}</small><p>${b[3]}</p><a class="btn ghost" href="${b[4]}">Online lesen</a></div></div>`).join('')}</div>
+ <h3>Auf Deutsch</h3><div class="lib">${DE.map(d=>`<div class="libc"><div><b>${d[0]}</b><p>${d[1]}</p><a class="btn ghost" href="${d[2]}">Öffnen</a></div></div>`).join('')}</div>
+ <p style="color:var(--mut);font-size:15px">Gedruckt gibt es eine deutsche Auswahl aus al-Buchari von Dieter Ferchl (Reclam).</p>
+ <h3>12 bekannte Hadithe, einfach gesagt</h3><ol class="hads">${HAD.map(h=>`<li><p>${h[0]}</p><small>${h[1]}</small></li>`).join('')}</ol>
+ <p><a class="btn ghost" href="#k-hadith">Kapitel: Was ist ein Hadith?</a></p>`;
+}
+/* Filme */
+const fmin=f=>Math.max(1,Math.round(f.scenes.reduce((a,s)=>a+fdur(s),0)/60));
+function renderFilmList(){
+ const pl='<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>';
+ $('filmList').innerHTML=`<h2>Lernfilme</h2><p style="margin-top:0">Animierte Geschichten mit Erzähler. Ohne Menschen und Gesichter.</p><div class="fgrid">${Object.entries(FILMS).sort((a,b)=>CH.findIndex(x=>x.id===a[1].ch)-CH.findIndex(x=>x.id===b[1].ch)).map(([k,f])=>{const c=CH.find(x=>x.id===f.ch);return `<a class="fcard pat" data-p="${c.p}" href="#film-${k}">${plate(c)}${pl}<span class="ft"><b>${f.t}</b><small>${f.scenes.length} Szenen, etwa ${fmin(f)} Minuten</small></span></a>`}).join('')}</div>`;
+}
+let FK='',fi=0,fplay=false,ftok=0;
+function sayLine(text){text=text.replace(/ﷺ/g,', sallallahu alaihi wa sallam,').replace(/[\u0600-\u06FF]+/g,' ');return new Promise(res=>{let ok=false;const done=()=>{if(ok)return;ok=true;clearTimeout(t);res()};const t=setTimeout(done,text.split(' ').length*650+5000);
+ if(tts){tts.speak([{text,language:'de'}]).then(done,done)}else if(ws){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=.95;const v=deVoice();if(v)u.voice=v;u.onend=done;u.onerror=done;speechSynthesis.speak(u)}else done()})}
+const IC={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>',prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.2v14H6zM9.5 12L19 5v14z"/></svg>',next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 5H18v14h-2.2zM14.5 12L5 19V5z"/></svg>',
+ snd:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5q2.5 3.5 0 7M18.5 6q4.5 6 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M4 9h4l5-4v14l-5-4H4z"/></svg>',
+ mute:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ fs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>',
+ fsx:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" stroke="currentColor" stroke-width="2" fill="none"/></svg>'};
+const fdur=s=>(s.end?4:Math.max(4.5,s.n.split(' ').length*.42))+.9;
+const ftime=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let FD=[],FC=[],FTOT=0,fT0=0,fRaf=0,fDone=false,fDrag=false,fRate=14,fTitle=false;
+/* Sätze und Untertitel */
+function splitSents(t){const out=[];let cur='';for(const w of t.split(' ')){cur+=(cur?' ':'')+w;if(/[.!?…][“"«»]?$/.test(w)&&cur.length>24&&!/^(z\.|B\.|v\.|n\.|Chr\.|ca\.|bzw\.|d\.)$/.test(w)){out.push(cur);cur=''}}if(cur)out.push(cur);return out}
+function subChunks(t){if(t.length<=84)return [t];const out=[];let rest=t;while(rest.length>84){let k=-1;for(const m of rest.matchAll(/[,:;] /g)){if(m.index>24&&m.index<=80)k=m.index}if(k<0){k=rest.lastIndexOf(' ',70);if(k<24)k=rest.indexOf(' ',70);if(k<0)break}out.push(rest.slice(0,k+1).trim());rest=rest.slice(k+1).trim()}if(rest)out.push(rest);return out}
+function setSub(t){const el=$('sub');if(!el)return;if(!t){el.classList.remove('on');return}el.firstChild.textContent=t;el.classList.add('on')}
+/* Kamera: Tiefe und Bewegung */
+const h01=k=>hsh(k)/4294967295;
+let FOC=null;
+function frameFor(key,close){const r1=h01(key+'a'),r2=h01(key+'b'),r3=h01(key+'c');const sc=close?1.16+r3*.12:1.06+r3*.08,mx=80*(sc-1)-.6,my=45*(sc-1)-.4,cl=(v,m)=>Math.max(-m,Math.min(m,v));
+ let x=(r1*2-1)*mx,y=(r2*2-1)*my;if(FOC){const w=close?.8:.5;x=cl(w*-sc*(FOC.x-80)+(1-w)*x,mx);y=cl(w*-sc*(FOC.y-45)+(1-w)*y,my)}
+ y=cl(y-.35*my,my);return {x,y,s:sc}}
+let SH={pois:[],n:0,last:null};
+function scenePOIs(sv){const by={};sv.querySelectorAll('.cam g[data-k]').forEach(g=>{if(g.closest('.ly0')||g.closest('.fl-walk,.fl-drift,.fl-left,.fl-right,.fl-sink,.fl-sink2,.fl-out,.fl-out2'))return;const m=(g.getAttribute('transform')||'').match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)\s*scale\(([-\d.]+)[ ,]+([-\d.]+)\)/);if(!m)return;let bb;try{bb=g.firstElementChild.getBBox()}catch(e){return}if(!bb||!bb.height)return;
+ const sx=+m[3],sy=+m[4],xa=+m[1]+bb.x*sx,xb=+m[1]+(bb.x+bb.width)*sx,r={x0:Math.min(xa,xb),x1:Math.max(xa,xb),y0:+m[2]+bb.y*sy,y1:+m[2]+(bb.y+bb.height)*sy};(by[g.dataset.k]=by[g.dataset.k]||[]).push(r)});
+ const out=[];for(const k in by){const L=by[k],b=L.reduce((a,r)=>({x0:Math.min(a.x0,r.x0),y0:Math.min(a.y0,r.y0),x1:Math.max(a.x1,r.x1),y1:Math.max(a.y1,r.y1)}),L[0]),w=b.x1-b.x0,h=b.y1-b.y0;if(Math.max(w,h)<4||w>150)continue;out.push({k,cx:(b.x0+b.x1)/2,cy:(b.y0+b.y1)/2,w,h,a:w*h*(['house','spark','stone','bird','column','broken','posts','palm','tree','tower'].includes(k)?.35:['camel','sheep','ram','cow','horse','elephant','elephantkneel','ark','ship','basket','kaaba','lamp','cup','scroll','letter','dove','hoopoe','fish','snake','throne','dome','well','fire'].includes(k)?2.2:1)})}
+ sv.querySelectorAll('.cam circle.fl-glow').forEach(c=>{if(c.closest('.ly0'))return;const r=+c.getAttribute('r');if(r>=8&&r<60)out.push({k:'glow',cx:+c.getAttribute('cx'),cy:+c.getAttribute('cy'),w:r*1.1,h:r*1.1,a:r*r*.7})});
+ out.sort((a,b)=>b.a-a.a);const res=[];for(const p of out){if(res.some(q=>Math.hypot(q.cx-p.cx,q.cy-p.cy)<9))continue;res.push(p);if(res.length>=4)break}return res}
+function shotFrame(p,seed,close){const cl=(v,m)=>Math.max(-m,Math.min(m,v));const z=Math.max(1.25,Math.min(close?2.1:1.7,(close?44:58)/Math.max(p.h,p.w*.56,8))),side=(h01(seed)<.5?-1:1)*(close?7:4);
+ return {x:cl(side-z*(p.cx-80),80*(z-1)-.6),y:cl(-7-z*(p.cy-45),45*(z-1)-.4),s:z}}
+function drift(F,seed){const d=h01(seed)<.5?-1:1;return {x:F.x+d*2.2*(F.s>1.3?1:.6),y:F.y-.8,s:F.s*1.055}}
+function nextShot(j,dur){if(RM.matches)return;const n=SH.n++;let F;
+ if(n===0){F=CAM.F||frameFor(FK+j+'s',false);camMove(drift(F,FK+j+'d0'),dur+.8);return}
+ if(SH.pois.length){const p=SH.pois[(n-1)%SH.pois.length],close=n%2===0||SH.pois.length===1&&n%3===2;F=n%4===3?frameFor(FK+j+'w'+n,false):shotFrame(p,FK+j+'h'+n,close)}
+ else F=frameFor(FK+j+'r'+n,n%2===1);
+ const L=SH.last||CAM.F,far=!L||Math.hypot(F.x-L.x,F.y-L.y)>14||Math.max(F.s/L.s,L.s/F.s)>1.25;
+ if(far){camSet(CAM.layers,F);camMove(drift(F,FK+j+'d'+n),dur+.6)}else camMove(drift(F,FK+j+'d'+n),dur+1);SH.last=F}
+function findFocus(sv){const pts=[...sv.querySelectorAll('.cam circle.fl-glow')].filter(c=>!c.closest('.ly0')).map(c=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),r:+c.getAttribute('r')})).filter(p=>p.r>=7&&isFinite(p.x));if(!pts.length)return null;pts.sort((a,b)=>b.r-a.r);return pts[0]}
+const DEP={ly0:.35,ly1:.65,ly2:1};
+const tf=(F,k)=>{const s=1+(F.s-1)*(k<1?.7:1);return `translate(${(F.x*k+80).toFixed(2)}px,${(F.y*k+45).toFixed(2)}px) scale(${s.toFixed(4)}) translate(-80px,-45px)`};
+function layerize(svg){const cam=svg.querySelector('.cam');if(!cam)return [];const kids=[...cam.childNodes];let run=null;
+ for(const n of kids){const isLy=n.nodeType===1&&(n.classList.contains('ly0')||n.classList.contains('ly1'));const isDefs=n.nodeType===1&&n.tagName.toLowerCase()==='defs';
+  if(isLy||isDefs||n.nodeType!==1){if(n.nodeType===1)run=null;continue}
+  if(!run){run=document.createElementNS('http://www.w3.org/2000/svg','g');run.setAttribute('class','ly2');cam.insertBefore(run,n)}run.appendChild(n)}
+ return [...cam.querySelectorAll(':scope>.ly0,:scope>.ly1,:scope>.ly2')]}
+let CAM={layers:[],anims:[],F:null};
+function camSet(layers,F){CAM.anims.forEach(a=>{try{a.cancel()}catch(e){}});CAM={layers,anims:[],F};layers.forEach(l=>{l.style.transform=tf(F,DEP[l.getAttribute('class').split(' ')[0]]||1)})}
+function camMove(F,sec){const L=CAM.layers;if(!L.length)return;if(RM.matches||!L[0].animate){camSet(L,F);return}
+ const cur=L.map(l=>getComputedStyle(l).transform);CAM.anims.forEach(a=>{try{a.cancel()}catch(e){}});
+ CAM.anims=L.map((l,i)=>{const to=tf(F,DEP[l.getAttribute('class').split(' ')[0]]||1);l.style.transform=to;return l.animate([{transform:cur[i]==='none'?to:cur[i]},{transform:to}],{duration:Math.max(800,sec*1000),easing:'cubic-bezier(.45,.05,.4,1)'})});CAM.F=F}
+/* Geräusche: Wind, Meer, Feuer, Nacht, Sturm (ohne Musik) */
+const AMB={ctx:null,on:true,type:null,cur:null};
+function ambInit(){if(AMB.ctx){if(AMB.ctx.state==='suspended')AMB.ctx.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{const ctx=new C(),len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);let b=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;b=(b+.02*w)/1.02;d[i]=w*.5+b*3}AMB.ctx=ctx;AMB.buf=buf;AMB.master=ctx.createGain();AMB.master.gain.value=AMB.on?1:0;AMB.master.connect(ctx.destination)}catch(e){AMB.ctx=null}}
+function ambNode(type){const ctx=AMB.ctx,t=ctx.currentTime,out=ctx.createGain();out.gain.value=0;out.connect(AMB.master);const nodes=[],timers=[];
+ const noise=()=>{const s=ctx.createBufferSource();s.buffer=AMB.buf;s.loop=true;s.loopStart=Math.random();s.start(t,Math.random()*1.5);nodes.push(s);return s};
+ const filt=(type,f,q)=>{const x=ctx.createBiquadFilter();x.type=type;x.frequency.value=f;if(q)x.Q.value=q;return x};
+ const lfo=(fr,depth,param,base)=>{param.value=base;const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=fr;g.gain.value=depth;o.connect(g);g.connect(param);o.start();nodes.push(o)};
+ let lvl=.05;
+ if(type==='sea'){const f=filt('lowpass',520),g=ctx.createGain();noise().connect(f);f.connect(g);g.connect(out);lfo(.12,.45,g.gain,.55);lvl=.12}
+ else if(type==='storm'){const f=filt('lowpass',1100),g=ctx.createGain();noise().connect(f);f.connect(g);g.connect(out);lfo(.09,.35,g.gain,.65);lfo(.05,400,f.frequency,1100);const h=filt('highpass',3500);noise().connect(h);h.connect(out);lvl=.1}
+ else if(type==='fire'){const f=filt('lowpass',300);noise().connect(f);f.connect(out);const h=filt('highpass',1800);const cg=ctx.createGain();cg.gain.value=0;noise().connect(h);h.connect(cg);cg.connect(out);timers.push(setInterval(()=>{if(Math.random()<.45){const n=ctx.currentTime;cg.gain.setValueAtTime(.0001,n);cg.gain.linearRampToValueAtTime(.9+Math.random(),n+.004);cg.gain.exponentialRampToValueAtTime(.0001,n+.03+Math.random()*.05)}},90));lvl=.07}
+ else if(type==='night'){const f=filt('bandpass',320,.5);noise().connect(f);f.connect(out);const cg=ctx.createGain();cg.gain.value=0;cg.connect(out);const o=ctx.createOscillator();o.frequency.value=4300;o.connect(cg);o.start();nodes.push(o);timers.push(setInterval(()=>{const n=ctx.currentTime;for(let k=0;k<3;k++){cg.gain.setValueAtTime(0,n+k*.07);cg.gain.linearRampToValueAtTime(.05,n+k*.07+.015);cg.gain.linearRampToValueAtTime(0,n+k*.07+.05)}},900+Math.random()*500));lvl=.05}
+ else if(type==='cave'||type==='gold'){const f=filt('lowpass',190);noise().connect(f);f.connect(out);lvl=.06}
+ else{const f=filt('bandpass',480,.6),g=ctx.createGain();noise().connect(f);f.connect(g);g.connect(out);lfo(.07,.4,g.gain,.55);lfo(.045,220,f.frequency,480);lvl=.07}
+ out.gain.linearRampToValueAtTime(lvl,t+1.6);return {out,nodes,timers}}
+function ambKill(n,fade=1.2){if(!n||!AMB.ctx)return;const t=AMB.ctx.currentTime;try{n.out.gain.cancelScheduledValues(t);n.out.gain.setValueAtTime(n.out.gain.value,t);n.out.gain.linearRampToValueAtTime(0,t+fade)}catch(e){}setTimeout(()=>{n.timers.forEach(clearInterval);n.nodes.forEach(x=>{try{x.stop()}catch(e){}});try{n.out.disconnect()}catch(e){}},fade*1000+120)}
+function ambSet(type){if(!AMB.ctx||!fplay)return;if(type===AMB.type)return;ambKill(AMB.cur);AMB.type=type;AMB.cur=type?ambNode(type):null}
+function ambStop(){ambKill(AMB.cur,.6);AMB.cur=null;AMB.type=null}
+function ambOf(node){const pr=['fire','storm','sea'];for(const p of pr)if(node.querySelector(`[data-amb="${p}"]`))return p;const s=node.querySelector('[data-amb]');return s?s.getAttribute('data-amb'):'cave'}
+/* Bühne */
+function grainURL(){if(grainURL.u)return grainURL.u;try{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),im=x.createImageData(96,96);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}x.putImageData(im,0,0);grainURL.u=c.toDataURL()}catch(e){grainURL.u=''}return grainURL.u}
+function renderVis(i,v,key,smooth){const f=FILMS[FK],sc=f.scenes[i],c=CH.find(x=>x.id===f.ch);
+ const st=$('stage'),old=[...st.querySelectorAll('.scn')];
+ const el=document.createElement('div');el.className='scn'+(smooth&&old.length?' enter':'');
+ el.innerHTML=sc.end?`<div class="endc pat" data-p="${c.p}">${plate(c)}<p>${sc.n}</p></div>`:`<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${escH(sc.n)}" width="100%" height="100%"><g class="cam">${v}</g></svg>`;
+ old.forEach(o=>{if(smooth){o.classList.add('leave');setTimeout(()=>o.remove(),1250)}else o.remove()});st.appendChild(el);
+ if(!sc.end){const sv=el.querySelector('svg'),amb=ambOf(el);if(['sand','day','dusk','gold','cave','dawn','fire'].includes(amb)){const col=amb==='fire'?'#ffb45a':amb==='cave'||amb==='gold'?'#ffe7a8':'#fff6dc';const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=Array.from({length:10},(_,q)=>{const x=(h01(key+'m'+q)*150+5).toFixed(1),y=(30+h01(key+'n'+q)*55).toFixed(1);return `<circle class="fx-mote" style="animation-delay:${(q*.83).toFixed(2)}s" cx="${x}" cy="${y}" r="${(.35+h01(key+q)*.45).toFixed(2)}" fill="${col}"/>`}).join('');sv.querySelector('.cam').appendChild(g)}}
+ FOC=sc.end?null:findFocus(el.querySelector('svg'));SH={pois:sc.end?[]:scenePOIs(el.querySelector('svg')),n:0,last:null};const L=sc.end?[]:layerize(el.querySelector('svg'));camSet(L,frameFor(key,false));SH.last=CAM.F;
+ if(fplay)ambSet(sc.end?'cave':ambOf(el))}
+function showScene(i,smooth=true){const sc=FILMS[FK].scenes[i];fi=i;fDone=false;fT0=performance.now();
+ renderVis(i,sc.v,FK+i+'s',smooth);
+ $('qsrc').textContent='Beleg: '+sc.q;if(!fplay)setSub(splitSents(sc.n)[0]);paintBar()}
+function showVis(i,k,smooth=true){const sc=FILMS[FK].scenes[i];if(!sc.vs||!sc.vs[k-1])return false;renderVis(i,sc.vs[k-1],FK+i+'v'+k,smooth);return true}
+function paintBar(){const bar=$('pbar');if(!bar||!FKOK())return;const n=FD.length;
+ const into=fDone?FD[fi]:fplay&&!fTitle?Math.min((performance.now()-fT0)/1000,FD[fi]*.97):0,el=FC[fi]+into;
+ const segs=bar.querySelectorAll('.pseg');segs.forEach((g,j)=>{g.firstChild.style.width=(j<fi?100:j>fi?0:into/FD[fi]*100)+'%'});
+ if(!fDrag){const g=segs[fi];$('pthumb').style.left=(g.offsetLeft+g.offsetWidth*into/FD[fi])+'px'}
+ $('ptime').textContent=ftime(el)+' / '+ftime(FTOT);$('psc').textContent='Szene '+(fi+1)+' von '+n;
+ bar.dataset.i=fi;bar.setAttribute('aria-valuenow',fi+1);bar.setAttribute('aria-valuetext',`Szene ${fi+1} von ${n}, ${ftime(el)} von ${ftime(FTOT)}`);
+ cancelAnimationFrame(fRaf);if(fplay)fRaf=requestAnimationFrame(paintBar)}
+function FKOK(){return FK&&FILMS[FK]&&FD.length===FILMS[FK].scenes.length}
+async function speakSent(s,tok,j,k){const sp=window.__fs||1,ch=subChunks(s),words=s.split(' ').length,narr=$('fSnd').checked&&(tts||ws);
+ const est=(narr?s.length/fRate:Math.max(2.2,words*.38))*sp;
+ let acc=0;const tm=[];ch.forEach((c,q)=>{const du=est*c.length/s.length;tm.push(setTimeout(()=>{if(tok!==ftok)return;setSub(c);nextShot(j,du)},acc*1000));acc+=du});
+ const t0=performance.now();
+ if(narr)await Promise.all([sayLine(s),wait(words*250*sp)]);else await wait(est*1000);
+ tm.forEach(clearTimeout);
+ if(narr&&sp===1){const d=(performance.now()-t0)/1000;if(d>1.2&&d<60)fRate=Math.max(9,Math.min(22,fRate*.6+(s.length/d)*.4))}}
+async function runFrom(i){const tok=++ftok,f=FILMS[FK];fplay=true;ambInit();updF();const sp=window.__fs||1;
+ if(i===0){fTitle=true;showScene(0,false);ambSet(ambOf($('stage')));setSub('');const tt=$('fTtl');tt.classList.add('on');camMove(frameFor(FK+'0t',false),3.4*sp);await wait(3000*sp);tt.classList.remove('on');fTitle=false;fT0=performance.now();if(tok!==ftok)return;await wait(500*sp)}
+ for(let j=i;j<f.scenes.length;j++){if(tok!==ftok)return;if(j!==0||i!==0)showScene(j);else fT0=performance.now();
+  const sents=f.scenes[j].end?[f.scenes[j].n]:splitSents(f.scenes[j].n);
+  for(let k=0;k<sents.length;k++){if(tok!==ftok)return;if(k>0)showVis(j,k);await speakSent(sents[k],tok,j,k);if(tok!==ftok)return;await wait(250*sp)}
+  if(tok!==ftok)return;await wait(500*sp)}
+ setSub('');fplay=false;fDone=true;ambStop();updF();paintBar()}
+function stopFilm(){ftok++;fplay=false;fTitle=false;stopSpeak();ambStop();const tt=$('fTtl');if(tt)tt.classList.remove('on');CAM.anims.forEach(a=>{try{a.pause()}catch(e){}});updF();paintBar()}
+function updF(){const b=$('fPlay');if(!b)return;b.innerHTML=fplay?IC.pause:IC.play;b.setAttribute('aria-label',fplay?'Pause':'Abspielen');$('sw').classList.toggle('paused',!fplay)}
+function seekTo(j){const f=FILMS[FK];j=Math.max(0,Math.min(f.scenes.length-1,j));const p=fplay;stopFilm();showScene(j);if(p)runFrom(j)}
+function fsToggle(){const pl=$('player'),on=document.fullscreenElement===pl||pl.classList.contains('fsx');
+ if(on){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});pl.classList.remove('fsx');document.body.style.overflow=''}
+ else if(pl.requestFullscreen&&document.fullscreenEnabled){pl.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{pl.classList.add('fsx');document.body.style.overflow='hidden'})}
+ else{pl.classList.add('fsx');document.body.style.overflow='hidden'}
+ setTimeout(fsIcon,60)}
+function fsIcon(){const pl=$('player'),b=$('fFs');if(!pl||!b)return;const on=document.fullscreenElement===pl||pl.classList.contains('fsx');b.innerHTML=on?IC.fsx:IC.fs;b.setAttribute('aria-label',on?'Vollbild beenden':'Vollbild');paintBar()}
+document.addEventListener('fullscreenchange',fsIcon);
+function fsOff(){const pl=$('player');if(pl)pl.classList.remove('fsx');document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function renderFilm(k){const f=FILMS[k];if(!f){location.hash='filme';return}stopFilm();FK=k;fi=0;fplay=false;fDone=false;const c=CH.find(x=>x.id===f.ch);
+ FD=f.scenes.map(fdur);FC=FD.reduce((a,d,j)=>(a.push(j?a[j-1]+FD[j-1]:0),a),[]);FTOT=FD.reduce((a,b)=>a+b,0);
+ const g=grainURL();
+ $('filmBox').innerHTML=`<h2>${f.t}</h2><p class="era">${f.scenes.length} Szenen, etwa ${fmin(f)} Minuten, zum Kapitel <a href="#k-${c.id}">${c.t}</a></p>
+ <div class="player" id="player"><div class="sw paused" id="sw"><div class="stage" id="stage"></div>${g?`<div class="grain" style="background-image:url(${g})"></div>`:''}<div class="ttl" id="fTtl"><small>Ein Lernfilm</small><b>${f.t}</b></div><div class="sub" id="sub" aria-live="polite"><span></span></div><span class="bigplay">${IC.play}</span></div>
+ <div class="pbar" id="pbar" role="slider" tabindex="0" aria-label="Fortschritt, mit Pfeiltasten Szenen springen" aria-valuemin="1" aria-valuemax="${f.scenes.length}">${FD.map(d=>`<div class="pseg" style="flex:${d.toFixed(1)}"><i></i></div>`).join('')}<span class="pthumb" id="pthumb"></span><span class="ptip" id="ptip"></span></div>
+ <div class="pctl"><button type="button" id="fPlay" aria-label="Abspielen">${IC.play}</button><button type="button" id="fPrev" aria-label="Vorige Szene">${IC.prev}</button><button type="button" id="fNext" aria-label="Nächste Szene">${IC.next}</button><span class="ptime" id="ptime"></span><span class="psc" id="psc"></span><label class="psnd"><input type="checkbox" id="fSnd" checked>Erzähler</label><button type="button" id="fAmb" aria-pressed="${AMB.on}" aria-label="Geräusche">${AMB.on?IC.snd:IC.mute}</button><button type="button" id="fFs" aria-label="Vollbild">${IC.fs}</button></div></div>
+ <p class="qsrc" id="qsrc"></p>`;
+ showScene(0,false);updF();
+ const toggle=()=>{if(fplay)stopFilm();else runFrom(fDone||fi>=f.scenes.length-1?0:fi)};
+ $('fPlay').onclick=toggle;$('stage').onclick=toggle;
+ $('fPrev').onclick=()=>seekTo(fi-1);$('fNext').onclick=()=>seekTo(fi+1);$('fFs').onclick=fsToggle;
+ $('fAmb').onclick=()=>{AMB.on=!AMB.on;const b=$('fAmb');b.innerHTML=AMB.on?IC.snd:IC.mute;b.setAttribute('aria-pressed',AMB.on);if(AMB.master)AMB.master.gain.setTargetAtTime(AMB.on?1:0,AMB.ctx.currentTime,.15)};
+ const bar=$('pbar'),tip=$('ptip');
+ const at=x=>{const segs=[...bar.querySelectorAll('.pseg')],r=bar.getBoundingClientRect(),lx=x-r.left;let j=0;segs.forEach((g,k)=>{if(lx>=g.offsetLeft-1.5)j=k});const g=segs[j],fr=Math.max(0,Math.min(1,(lx-g.offsetLeft)/g.offsetWidth));return {j,lx:Math.max(segs[0].offsetLeft,Math.min(lx,g.offsetLeft+g.offsetWidth)),t:FC[j]+fr*FD[j]}};
+ const preview=x=>{const p=at(x),sc=f.scenes[p.j];const w=sc.end?'Merkbild':sc.n.split(' ').slice(0,6).join(' ')+' …';tip.innerHTML=`<b>Szene ${p.j+1}</b>&ensp;${ftime(p.t)}<br>${escH(w)}`;const half=Math.min(130,tip.offsetWidth/2||100);tip.style.left=Math.max(half,Math.min(bar.clientWidth-half,p.lx))+'px';if(fDrag)$('pthumb').style.left=p.lx+'px';return p};
+ bar.onpointermove=e=>preview(e.clientX);
+ bar.onpointerdown=e=>{fDrag=true;bar.classList.add('drag');try{bar.setPointerCapture(e.pointerId)}catch(_){}preview(e.clientX);e.preventDefault()};
+ bar.onpointerup=e=>{if(!fDrag)return;fDrag=false;bar.classList.remove('drag');seekTo(at(e.clientX).j)};
+ bar.onpointercancel=()=>{fDrag=false;bar.classList.remove('drag');paintBar()};
+ bar.onkeydown=e=>{const m={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(m){seekTo(fi+m);e.preventDefault()}else if(e.key==='Home'){seekTo(0);e.preventDefault()}else if(e.key==='End'){seekTo(f.scenes.length-1);e.preventDefault()}else if(e.key===' '||e.key==='k'){toggle();e.preventDefault()}};
+ requestAnimationFrame(paintBar)}
+/* Lexikon, Quiz, Spiel */
+function renderLex(f=''){const t=f.trim().toLowerCase(),G={},order=[];LEX.filter(l=>!t||(l[0]+l[1]).toLowerCase().includes(t)).forEach(l=>{const k=/^[a-zäöü]/i.test(l[0])&&!/^(a\.s\.|r\.a\.)$/.test(l[0])?l[0].replace(/^(al-|as-|asch-|at-|ad-|an-)/,'').charAt(0).toUpperCase().replace('Ä','A').replace('Ö','O').replace('Ü','U'):'Zeichen';if(!G[k]){G[k]=[];order.push(k)}G[k].push(l)});$('lex').innerHTML=order.map(k=>`<h3 class="lexl">${k}</h3><dl>${G[k].map(l=>`<div><dt>${l[0]}</dt><dd>${l[1]}</dd></div>`).join('')}</dl>`).join('')||'<p>Nichts gefunden.</p>'}
+$('lexQ').addEventListener('input',e=>renderLex(e.target.value));
+let lexKnown=LS.get('iv2-lexknown',[]),LC={deck:[],i:0,flip:false};
+const LXK=LEX.filter(l=>!/^(ﷺ|a\.s\.|r\.a\.)$/.test(l[0]));
+function lexMode(m){document.querySelectorAll('#lexTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.lm===m));$('lexList').hidden=m!=='liste';$('lexCards').hidden=m!=='karten';if(m==='karten')lcStart(false)}
+function lcStart(all){const kn=new Set(lexKnown);LC={deck:shuf(LXK.filter(l=>all||!kn.has(l[0]))),i:0,flip:false};lcDraw()}
+function lcDraw(){const b=$('lexCards'),n=LXK.length,k=lexKnown.filter(x=>LXK.some(l=>l[0]===x)).length;
+ const bar=`<div class="lcbar"><span>Gelernt: ${k} von ${n}</span><span class="lcm"><i style="width:${(k/n*100).toFixed(1)}%"></i></span></div>`;
+ if(LC.i>=LC.deck.length){b.innerHTML=`${bar}<div class="lcdone"><h3>${k>=n?'Alle Begriffe gelernt!':'Stapel geschafft!'}</h3><p>${k>=n?'Du kennst jetzt alle Begriffe im Lexikon.':'Die Karten mit „Nochmal“ kommen in der nächsten Runde wieder.'}</p><p class="row">${k<n?'<button class="btn" type="button" data-lc="again">Weiter üben</button>':''}<button class="btn ghost" type="button" data-lc="reset">Von vorne, alle Karten</button></p></div>`;return}
+ const c=LC.deck[LC.i];
+ b.innerHTML=`${bar}<p class="lcpos">Karte ${LC.i+1} von ${LC.deck.length}</p><button type="button" class="lcard${LC.flip?' on':''}" data-lc="flip" aria-label="${LC.flip?'Begriff zeigen':'Bedeutung zeigen'}"><span class="lcf"><b>${c[0]}</b><small>Tippen zum Umdrehen</small></span><span class="lcb"><b>${c[0]}</b><span>${c[1]}</span></span></button><p class="row lcbtn"><button class="btn ghost" type="button" data-lc="no">Nochmal</button><button class="btn" type="button" data-lc="yes">Weiß ich</button></p>`}
+$('lexTabs').addEventListener('click',e=>{const t=e.target.closest('[data-lm]');if(t)lexMode(t.dataset.lm)});
+$('lexCards').addEventListener('click',e=>{const t=e.target.closest('[data-lc]');if(!t)return;const a=t.dataset.lc;
+ if(a==='flip'){LC.flip=!LC.flip;$('lexCards').querySelector('.lcard').classList.toggle('on',LC.flip);t.setAttribute('aria-label',LC.flip?'Begriff zeigen':'Bedeutung zeigen');return}
+ if(a==='yes'||a==='no'){const c=LC.deck[LC.i];if(a==='yes'&&!lexKnown.includes(c[0])){lexKnown.push(c[0]);LS.set('iv2-lexknown',lexKnown)}LC.i++;LC.flip=false;lcDraw();return}
+ if(a==='again'){lcStart(false);return}if(a==='reset'){lexKnown=[];LS.set('iv2-lexknown',lexKnown);lcStart(true)}});
+const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const POOL=[...QZ.map(q=>({q:q[0],o:q[1],a:q[2],e:q[3]})),...CH.filter(c=>c.cq).map(c=>({q:c.cq[0],o:c.cq[1],a:c.cq[2],e:c.cq[3],c:c.id,t:c.t}))];
+const QN=10;let QR=[],qi=0,sc=0,qmiss=[],best=LS.get('iv2-best10',0),qseen=LS.get('iv2-qseen',[]);
+function newRound(){const seen=new Set(qseen);let un=shuf(POOL.filter(x=>!seen.has(x.q)));if(un.length<QN){qseen=[];un=[...un,...shuf(POOL.filter(x=>!un.includes(x)))]}
+ QR=un.slice(0,QN).map(x=>{const ord=shuf(x.o.map((_,i)=>i));return{...x,o:ord.map(i=>x.o[i]),a:ord.indexOf(x.a)}});qi=0;sc=0;qmiss=[]}
+function renderQuiz(){const b=$('quizBox');
+ if(qi>=QR.length){const nb=sc>best;if(nb){best=sc;LS.set('iv2-best10',best)}const msg=sc===QN?'Alles richtig. Stark!':sc>=7?'Sehr gut!':sc>=4?'Gut, da geht noch was.':'Lies die Kapitel nochmal, dann klappt es.';
+  b.innerHTML=`<h2>Geschafft!</h2><p class="qscore"><b>${sc} von ${QN}</b> richtig. ${msg}</p><p>Bestwert: ${best} von ${QN}${nb&&sc?' (neu!)':''}. Gesehen: ${Math.min(qseen.length,POOL.length)} von ${POOL.length} Fragen.</p>${qmiss.length?`<h3>Zum Nachlesen</h3><ul class="qmiss">${qmiss.map(x=>`<li><b>${x.q}</b><br>${x.e}${x.c?` <a href="#k-${x.c}">Zum Kapitel</a>`:''}</li>`).join('')}</ul>`:''}<p class="row"><button class="btn" id="qr" type="button">Neue Runde</button><a class="btn ghost" href="#spiel">Zurück zu Spiel & Quiz</a></p>`;return}
+ const q=QR[qi];b.innerHTML=`<p class="era" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>Frage ${qi+1} von ${QN}, ${sc} richtig</span><a class="btn ghost small" href="#spiel">Beenden</a></p><div class="qprog" aria-hidden="true">${QR.map((_,k)=>`<i class="${k<qi?'d':k===qi?'c':''}"></i>`).join('')}</div><h2>${q.q}</h2>${q.o.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${o}</button>`).join('')}<div id="qe"></div>`}
+$('quizBox').addEventListener('click',e=>{if(e.target.id==='qr'){newRound();renderQuiz();return}if(e.target.id==='qn'){qi++;renderQuiz();window.scrollTo(0,0);return}
+ const o=e.target.closest('.opt');if(!o||o.disabled)return;const q=QR[qi],ok=+o.dataset.i===q.a;if(ok)sc++;else qmiss.push(q);
+ if(!qseen.includes(q.q)){qseen.push(q.q);LS.set('iv2-qseen',qseen)}
+ document.querySelectorAll('#quizBox .opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('ok')});if(!ok)o.classList.add('no');
+ $('qe').innerHTML=`<p class="fb"><b>${ok?'Richtig!':'Nicht ganz.'}</b> ${q.e}${q.c?` <a href="#k-${q.c}">Zum Kapitel</a>`:''}</p><button class="btn" id="qn" type="button">${qi+1<QN?'Nächste Frage':'Ergebnis'}</button>`});
+let G2={mode:''},gbest=LS.get('iv2-game',{});const ROUNDS=10;
+function startGame(m){if(m!=='bild'&&m!=='wer'){gameMenu();return}G2={mode:m,round:0,score:0,streak:0};gameRound()}
+function gameMenu(){G2={mode:''};const card=(p,e,t,d,b,h)=>`<div class="gcard"><div class="gtop pat" data-p="${p}"><span class="em">${svg(e)}</span></div><div class="gb"><h3>${t}</h3><p>${d}</p><p class="bst">${b}</p><a class="btn" href="${h}">Starten</a></div></div>`;$('game').innerHTML=`<h2>Spiel & Quiz</h2><p style="margin-top:0">Teste, was du gelernt hast. Dein Bestwert wird gespeichert.</p><div class="gcards">${card('p','laterne','Merkbilder erkennen','Ein Symbol, vier Kapitel. Welches passt?',`Bestwert: ${gbest.bild||0} von ${ROUNDS}`,'#spiel-bild')}${card('h','tor','Wer bin ich?','Eine Beschreibung, vier Namen.',`Bestwert: ${gbest.wer||0} von ${ROUNDS}`,'#spiel-wer')}${card('m','buch','Wissens-Quiz',`Jede Runde 10 zufällige Fragen aus ${POOL.length}.`,`Bestwert: ${best} von ${QN}`,'#quiz')}</div>`}
+function gameRound(){const g=G2,box=$('game');
+ if(g.round>=ROUNDS){if(g.score>(gbest[g.mode]||0)){gbest[g.mode]=g.score;LS.set('iv2-game',gbest)}box.innerHTML=`<h2>${g.score} von ${ROUNDS} richtig</h2><p>${g.score>=8?'Stark! Das sitzt.':g.score>=5?'Gut! Noch ein paar Runden, dann sitzt es.':'Lies ein paar Kapitel und versuch es nochmal.'}</p><p class="row"><button class="btn" type="button" data-start="${g.mode}">Nochmal</button><a class="btn ghost" href="#spiel">Anderes Spiel</a></p>`;return}
+ const head=`<p class="era" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>Runde ${g.round+1} von ${ROUNDS}, ${g.score} richtig${g.streak>1?`, ${g.streak} in Folge`:''}</span><a class="btn ghost small" href="#spiel">Beenden</a></p>`;
+ if(g.mode==='bild'){const pool=CH.filter(c=>c.mk&&c.e);const it=shuf(pool)[0];g.item=it;g.opts=shuf([it,...shuf(pool.filter(c=>c!==it)).slice(0,3)]);box.innerHTML=`${head}<h2>Zu welchem Kapitel gehört dieses Merkbild?</h2><div class="gbig" data-p="${it.p}">${svg(it.e)}</div>${g.opts.map((o,i)=>`<button class="opt" type="button" data-g="${i}">${o.t}</button>`).join('')}<div id="ge"></div>`}
+ else{const it=shuf(PERS)[0];g.item=it;const same=PERS.filter(p=>p!==it&&p[2]===it[2]),other=PERS.filter(p=>p!==it&&p[2]!==it[2]);g.opts=shuf([it,...shuf(same).slice(0,2),...shuf(other).slice(0,1)]).slice(0,4);let bio=it[4];[it[0],...it[1]].forEach(n=>{bio=bio.split(n).join('…')});box.innerHTML=`${head}<h2>Wer bin ich?</h2><div class="gbio"><small style="color:var(--mut);display:block">${it[3].includes(it[0])?GR[it[2]][0]:it[3]}</small>${bio}</div>${g.opts.map((o,i)=>`<button class="opt" type="button" data-g="${i}">${o[0]}</button>`).join('')}<div id="ge"></div>`}}
+$('game').addEventListener('click',e=>{const s=e.target.closest('[data-start]');if(s){G2={mode:s.dataset.start,round:0,score:0,streak:0};gameRound();return}
+ if(e.target.closest('[data-menu]')){gameMenu();return}if(e.target.id==='gn'){G2.round++;gameRound();return}
+ const o=e.target.closest('.opt');if(!o||o.disabled)return;const g=G2,pick=g.opts[+o.dataset.g],ok=pick===g.item;if(ok){g.score++;g.streak++}else g.streak=0;
+ document.querySelectorAll('#game .opt').forEach(x=>{x.disabled=true;if(g.opts[+x.dataset.g]===g.item)x.classList.add('ok')});if(!ok)o.classList.add('no');
+ const info=g.mode==='bild'?`<b>Merkbild:</b> ${g.item.mk} <a href="#k-${g.item.id}">Zum Kapitel</a>`:`<b>${g.item[0]}</b>: ${g.item[3]}. <a href="#p-${slug(g.item[0])}">Mehr</a>`;
+ $('ge').innerHTML=`<p class="fb"><b>${ok?'Richtig!':'Nicht ganz.'}</b> ${info}</p><button class="btn" id="gn" type="button">${g.round+1<ROUNDS?'Weiter':'Ergebnis'}</button>`});
+
+/* KI-Helfer mit Chatverlauf */
+let sample=null,dict=null,busy=false,ctrl=null,listening=false;
+let chats=LS.get('iv2-chats',[]),cid=null;
+(async()=>{try{if(window.claude&&window.claude.use){sample=await window.claude.use('sample');dict=await window.claude.use('dictation')}}catch(e){}
+ if(sample)document.body.classList.add('ai-on');
+ if(dict){try{dict.onPartial(({text})=>{$('aiQ').value=(dictBase+' '+text).trim()});dict.onFinal(({text})=>{dictBase=(dictBase+' '+text).trim();$('aiQ').value=dictBase});dict.onState(({state})=>{listening=state==='listening';$('mic').classList.toggle('rec',listening)})}catch(e){}}
+ if($('v-ki').classList.contains('on'))renderKI()})();
+ST.ready.then(async()=>{if(!ST.db)return;try{const q=await ST.db.collection('data/users/'+ST.uid).orderBy('u','desc').limit(60).get();const remote=q.docs.filter(d=>d.id.startsWith('chat-')).map(d=>({...d.data(),id:d.id.slice(5)}));
+ const m={};[...chats,...remote].forEach(c=>{if(!m[c.id]||(c.u||0)>(m[c.id].u||0))m[c.id]=c});chats=Object.values(m).sort((a,b)=>(b.u||0)-(a.u||0));LS.set('iv2-chats',chats);if($('v-ki').classList.contains('on'))renderKI()}catch(e){}});
+let dictBase='';
+const SYS=`Du bist der Lernhelfer in der App „Islam verstehen“ (Geschichte des Islams von Adam bis heute). Regeln:
+- Antworte auf Deutsch, in einfachen Worten wie für einen Jugendlichen. Kurz: höchstens 150 Wörter, außer man bittet um mehr. Kurze Sätze, gern eine kurze Liste.
+- Sei respektvoll: schreib „Mohammed ﷺ“, bei anderen Propheten „(a.s.)“.
+- Wenn Sunniten und Schiiten etwas verschieden sehen, sag es kurz und neutral.
+- Wenn Juden oder Christen eine Geschichte anders erzählen (Tora, Bibel), darfst du das kurz erwähnen.
+- Sag ehrlich, wenn etwas umstritten, schwach belegt oder eine Legende ist.
+- Nenne Belege (Koranvers, Hadith-Sammlung). Erfinde keine Nummern. Wenn du unsicher bist, sag es.
+- Gib keine Fatwas. Bei religiösen Rechtsfragen verweise auf Gelehrte.
+- Beschreibe Propheten nicht bildlich.`;
+const ctxChap=c=>`[Der Nutzer liest gerade das Kapitel „${c.t}“ (${c.y}). Auszug: ${plain(c).join(' ').slice(0,2000)}]`;
+const fmt=s=>escH(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+const curChat=()=>chats.find(c=>c.id===cid);
+function saveChat(c){c.u=Date.now();chats=[c,...chats.filter(x=>x.id!==c.id)].slice(0,60);LS.set('iv2-chats',chats);dbSet('chat-'+c.id,{t:c.t,ctx:c.ctx||'',m:c.m.slice(-40),u:c.u})}
+function newChat(ctx=''){const c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:'Neuer Chat',ctx,m:[],u:Date.now()};cid=c.id;return c}
+function renderList(){const l=$('clist');
+ l.innerHTML=`<button class="btn" type="button" id="newChat2" style="width:100%;margin-bottom:10px">+ Neuer Chat</button>${chats.length?chats.map(c=>`<div class="citem${c.id===cid?' on':''}"><button class="t" type="button" data-open="${c.id}">${escH(c.t)}<small>${new Date(c.u).toLocaleDateString('de-DE',{day:'numeric',month:'short'})}, ${c.m.length} Nachrichten</small></button><button class="ib" type="button" data-del="${c.id}" aria-label="Chat löschen"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join(''):'<p class="note">Noch keine Chats.</p>'}`}
+function renderKI(){
+ const c=curChat();renderList();
+ $('chatTitle').textContent=c?c.t:'Neuer Chat';
+ const log=$('aiLog');
+ if(!sample){log.innerHTML=`<div class="welcome"><div class="em" data-p="m">${svg('tawhid')}</div><p>Der KI-Helfer braucht ein kostenloses Claude-Konto. Wenn du angemeldet bist, kannst du hier Fragen stellen. Alles andere funktioniert auch ohne Konto: Kapitel, Filme, Personen, Vorlesen und Quiz.</p></div>`;return}
+ log.innerHTML=c&&c.m.length?c.m.map(x=>x.r==='u'?`<div class="msg u">${escH(x.t)}</div>`:`<div class="msg a">${fmt(x.t)}</div>`).join(''):`<div class="welcome"><div class="em" data-p="m">${svg('tawhid')}</div><p><b style="color:var(--ink)">Frag mich alles zur Geschichte des Islams.</b><br>Tippe oder sprich deine Frage. Du kannst auch in jedem Kapitel Text markieren und mich dazu fragen.</p></div>`;
+ log.scrollTop=log.scrollHeight;
+ const q=(c&&c.ctx)||pendingCtx?['Erklär mir das einfacher','Was ist hier umstritten?','Gib mir 3 Merksätze','Wie erzählen es Tora und Bibel?']:['Wo fange ich am besten an?','Warum sagt man ﷺ?','Was unterscheidet Prophet und Gesandten?','Wer war Bilal?'];
+ $('aiChips').innerHTML=q.map(x=>`<button type="button">${x}</button>`).join('');
+}
+let pendingCtx='';
+function askAI(q,ctx){cid=null;pendingCtx=ctx||'';if(location.hash==='#ki')renderKI();else location.hash='ki';setTimeout(()=>{$('aiQ').value=q;send()},80)}
+async function send(){
+ const q=$('aiQ').value.trim();if(!q||busy||!sample)return;
+ if(listening&&dict){try{await dict.stop()}catch(e){}}
+ let c=curChat();if(!c){c=newChat(pendingCtx);pendingCtx='';chats.unshift(c)}
+ busy=true;$('aiQ').value='';dictBase='';
+ if(!c.m.length)c.t=q.length>48?q.slice(0,46)+'…':q;
+ c.m.push({r:'u',t:q});saveChat(c);renderKI();
+ const log=$('aiLog');log.insertAdjacentHTML('beforeend','<div class="msg a"><p>Denke nach …</p></div>');const out=log.lastElementChild;log.scrollTop=log.scrollHeight;
+ const hist=c.m.slice(-12).map(x=>({role:x.r==='u'?'user':'assistant',content:x.t}));if(hist[0].role!=='user')hist.shift();
+ hist[0]={role:'user',content:SYS+(c.ctx?'\n\n'+c.ctx:'')+'\n\n'+hist[0].content};
+ ctrl=new AbortController();
+ try{const r=await sample(hist,{onText:({text})=>{out.innerHTML=fmt(text);log.scrollTop=log.scrollHeight},signal:ctrl.signal,cache:false});
+  out.innerHTML=fmt(r.text);c.m.push({r:'a',t:r.text});saveChat(c);renderList()}
+ catch(e){if(e&&e.code==='not_granted'){out.innerHTML='<p>Der KI-Helfer braucht ein kostenloses Claude-Konto. Melde dich an, dann klappt es. Alles andere in der App funktioniert auch ohne.</p>';document.body.classList.remove('ai-on')}else if(e&&e.code==='rate_limited')out.innerHTML='<p>Gerade zu viele Fragen. Bitte kurz warten.</p>';else out.innerHTML='<p>Das hat nicht geklappt. Versuch es nochmal.</p>'}
+ busy=false;log.scrollTop=log.scrollHeight;
+}
+$('aiF').onsubmit=e=>{e.preventDefault();send()};
+$('aiQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('aiQ').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'});
+$('aiChips').onclick=e=>{const b=e.target.closest('button');if(b){$('aiQ').value=b.textContent;send()}};
+$('newChat').onclick=()=>{cid=null;pendingCtx='';renderKI();$('clist').classList.remove('open');$('aiQ').focus()};
+$('histBtn').onclick=()=>$('clist').classList.toggle('open');
+$('clist').onclick=e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
+ if(e.target.id==='newChat2'){cid=null;pendingCtx='';$('clist').classList.remove('open');renderKI();return}
+ if(o){cid=o.dataset.open;$('clist').classList.remove('open');renderKI()}
+ if(d){const id=d.dataset.del;chats=chats.filter(c=>c.id!==id);LS.set('iv2-chats',chats);dbDel('chat-'+id);if(cid===id)cid=null;renderKI()}};
+$('mic').onclick=()=>{
+ if(!dict){$('aiQ').focus();toast('Tipp: Nutze das Mikrofon auf deiner Handy-Tastatur zum Diktieren.');return}
+ if(listening){dict.stop().catch(()=>{});return}
+ dictBase=$('aiQ').value.trim();dict.start().catch(e=>{if(e&&e.code==='not_granted')toast('Mikrofon nicht erlaubt. Du kannst die Tastatur-Diktierfunktion nutzen.')})};
+$('usulBtn').onclick=e=>{e.preventDefault();const c=curChat(),q=c&&c.m.filter(x=>x.r==='u').pop();const t=q?q.t:$('aiQ').value.trim();
+ const go=()=>{const a=document.createElement('a');a.href='https://usul.ai/chat';a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
+ if(t&&navigator.clipboard){navigator.clipboard.writeText(t).then(()=>toast('Frage kopiert. Füge sie bei Usul ein.'),()=>{}).finally(go)}else go()};
+/* Markieren und fragen */
+let selT='',stt;const selBtn=$('selBtn');
+document.addEventListener('selectionchange',()=>{clearTimeout(stt);stt=setTimeout(()=>{if(!sample)return;const s=getSelection(),t=s?s.toString().trim():'';
+ const inside=s&&s.anchorNode&&($('chap').contains(s.anchorNode)||$('persPage').contains(s.anchorNode)||$('lex').contains(s.anchorNode));
+ if(t.length>1&&t.length<220&&inside){selT=t;selBtn.textContent=`„${t.length>36?t.slice(0,36)+'…':t}“ – KI fragen`;selBtn.hidden=false}else selBtn.hidden=true},250)});
+selBtn.addEventListener('pointerdown',e=>{e.preventDefault();selBtn.hidden=true;askAI(`Was bedeutet „${selT}“ hier? Erklär es kurz.`,cur&&$('v-kap').classList.contains('on')?ctxChap(cur):'')});
+
+/* Suche */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯʿʾ'’]/g,'');
+let IDX=null;
+function buildIdx(){IDX=[];
+ CH.forEach(c=>IDX.push({g:'Kapitel',t:c.t,s:PART[c.p],txt:plain(c).join(' '),h:'#k-'+c.id,ch:c}));
+ PERS.forEach(p=>IDX.push({g:'Personen',t:p[0],s:p[3],txt:[p[1].join(' '),p[4]].join(' '),h:'#p-'+slug(p[0]),al:p[1]}));
+ LEX.forEach(l=>IDX.push({g:'Begriffe',t:l[0],s:l[1],txt:'',h:'#lexikon',lex:l[0]}));
+ LIB.forEach(b=>IDX.push({g:'Bibliothek',t:b[0],s:b[1],txt:b[3],h:'#bibliothek'}));
+ HAD.forEach(h=>IDX.push({g:'Hadithe',t:h[0],s:'Bekannter Hadith',txt:'',h:'#bibliothek'}));
+ Object.entries(FILMS).forEach(([k,f])=>IDX.push({g:'Lernfilme',t:f.t,s:'Lernfilm',txt:f.scenes.map(s=>s.n).join(' '),h:'#film-'+k}))}
+function search(q){if(!IDX)buildIdx();const n=norm(q.trim());if(n.length<2){$('sres').innerHTML=`<p class="note" style="padding:20px 0">Suche nach Kapiteln, Personen, Begriffen, Büchern und Hadithen. Zum Beispiel: Zamzam, Kerbela, Bilal, Fasten.</p>`;return}
+ const res=IDX.map(it=>{const t=norm(it.t),x=norm(it.txt),al=(it.al||[]).map(norm);let sc=0;if(t===n||al.includes(n))sc+=60;else if(t.startsWith(n))sc+=35;else if(t.includes(n)||al.some(a=>a.includes(n)))sc+=20;if(norm(it.s).includes(n))sc+=6;let i=x.indexOf(n),k=0;while(i>=0&&k<20){k++;i=x.indexOf(n,i+1)}sc+=Math.min(k,10)*2;return {it,sc,k}}).filter(r=>r.sc>0).sort((a,b)=>b.sc-a.sc);
+ if(!res.length){$('sres').innerHTML=`<p style="padding:20px 0">Nichts gefunden.</p><button class="btn ai-only" type="button" data-askq="${escH(q)}">KI fragen: „${escH(q)}“</button>`;return}
+ const groups={};res.slice(0,40).forEach(r=>{(groups[r.it.g]=groups[r.it.g]||[]).push(r)});
+ $('sres').innerHTML=Object.entries(groups).map(([g,rs])=>`<p class="sgrp">${g}</p>${rs.slice(0,8).map(r=>{let sn='';if(r.it.txt&&r.k){const raw=r.it.txt,i=norm(raw).indexOf(n);if(i>=0)sn=snip(raw,i,q.trim().length)}return `<button class="sres" type="button" data-go="${r.it.h}" data-hl="${r.it.ch&&r.k?escH(q.trim()):''}" data-lex="${r.it.lex?escH(r.it.lex):''}"><b>${escH(r.it.t)}</b><small>${escH(r.it.s)}</small>${sn?`<br><small>${sn}</small>`:''}</button>`}).join('')}`).join('')+`<p style="margin-top:16px"><button class="btn ghost ai-only" type="button" data-askq="${escH(q)}">KI fragen: „${escH(q)}“</button></p>`;
+}
+function openSearch(){$('sheet').hidden=false;$('sq').focus();search($('sq').value)}
+function closeSearch(){$('sheet').hidden=true}
+$('srch').onclick=openSearch;$('sClose').onclick=closeSearch;
+$('sq').addEventListener('input',e=>search(e.target.value));
+$('sres').onclick=e=>{const a=e.target.closest('[data-askq]');if(a){closeSearch();askAI(a.dataset.askq,'');return}
+ const b=e.target.closest('[data-go]');if(!b)return;closeSearch();hl=b.dataset.hl||'';if(b.dataset.lex){lexMode('liste');$('lexQ').value=b.dataset.lex;renderLex(b.dataset.lex)}
+ if(location.hash===b.dataset.go)route();else location.hash=b.dataset.go};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();pop.hidden=true}});
+
+/* Navigation mit Zurück */
+let idx=0;const scrolls={};
+try{if(!history.state||typeof history.state.i!=='number')history.replaceState({i:0},'')}catch(e){}
+idx=(history.state&&history.state.i)||0;
+$('back').onclick=()=>{if(idx>0)history.back();else location.hash='start'};
+const TTL={start:'Islam verstehen',pfad:'Lernpfad',bibliothek:'Bibliothek',personen:'Personen',ki:'KI-Helfer',filme:'Lernfilme',spiel:'Spiel & Quiz',quiz:'Quiz',lexikon:'Lexikon',quellen:'Quellen prüfen',stammbaum:'Stammbaum',zeitstrahl:'Zeitstrahl',karte:'Orte',person:'Person',film:'Lernfilm'};
+function route(){
+ scrolls[idx]=scrollY;let back=false;
+ try{const st=history.state;if(st&&typeof st.i==='number'){back=st.i<idx;idx=st.i}else{idx++;history.replaceState({i:idx},'')}}catch(e){}
+ stopSpeak();ftok++;fplay=false;ambStop();fsOff();curP=null;pop.hidden=true;selBtn.hidden=true;$('clist').classList.remove('open');closeSearch();
+ let h=location.hash.slice(1)||'start',v=h;const noTop=h.startsWith('pfad-')||!!hl;
+ if(h.startsWith('pfad-')){mapScroll=back?null:h.slice(5);v='pfad'}
+ if(h.startsWith('k-')){v='kap';renderChap(h.slice(2))}
+ if(h.startsWith('p-')){v='person';renderPerson(h.slice(2))}
+ if(h.startsWith('film-')){v='film';renderFilm(h.slice(5))}
+ if(h.startsWith('stammbaum-')){treeTab=h.slice(10);v='stammbaum'}
+ if(h.startsWith('karte-')&&REG[h.slice(6)]){REGK=h.slice(6);v='karte'}
+ if(h.startsWith('spiel-')){v='spiel';startGame(h.slice(6))}else if(h==='spiel')gameMenu();
+ if(h==='quiz'){newRound();renderQuiz()}
+ if(!$('v-'+v))v='start';
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ const navv=v==='stammbaum'||v==='karte'||v==='zeitstrahl'?v:v==='kap'?'pfad':v==='person'?'personen':v==='film'?'filme':v==='quiz'?'spiel':v;
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===navv));
+ $('ttl').textContent=v==='kap'&&cur?cur.t:v==='person'&&curP?curP[0]:(TTL[v]||'Islam verstehen');
+ $('back').hidden=v==='start';
+ if(v==='start')renderStart();
+ if(v==='pfad')drawMap();
+ if(v==='personen')renderPers();
+ if(v==='bibliothek')renderLib();
+ if(v==='filme')renderFilmList();
+ if(v==='ki')renderKI();
+ if(v==='stammbaum')renderTree();
+ if(v==='zeitstrahl')renderZeit();
+ if(v==='karte'){if(h==='karte')REGK='all';renderKarte()}
+ if(back&&scrolls[idx]!=null&&!hl){const y=scrolls[idx];requestAnimationFrame(()=>window.scrollTo(0,y))}else if(!noTop)window.scrollTo(0,0);
+}
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input,textarea'))document.body.classList.add('typing')});
+document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches('input,textarea'))document.body.classList.remove('typing')},100));
+renderLex();
+window.addEventListener('hashchange',()=>route());route();
+}
+</script>
+</body>
+</html>

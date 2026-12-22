@@ -1,0 +1,25 @@
+{
+ "name": "Islam verstehen",
+ "short_name": "Islam verstehen",
+ "description": "Propheten, Mohammed, Sunniten und Schiiten, Alltag und Ende der Zeit. Mit Quellen.",
+ "lang": "de",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f1f3ef",
+ "theme_color": "#0f3a2a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
