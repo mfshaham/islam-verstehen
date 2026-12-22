@@ -6,6 +6,7 @@
 - 4 neue Kapitel (kahf, luqman, ifk, kab) mit Quiz, Personen, Lexikon, Zeitstrahl, Karte, Tagesversen
 - Sunniten-Pfad: abu-bakr, umar, uthman, bagdad mit neuen belegten Szenen
 - Offline-Datei und installierbare Web-App (docs/)
+- Lernfunktionen verbessert: „Gelesen“ zählt erst am Kapitelende, Kapitel-Tests gemischt und falsche Antworten angeglichen, Ergebnisse werden im Claude-Artefakt mitgesichert, Ortsnamen auf der Übersichtskarte am Handy
 
 ## Nächste Schritte (bei „weiter“ der Reihe nach)
 1. Schiiten-Kapitel spannender erzählen (ghadir-schia, ali-imam, hasan-imam, husain, imame, ghaiba, iran), nur belegte Szenen

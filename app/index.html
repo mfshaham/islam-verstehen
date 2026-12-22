@@ -451,12 +451,13 @@ a.nd:hover{border-color:var(--goldl)}
 :root[data-theme=dark] .kmap{--land:#25302a;--sea:#0d2530;--rv:#3d7f8f}:root[data-theme=light] .kmap{--land:#efe6cf;--sea:#8fb7b5;--rv:#4e8fa0}
 .kmap svg{position:absolute;inset:0;width:100%;height:100%}
 .kmap .land{fill:var(--land)}.kmap .sea{fill:var(--sea)}.kmap .riv{fill:none;stroke:var(--rv);stroke-width:2}
-.mk{position:absolute;transform:translate(-11px,-11px);display:flex;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
-.mk i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--onacc);font:700 12px/1 system-ui;font-style:normal;box-shadow:0 0 0 2px var(--surf)}
+.mk{--h:11px;position:absolute;left:clamp(calc(var(--h) + 2px),var(--l),calc(100% - var(--h) - 2px));transform:translate(calc(-1*var(--h)),calc(-1*var(--h)));display:flex;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
+.mk i{flex:none;display:grid;place-items:center;width:calc(2*var(--h));height:calc(2*var(--h));border-radius:50%;background:var(--acc);color:var(--onacc);font:700 12px/1 system-ui;font-style:normal;box-shadow:0 0 0 2px var(--surf)}
 .mk span{font:600 13px/1.1 "Reem Kufi",system-ui;padding:2px 6px;border-radius:8px;background:color-mix(in srgb,var(--surf) 88%,transparent);white-space:nowrap}
-.kmap.ov .mk span{display:none}@media(min-width:700px){.kmap.ov .mk span{display:block}}
-.mk.lft{flex-direction:row-reverse;transform:translate(calc(-100% + 11px),-11px)}
-.mk.dwn{flex-direction:column;gap:2px;transform:translate(-50%,-11px)}
+@media(max-width:699px){.kmap.ov .mk{--h:8px;gap:3px}.kmap.ov .mk i{font-size:10px;box-shadow:0 0 0 1px var(--surf)}.kmap.ov .mk span{font-size:11px;line-height:1;padding:1px 3px;border-radius:5px}}@media(max-width:350px){.kmap.ov .mk{--h:7px;gap:2px}.kmap.ov .mk span{font-size:10px;padding:0 2px}}
+.mk.lft{flex-direction:row-reverse;transform:translate(calc(-100% + var(--h)),calc(-1*var(--h)))}
+.mk.dwn,.kmap.ov .mk.dwn{flex-direction:column;gap:2px;transform:translate(-50%,calc(-1*var(--h)))}
+.kmap.ov .mk.up{flex-direction:column-reverse;gap:2px;transform:translate(-50%,calc(-100% + var(--h)))}
 .olist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
 .olist li{display:flex;gap:12px;padding:12px 14px;border-radius:14px;background:var(--surf);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s}
 .olist li.flash{border-color:var(--goldl);box-shadow:0 0 0 3px color-mix(in srgb,var(--goldl) 30%,transparent)}
@@ -687,8 +688,20 @@ function dbSet(k,v){if(!ST.db)return;const prev=ST.q[k]||Promise.resolve();ST.q[
 function dbDel(k){if(!ST.db)return;const prev=ST.q[k]||Promise.resolve();ST.q[k]=prev.then(()=>dbDoc(k).delete()).catch(()=>{})}
 
 let read=LS.get('iv2-read',{}),path=LS.get('iv2-path',''),cqs=LS.get('iv2-cq',{});if(typeof path!=='string')path='';
-function saveProg(){LS.set('iv2-read',read);LS.set('iv2-path',path);dbSet('progress',{read,path,t:Date.now()})}
-ST.ready.then(async()=>{if(!ST.db)return;try{const s=await dbDoc('progress').get();if(s.exists){const d=s.data();read={...d.read,...read};if(!path&&d.path)path=d.path;LS.set('iv2-read',read);if($('v-start').classList.contains('on'))renderStart();if($('v-pfad').classList.contains('on'))drawMap()}}catch(e){}});
+function saveProg(){LS.set('iv2-read',read);LS.set('iv2-path',path);if(ST.loaded)dbSet('progress',{read,path,t:Date.now()})}
+function markRead(id){if(read[id])return;read[id]=1;saveProg()}
+/* Ergebnisse (Kapitel-Tests, Quiz, Spiele, Lernkarten): sofort im Gerät, kurz danach in der App-Datenbank */
+function saveRes(){LS.set('iv2-cq',cqs);LS.set('iv2-best10',best);LS.set('iv2-game',gbest);LS.set('iv2-qseen',qseen);LS.set('iv2-lexknown',lexKnown);LS.set('iv2-lext',lexT);
+ clearTimeout(saveRes.t);if(ST.loaded)saveRes.t=setTimeout(()=>dbSet('results',{cq:cqs,best,game:gbest,seen:qseen,lex:lexKnown,lexT,t:Date.now()}),600)}
+function mergeRes(d){const uni=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
+ cqs={...d.cq,...cqs};best=Math.max(best,d.best||0);qseen=uni(d.seen,qseen);
+ const g=d.game||{};[...new Set([...Object.keys(g),...Object.keys(gbest)])].forEach(k=>gbest[k]=Math.max(gbest[k]||0,g[k]||0));
+ const t=d.lexT||0;if(t>lexT){lexKnown=d.lex||[];lexT=t}else if(t===lexT)lexKnown=uni(d.lex,lexKnown)}
+ST.ready.then(async()=>{if(!ST.db)return;try{const [s,q]=await Promise.all([dbDoc('progress').get(),dbDoc('results').get()]);
+ if(s.exists){const d=s.data();read={...d.read,...read};if(!path&&d.path)path=d.path}
+ if(q.exists)mergeRes(q.data());
+ ST.loaded=true;saveProg();saveRes();
+ const on=v=>$('v-'+v).classList.contains('on');if(on('start'))renderStart();if(on('pfad'))drawMap();if(on('spiel')&&!G2.mode)gameMenu()}catch(e){}});
 const cnt=a=>a.filter(c=>read[c.id]).length;
 function nextUp(){const f=a=>a.find(c=>!read[c.id]);const a=f(PM)||(!read.gabelung&&G);if(a)return a;const first=path==='h'?H:S,second=path==='h'?S:H;return f(first)||(!read.heute&&Z)||f(second)||f(A)||f(E)||null}
 
@@ -861,10 +874,12 @@ const ISL=[[[12.4,38.1],[15.6,38.3],[15.1,36.7],[12.6,37.6]],[[23.5,35.6],[26.3,
 const RIV=[[[31.2,30.1],[30.9,27.5],[32.9,24.1],[33.3,21],[32.5,15.6],[32.5,11]],[[38,37.5],[38.3,36],[40.1,35.3],[42,34.4],[44.3,32.5],[46.4,31],[47.6,30.6],[48.8,30]],[[40.2,37.9],[43.1,36.3],[44.4,33.3],[46,31.9],[47.4,31]]];
 const PX=(lo,la)=>[lo*.87,-la];
 let REGK='all';
+/* Seite der Namen in der Übersicht, damit sich nichts überdeckt */
+const OVL={'Mekka':'lft','Medina':'','Jerusalem':'up','Kairo':'lft','Bagdad':'dwn','Córdoba und Granada':'','Istanbul':'','Isfahan':'','Maschhad':'lft','Buchara':'lft'};
 function renderKarte(){const r=REG[REGK],[x0,y1]=PX(r[1],r[3]),[x1,y0]=PX(r[2],r[4]),W=x1-x0,H=y1-y0;const pts=a=>a.map(p=>PX(...p).map(v=>v.toFixed(2)).join(',')).join(' ');
  const svg=`<svg viewBox="${x0} ${y0} ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect x="${x0}" y="${y0}" width="${W}" height="${H}" class="land"/>${SEAS.map(s=>`<polygon class="sea" points="${pts(s)}"/>`).join('')}${ISL.map(s=>`<polygon class="land" points="${pts(s)}"/>`).join('')}${RIV.map(s=>`<polyline class="riv" points="${pts(s)}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`;
  const vis=ORTE.map((o,i)=>[o,i]).filter(([o])=>(REGK==='all'?o[5]:1)&&o[1]>=r[1]&&o[1]<=r[2]&&o[2]>=r[3]&&o[2]<=r[4]&&!(o[7]||'').includes(REGK));
- const mk=vis.map(([o,i],k)=>{const [x,y]=PX(o[1],o[2]);const l=(x-x0)/W*100,t=(y-y0)/H*100;return `<button type="button" class="mk${o[6]==='d'?' dwn':l>70||o[6]==='l'?' lft':''}" style="left:${l}%;top:${t}%" data-o="${i}"><i>${k+1}</i><span>${o[0]}</span></button>`}).join('');
+ const mk=vis.map(([o,i],k)=>{const [x,y]=PX(o[1],o[2]);const l=(x-x0)/W*100,t=(y-y0)/H*100;return `<button type="button" class="mk ${REGK==='all'&&o[0] in OVL?OVL[o[0]]:o[6]==='d'?'dwn':l>70||o[6]==='l'?'lft':''}" style="--l:${l}%;top:${t}%" data-o="${i}"><i>${k+1}</i><span>${o[0]}</span></button>`}).join('');
  $('kartePage').innerHTML=`<h2>Wichtige Orte</h2><p>Eine vereinfachte Karte. Wähle eine Gegend und tippe auf einen Ort.</p><div class="tabs">${Object.entries(REG).map(([k,v])=>`<button type="button" aria-selected="${k===REGK}" data-r="${k}">${v[0]}</button>`).join('')}</div><div class="kmap${REGK==='all'?' ov':''}" style="aspect-ratio:${W.toFixed(2)}/${H.toFixed(2)}">${svg}${mk}</div><ol class="olist">${vis.map(([o,i],k)=>`<li><i>${k+1}</i><div><b>${o[0]}</b><p>${o[3]}</p><a href="#k-${o[4]}">Zum Kapitel „${(CH.find(c=>c.id===o[4])||{}).t}“</a></div></li>`).join('')}</ol>`;
  $('kartePage').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.r==='all'?'karte':'karte-'+b.dataset.r});
  $('kartePage').querySelectorAll('.mk').forEach(b=>b.onclick=()=>{const li=$('kartePage').querySelectorAll('.olist li')[[...$('kartePage').querySelectorAll('.mk')].indexOf(b)];li.scrollIntoView({behavior:'smooth',block:'center'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash')})}
@@ -894,6 +909,8 @@ const ro=new ResizeObserver(()=>{if($('v-pfad').classList.contains('on'))drawMap
 
 /* Kapitel */
 let cur=null,hl='';
+/* Gelesen zählt erst, wenn „Teste dich“ am Ende der Geschichte zu sehen ist */
+let endObs=null;function watchEnd(id){if(endObs)endObs.disconnect();endObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){endObs.disconnect();markRead(id)}},{rootMargin:'0px 0px -10% 0px'});endObs.observe($('cq')||$('art').querySelector('.pn'))}
 function navHTML(c){
  const L=x=>`<a class="nextc pat" data-p="${x.p}" href="#k-${x.id}">${plate(x)}<span><small>Weiter mit</small><b>${x.t}</b></span></a>`,Bk=x=>`<a class="btn ghost" href="#k-${x.id}">Zurück: ${x.t}</a>`;
  if(c.p==='p'||c.p==='m'){const i=PM.indexOf(c);return `${L(PM[i+1]||G)}${i>0?Bk(PM[i-1]):''}`}
@@ -907,7 +924,7 @@ function navHTML(c){
 const PL={};
 const plain=c=>PL[c.id]||(PL[c.id]=[...c.s,c.mk||'',...c.f.map(f=>f[1]+': '+f[2])].map(t=>{const d=document.createElement('div');d.innerHTML=t;return d.textContent.replace(/\s+/g,' ').trim()}).filter(Boolean));
 function renderChap(id){
- const c=CH.find(x=>x.id===id)||CH[0];cur=c;read[c.id]=1;if(c.p==='s'||c.p==='h')path=c.p;saveProg();
+ const c=CH.find(x=>x.id===id)||CH[0];cur=c;if((c.p==='s'||c.p==='h')&&path!==c.p){path=c.p;saveProg()}
  const list=c.p==='p'||c.p==='m'||c.p==='a'||c.p==='e'?by(c.p):c.p==='s'?S:c.p==='h'?H:[c];
  const film=Object.entries(FILMS).find(([k,f])=>f.ch===c.id);
  const mins=Math.max(1,Math.round(plain(c).join(' ').split(/\s+/).length/170));
@@ -920,13 +937,14 @@ function renderChap(id){
  <h3>Belege und Echtheit</h3><ul class="evl">${c.f.map(f=>`<li><span class="amp ${f[0]}">${AL[f[0]]}</span><b>${f[1]}</b><small>${f[2]}</small></li>`).join('')}</ul>
  <div class="pn">${navHTML(c)}</div></article></div>`;
  {const fp=$('art').querySelector(':scope>p');if(fp)fp.classList.add('dc')}decorate($('art'));
- if(c.cq){const q=c.cq,ok=cqs[c.id];($('art').querySelector(':scope>.merk')||$('art').querySelector(':scope>.evl')||$('art').lastElementChild).insertAdjacentHTML('beforebegin',`<section class="cq" id="cq"><b>Teste dich</b><p>${q[0]}</p><div class="cqo">${q[1].map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><p class="cqr" id="cqr" aria-live="polite">${ok?'Schon richtig beantwortet. ':''}</p></section>`);$('cq').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,r=i===q[2];$('cq').querySelectorAll('[data-i]').forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add('ok');else if(x===b)x.classList.add('no')});$('cqr').textContent=(r?'Richtig! ':'Leider falsch. ')+q[3];if(r){cqs[c.id]=1;LS.set('iv2-cq',cqs)}})}
+ if(c.cq){const q=c.cq,ok=cqs[c.id];($('art').querySelector(':scope>.merk')||$('art').querySelector(':scope>.evl')||$('art').lastElementChild).insertAdjacentHTML('beforebegin',`<section class="cq" id="cq"><b>Teste dich</b><p>${q[0]}</p><div class="cqo">${shuf(q[1].map((_,i)=>i)).map(i=>`<button type="button" data-i="${i}">${q[1][i]}</button>`).join('')}</div><p class="cqr" id="cqr" aria-live="polite">${ok?'Schon richtig beantwortet. ':''}</p></section>`);$('cq').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,r=i===q[2];$('cq').querySelectorAll('[data-i]').forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add('ok');else if(x===b)x.classList.add('no')});$('cqr').textContent=(r?'Richtig! ':'Leider falsch. ')+q[3];if(r){cqs[c.id]=1;saveRes()}})}
  if(c.kg)$('art').insertAdjacentHTML('afterbegin',`<aside class="kg"><b>Kurz gesagt</b><ul>${c.kg.map(x=>`<li>${x}</li>`).join('')}</ul></aside>`);
  $('art').querySelectorAll('.info').forEach(b=>{const t=b.querySelector(':scope>b');if(t&&/^Was wir daraus lernen/.test(t.textContent)){b.classList.add('learn','pat');b.dataset.p=c.p}});
  $('art').querySelectorAll(':scope>p,.info').forEach(el=>{if(!el.innerHTML.includes('•'))return;let out='',ul=false;el.innerHTML.split(/<br\s*\/?>/).forEach(seg=>{const m=seg.match(/^\s*•\s?([\s\S]*)$/);if(m){if(!ul){out+='<ul class="ll">';ul=true}out+=`<li>${m[1]}</li>`}else{if(ul){out+='</ul>';ul=false}out+=seg+(seg.trim()?'<br>':'')}});if(ul)out+='</ul>';el.innerHTML=out.replace(/<br>(<ul)/,'$1');if(el.tagName==='P'){const d=document.createElement('div');d.className='lp';d.innerHTML=el.innerHTML;el.replaceWith(d)}});
  $('spk').onclick=()=>toggleSpeak(c);setSpk();
  $('shareChap').onclick=()=>{const t=`Lies das Kapitel „${c.t}“ in der App „Islam verstehen“: https://claude.ai/artifact/TngTVDgpf9SGpUJpHKSzKu#k-${c.id}`;try{navigator.clipboard.writeText(t).then(()=>toast('Link kopiert. Füge ihn in WhatsApp ein.'),()=>toast('Kopieren ging nicht.'))}catch(e){toast('Kopieren ging nicht.')}};
  $('askChap').onclick=()=>askAI('Erklär mir dieses Kapitel ganz einfach in 5 kurzen Punkten.',ctxChap(c));
+ watchEnd(c.id);
  if(hl){const t=hl;hl='';highlight($('art'),t)}
 }
 function highlight(root,t){
@@ -976,7 +994,7 @@ function speechChunks(c){
  push(c.t+'.',-1);c.s.forEach((h,i)=>{if(h.includes('<table'))return;const d=document.createElement('div');d.innerHTML=h;push(d.textContent,i)});if(c.mk)push('Merkbild: '+c.mk,-1);return out}
 function stopSpeak(){readTok++;speaking=false;try{if(tts)tts.stop()}catch(e){}if(ws)try{speechSynthesis.cancel()}catch(e){}markPara(-9);setSpk()}
 function wsNext(tok){
- if(tok!==readTok)return;if(readI>=readQ.length){speaking=false;markPara(-9);setSpk();return}
+ if(tok!==readTok)return;if(readI>=readQ.length){speaking=false;markPara(-9);setSpk();if(cur)markRead(cur.id);return}
  const ch=readQ[readI];markPara(ch.pi);const u=new SpeechSynthesisUtterance(ch.t);u.lang='de-DE';u.rate=.95;const v=deVoice();if(v)u.voice=v;
  let done=false;const next=()=>{if(done||tok!==readTok)return;done=true;clearTimeout(wd);readI++;setTimeout(()=>wsNext(tok),120)};
  u.onend=next;u.onerror=next;const wd=setTimeout(next,ch.t.split(' ').length*750+7000);
@@ -984,7 +1002,7 @@ function wsNext(tok){
 function toggleSpeak(c){
  if(speaking){stopSpeak();return}
  stopSpeak();const tok=readTok;readQ=speechChunks(c);readI=0;speaking=true;setSpk();
- if(tts){tts.speak(readQ.map((x,i)=>({text:x.t,language:'de',id:String(i)}))).then(()=>{if(tok===readTok){speaking=false;markPara(-9);setSpk()}},e=>{if(tok!==readTok)return;speaking=false;setSpk();if(e&&e.code==='not_granted'){tts=null;if(ws)toggleSpeak(c)}});return}
+ if(tts){tts.speak(readQ.map((x,i)=>({text:x.t,language:'de',id:String(i)}))).then(()=>{if(tok===readTok){speaking=false;markPara(-9);setSpk();markRead(c.id)}},e=>{if(tok!==readTok)return;speaking=false;setSpk();if(e&&e.code==='not_granted'){tts=null;if(ws)toggleSpeak(c)}});return}
  if(ws){try{speechSynthesis.cancel()}catch(e){}wsNext(tok)}
 }
 /* Personen */
@@ -1175,7 +1193,7 @@ function renderFilm(k){const f=FILMS[k];if(!f){location.hash='filme';return}stop
 /* Lexikon, Quiz, Spiel */
 function renderLex(f=''){const t=f.trim().toLowerCase(),G={},order=[];LEX.filter(l=>!t||(l[0]+l[1]).toLowerCase().includes(t)).forEach(l=>{const k=/^[a-zäöü]/i.test(l[0])&&!/^(a\.s\.|r\.a\.)$/.test(l[0])?l[0].replace(/^(al-|as-|asch-|at-|ad-|an-)/,'').charAt(0).toUpperCase().replace('Ä','A').replace('Ö','O').replace('Ü','U'):'Zeichen';if(!G[k]){G[k]=[];order.push(k)}G[k].push(l)});$('lex').innerHTML=order.map(k=>`<h3 class="lexl">${k}</h3><dl>${G[k].map(l=>`<div><dt>${l[0]}</dt><dd>${l[1]}</dd></div>`).join('')}</dl>`).join('')||'<p>Nichts gefunden.</p>'}
 $('lexQ').addEventListener('input',e=>renderLex(e.target.value));
-let lexKnown=LS.get('iv2-lexknown',[]),LC={deck:[],i:0,flip:false};
+let lexKnown=LS.get('iv2-lexknown',[]),lexT=LS.get('iv2-lext',0),LC={deck:[],i:0,flip:false};
 const LXK=LEX.filter(l=>!/^(ﷺ|a\.s\.|r\.a\.)$/.test(l[0]));
 function lexMode(m){document.querySelectorAll('#lexTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.lm===m));$('lexList').hidden=m!=='liste';$('lexCards').hidden=m!=='karten';if(m==='karten')lcStart(false)}
 function lcStart(all){const kn=new Set(lexKnown);LC={deck:shuf(LXK.filter(l=>all||!kn.has(l[0]))),i:0,flip:false};lcDraw()}
@@ -1187,27 +1205,27 @@ function lcDraw(){const b=$('lexCards'),n=LXK.length,k=lexKnown.filter(x=>LXK.so
 $('lexTabs').addEventListener('click',e=>{const t=e.target.closest('[data-lm]');if(t)lexMode(t.dataset.lm)});
 $('lexCards').addEventListener('click',e=>{const t=e.target.closest('[data-lc]');if(!t)return;const a=t.dataset.lc;
  if(a==='flip'){LC.flip=!LC.flip;$('lexCards').querySelector('.lcard').classList.toggle('on',LC.flip);t.setAttribute('aria-label',LC.flip?'Begriff zeigen':'Bedeutung zeigen');return}
- if(a==='yes'||a==='no'){const c=LC.deck[LC.i];if(a==='yes'&&!lexKnown.includes(c[0])){lexKnown.push(c[0]);LS.set('iv2-lexknown',lexKnown)}LC.i++;LC.flip=false;lcDraw();return}
- if(a==='again'){lcStart(false);return}if(a==='reset'){lexKnown=[];LS.set('iv2-lexknown',lexKnown);lcStart(true)}});
+ if(a==='yes'||a==='no'){const c=LC.deck[LC.i];if(a==='yes'&&!lexKnown.includes(c[0])){lexKnown.push(c[0]);saveRes()}LC.i++;LC.flip=false;lcDraw();return}
+ if(a==='again'){lcStart(false);return}if(a==='reset'){lexKnown=[];lexT=Date.now();saveRes();lcStart(true)}});
 const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const POOL=[...QZ.map(q=>({q:q[0],o:q[1],a:q[2],e:q[3]})),...CH.filter(c=>c.cq).map(c=>({q:c.cq[0],o:c.cq[1],a:c.cq[2],e:c.cq[3],c:c.id,t:c.t}))];
 const QN=10;let QR=[],qi=0,sc=0,qmiss=[],best=LS.get('iv2-best10',0),qseen=LS.get('iv2-qseen',[]);
 function newRound(){const seen=new Set(qseen);let un=shuf(POOL.filter(x=>!seen.has(x.q)));if(un.length<QN){qseen=[];un=[...un,...shuf(POOL.filter(x=>!un.includes(x)))]}
  QR=un.slice(0,QN).map(x=>{const ord=shuf(x.o.map((_,i)=>i));return{...x,o:ord.map(i=>x.o[i]),a:ord.indexOf(x.a)}});qi=0;sc=0;qmiss=[]}
 function renderQuiz(){const b=$('quizBox');
- if(qi>=QR.length){const nb=sc>best;if(nb){best=sc;LS.set('iv2-best10',best)}const msg=sc===QN?'Alles richtig. Stark!':sc>=7?'Sehr gut!':sc>=4?'Gut, da geht noch was.':'Lies die Kapitel nochmal, dann klappt es.';
+ if(qi>=QR.length){const nb=sc>best;if(nb){best=sc;saveRes()}const msg=sc===QN?'Alles richtig. Stark!':sc>=7?'Sehr gut!':sc>=4?'Gut, da geht noch was.':'Lies die Kapitel nochmal, dann klappt es.';
   b.innerHTML=`<h2>Geschafft!</h2><p class="qscore"><b>${sc} von ${QN}</b> richtig. ${msg}</p><p>Bestwert: ${best} von ${QN}${nb&&sc?' (neu!)':''}. Gesehen: ${Math.min(qseen.length,POOL.length)} von ${POOL.length} Fragen.</p>${qmiss.length?`<h3>Zum Nachlesen</h3><ul class="qmiss">${qmiss.map(x=>`<li><b>${x.q}</b><br>${x.e}${x.c?` <a href="#k-${x.c}">Zum Kapitel</a>`:''}</li>`).join('')}</ul>`:''}<p class="row"><button class="btn" id="qr" type="button">Neue Runde</button><a class="btn ghost" href="#spiel">Zurück zu Spiel & Quiz</a></p>`;return}
  const q=QR[qi];b.innerHTML=`<p class="era" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>Frage ${qi+1} von ${QN}, ${sc} richtig</span><a class="btn ghost small" href="#spiel">Beenden</a></p><div class="qprog" aria-hidden="true">${QR.map((_,k)=>`<i class="${k<qi?'d':k===qi?'c':''}"></i>`).join('')}</div><h2>${q.q}</h2>${q.o.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${o}</button>`).join('')}<div id="qe"></div>`}
 $('quizBox').addEventListener('click',e=>{if(e.target.id==='qr'){newRound();renderQuiz();return}if(e.target.id==='qn'){qi++;renderQuiz();window.scrollTo(0,0);return}
  const o=e.target.closest('.opt');if(!o||o.disabled)return;const q=QR[qi],ok=+o.dataset.i===q.a;if(ok)sc++;else qmiss.push(q);
- if(!qseen.includes(q.q)){qseen.push(q.q);LS.set('iv2-qseen',qseen)}
+ if(!qseen.includes(q.q)){qseen.push(q.q);saveRes()}
  document.querySelectorAll('#quizBox .opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('ok')});if(!ok)o.classList.add('no');
  $('qe').innerHTML=`<p class="fb"><b>${ok?'Richtig!':'Nicht ganz.'}</b> ${q.e}${q.c?` <a href="#k-${q.c}">Zum Kapitel</a>`:''}</p><button class="btn" id="qn" type="button">${qi+1<QN?'Nächste Frage':'Ergebnis'}</button>`});
 let G2={mode:''},gbest=LS.get('iv2-game',{});const ROUNDS=10;
 function startGame(m){if(m!=='bild'&&m!=='wer'){gameMenu();return}G2={mode:m,round:0,score:0,streak:0};gameRound()}
 function gameMenu(){G2={mode:''};const card=(p,e,t,d,b,h)=>`<div class="gcard"><div class="gtop pat" data-p="${p}"><span class="em">${svg(e)}</span></div><div class="gb"><h3>${t}</h3><p>${d}</p><p class="bst">${b}</p><a class="btn" href="${h}">Starten</a></div></div>`;$('game').innerHTML=`<h2>Spiel & Quiz</h2><p style="margin-top:0">Teste, was du gelernt hast. Dein Bestwert wird gespeichert.</p><div class="gcards">${card('p','laterne','Merkbilder erkennen','Ein Symbol, vier Kapitel. Welches passt?',`Bestwert: ${gbest.bild||0} von ${ROUNDS}`,'#spiel-bild')}${card('h','tor','Wer bin ich?','Eine Beschreibung, vier Namen.',`Bestwert: ${gbest.wer||0} von ${ROUNDS}`,'#spiel-wer')}${card('m','buch','Wissens-Quiz',`Jede Runde 10 zufällige Fragen aus ${POOL.length}.`,`Bestwert: ${best} von ${QN}`,'#quiz')}</div>`}
 function gameRound(){const g=G2,box=$('game');
- if(g.round>=ROUNDS){if(g.score>(gbest[g.mode]||0)){gbest[g.mode]=g.score;LS.set('iv2-game',gbest)}box.innerHTML=`<h2>${g.score} von ${ROUNDS} richtig</h2><p>${g.score>=8?'Stark! Das sitzt.':g.score>=5?'Gut! Noch ein paar Runden, dann sitzt es.':'Lies ein paar Kapitel und versuch es nochmal.'}</p><p class="row"><button class="btn" type="button" data-start="${g.mode}">Nochmal</button><a class="btn ghost" href="#spiel">Anderes Spiel</a></p>`;return}
+ if(g.round>=ROUNDS){if(g.score>(gbest[g.mode]||0)){gbest[g.mode]=g.score;saveRes()}box.innerHTML=`<h2>${g.score} von ${ROUNDS} richtig</h2><p>${g.score>=8?'Stark! Das sitzt.':g.score>=5?'Gut! Noch ein paar Runden, dann sitzt es.':'Lies ein paar Kapitel und versuch es nochmal.'}</p><p class="row"><button class="btn" type="button" data-start="${g.mode}">Nochmal</button><a class="btn ghost" href="#spiel">Anderes Spiel</a></p>`;return}
  const head=`<p class="era" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>Runde ${g.round+1} von ${ROUNDS}, ${g.score} richtig${g.streak>1?`, ${g.streak} in Folge`:''}</span><a class="btn ghost small" href="#spiel">Beenden</a></p>`;
  if(g.mode==='bild'){const pool=CH.filter(c=>c.mk&&c.e);const it=shuf(pool)[0];g.item=it;g.opts=shuf([it,...shuf(pool.filter(c=>c!==it)).slice(0,3)]);box.innerHTML=`${head}<h2>Zu welchem Kapitel gehört dieses Merkbild?</h2><div class="gbig" data-p="${it.p}">${svg(it.e)}</div>${g.opts.map((o,i)=>`<button class="opt" type="button" data-g="${i}">${o.t}</button>`).join('')}<div id="ge"></div>`}
  else{const it=shuf(PERS)[0];g.item=it;const same=PERS.filter(p=>p!==it&&p[2]===it[2]),other=PERS.filter(p=>p!==it&&p[2]!==it[2]);g.opts=shuf([it,...shuf(same).slice(0,2),...shuf(other).slice(0,1)]).slice(0,4);let bio=it[4];[it[0],...it[1]].forEach(n=>{bio=bio.split(n).join('…')});box.innerHTML=`${head}<h2>Wer bin ich?</h2><div class="gbio"><small style="color:var(--mut);display:block">${it[3].includes(it[0])?GR[it[2]][0]:it[3]}</small>${bio}</div>${g.opts.map((o,i)=>`<button class="opt" type="button" data-g="${i}">${o[0]}</button>`).join('')}<div id="ge"></div>`}}
