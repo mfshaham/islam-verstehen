@@ -9,8 +9,8 @@
 - Lernfunktionen verbessert: „Gelesen“ zählt erst am Kapitelende, Kapitel-Tests gemischt und falsche Antworten angeglichen, Ergebnisse werden im Claude-Artefakt mitgesichert, Ortsnamen auf der Übersichtskarte am Handy
 - Wissens-Quiz: falsche Antworten angeglichen; 127 Belege nach 632 mit Links versehen (Helfer W/E/U in inhalt.js, nur Seiten, auf denen die Angabe steht). Ohne Link bleiben Belege, zu denen keine passende freie Seite bestätigt wurde
 - Schiiten-Pfad neu erzählt (ghadir-schia, ali-imam, hasan-imam, husain, imame, ghaiba, iran): Einstieg mitten im Geschehen, Rückblende, Cliffhanger; neue Szenen aus Buchari 7207, 3671, 7300, 2704, 3753, Ibn Madscha 144, Muslim 1218a, al-Masudi. Korrigiert: Tabakvertrag war 1890 (Gutachten 1891, Ende 1892)
+- Endzeit-Pfad neu erzählt (tod-grab, zeichen, mahdi, daddschal, gericht, paradies): gleicher Aufbau; neue Szenen aus Buchari 1283, 1337, 1354, 1882, 2441, 2809, 3176, 3595, 3688, Muslim 187, 2807, 2884, 2942a, Tirmidhi 2308, Abu Dawud 4286 (schwach), Mekka 1979 ausführlicher
 
 ## Nächste Schritte (bei „weiter“ der Reihe nach)
-1. Endzeit-Kapitel genauso spannend erzählen (zeichen, mahdi, daddschal, gericht, paradies; tod-grab prüfen), nur belegte Szenen
-2. Weitere Kapitel-Ideen: Abu Dharr in ar-Rabadha, Salman auf der Suche nach der Wahrheit (Musnad Ahmad, Kette prüfen), Thumama ibn Uthal (Buchari 4372)
-3. Gesamttest, bauen, veröffentlichen
+1. Weitere Kapitel-Ideen: Abu Dharr in ar-Rabadha, Salman auf der Suche nach der Wahrheit (Musnad Ahmad, Kette prüfen), Thumama ibn Uthal (Buchari 4372)
+2. Gesamttest, bauen, veröffentlichen
