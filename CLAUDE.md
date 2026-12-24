@@ -8,12 +8,13 @@ App und Internetseite heißen **Zakiya**, die Filmserie heißt **Spuren des Lich
 - Bei „weiter“: den nächsten Punkt aus PLAN.md erledigen, testen, bauen, veröffentlichen, kurz berichten, PLAN.md nachführen.
 
 ## Feste Regeln für den Inhalt
+- Schreibweise der Namen überall gleich (24.12.2026): Muhammad, Khalid, Bukhari. Nicht Mohammed, Chalid, Buchari. Weiter mit Ch: Chadidscha, Chaibar. Die App setzt ﷺ selbst hinter „Muhammad“; heißt jemand anderes nur „Muhammad“, dann `<span class="an">Muhammad</span>` schreiben.
 - Nur authentische, geprüfte Angaben. Jede neue Koran- oder Hadith-Stelle vorher online prüfen (quran.com, sunnah.com, api.alquran.cloud). Nichts erfinden.
 - Spannend wie ein Roman, aber Spannung nur durch Aufbau (Einstieg mitten im Geschehen, Rückblende, Cliffhanger), nie durch neue Fakten. Zuschreibungen behalten („Ibn Ischaq erzählt“, „Die Ausleger sagen“).
 - Belege im Feld `f`: Ampel g = sicher, y = umstritten oder spätere Überlieferung, r = schwach.
 - Sunniten und Schiiten: nur Information, ausgewogen, beide Sichten fair.
 - Bilder in der App: keine Menschen und keine Gesichter (Embleme sind SVG ohne Personen).
-- Anime-Filme: Propheten, Kalifen, alle Gefährten (auch Khalid, Bilal, Salman, Musab) und die Familie des Propheten nie mit Gesicht oder Haaren, ohne Ausnahme: nur von hinten, mit Umhang und Licht statt Gesicht (Entscheidung des Nutzers vom 24.12.2026: im Zweifel die strengere Meinung). Mohammed ﷺ nie als Figur, nur Licht oder die Sicht der anderen. Schlachten ohne Blut.
+- Anime-Filme: Propheten, Kalifen, alle Gefährten (auch Khalid, Bilal, Salman, Musab) und die Familie des Propheten nie mit Gesicht oder Haaren, ohne Ausnahme: nur von hinten, mit Umhang und Licht statt Gesicht (Entscheidung des Nutzers vom 24.12.2026: im Zweifel die strengere Meinung). Muhammad ﷺ nie als Figur, nur Licht oder die Sicht der anderen. Schlachten ohne Blut.
 
 ## Aufbau
 - `app/inhalt.js`: alle Inhalte (window.INHALT: CH Kapitel, EMB Embleme, LEX, QZ, PERS, LIB, HAD, DE, DAY, FILMS, DIFF, SERIE). SERIE = Filmserie mit Links, Fassung und Terminen.

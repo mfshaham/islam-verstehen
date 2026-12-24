@@ -40,7 +40,7 @@ Ob die Links auf Dauer halten, ist nicht zugesichert: Der Nutzer lädt jedes ZIP
 5. Geräusche für eine neue Fassung neu laden (Lizenz pro Video).
 
 ## Fester Speicherort: YouTube (seit 24.12.2026)
-- Folge 1: https://www.youtube.com/watch?v=2PGxAK1Rzts (nicht gelistet, Kanal @mfshaham, wird evtl. in Zakiya umbenannt).
+- Folge 1: https://www.youtube.com/watch?v=B3XhIsj077k (Fassung 2 mit „Soll ich dir“, nicht gelistet; die alte Fassung 2PGxAK1Rzts löscht der Nutzer selbst, Kanal @mfshaham, wird evtl. in Zakiya umbenannt).
 - Ablauf pro Folge: HD-Datei mit vidIQ importieren, Entwurf mit Titel, Kapiteln, Quellen, KI-Hinweis und Vorschaubild anlegen, Nutzer fragt man nach Freigabe und Sichtbarkeit, veröffentlichen (kostenlos, 3 Uploads am Tag). Dann in `app/inhalt.js` bei der Folge `film.yt` eintragen und mit `arbeit/kanal/karte.py` das Titelbild `app/film-<nr>.jpg` bauen.
 - Die App zeigt `film.yt` als YouTube-Spieler, erst nach dem Antippen geladen. `klein` und `hd` (Higgsfield) sind nur noch Reserve.
 - Clip zu Folge 1: https://www.youtube.com/watch?v=VRWs9XqH-Ts (nicht gelistet, der Nutzer will ihn später als Short öffentlich machen). Clips bekommen `clip.yt` und das Titelbild `app/clip-<nr>.jpg` aus `arbeit/kanal/karte_hoch.py`.
@@ -54,6 +54,6 @@ Ob die Links auf Dauer halten, ist nicht zugesichert: Der Nutzer lädt jedes ZIP
 - Stand 24.12.2026: Deutsche und englische Untertitel für Folge 1 sind fertig (`01-adam/untertitel/`), noch nicht bei YouTube hochgeladen und noch nicht von einem Kenner geprüft. Englischer Serienname: „Traces of Light“. Weitere Sprachen hat der Nutzer auf später verschoben, nicht von selbst weitermachen.
 
 ## Prüfung am 24.12.2026 (alle fünf Folgen gegen Koran, Hadith und Ibn Kathir)
-- Offen in Folge 1, Film und Clip: Satz 6.03 sagt „Soll ich euch den Baum der Ewigkeit zeigen?“. In Koran 20:120 spricht der Satan Adam allein an („O Adam, soll ich dich …“). Richtig: „Soll ich dir …“. Neue Aufnahme kostet 0,46 Credits (Eleven v4, Stimme 1ad38ba4-9cc4-4f2f-9fde-b0fefdf67ae5), danach Film und Clip neu zu YouTube.
+- Erledigt am 24.12.2026: Satz 6.03 heißt in Film und Clip jetzt „Soll ich dir den Baum der Ewigkeit zeigen?“ (Koran 20:120, der Satan spricht Adam allein an). Neue Aufnahme 0,46 Credits, Bild unverändert, nur 2,8 Sekunden Ton getauscht. In der Bau-Umgebung: voice/6_neu.wav, flicken.py.
 - Feinheit in Folge 1, Satz 4.14: Iblis bittet um Aufschub bis zur Auferstehung (7:14), gewährt wird er „bis zum Tag der bekannten Zeit“ (15:37–38, 38:80–81). So lassen oder bei einer neuen Aufnahme ändern in „und er bekommt Aufschub“.
 - Korrigiert: Folge 2 (Koran 5:28 genauer, Hirtenstab und Schafe gestrichen, weil nur spätere Berichte), Quellenhinweise in Folge 3, 4 und 5.

@@ -6,7 +6,7 @@ h=open(B+'index.html').read(); js=open(B+'inhalt.js').read()
 assert '</script' not in js and '<!--' not in js
 icon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0f3a2a"/><path d="M62 22a30 30 0 1 0 0 56 24 24 0 1 1 0-56z" fill="#cfa548"/><path d="M70 38l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#cfa548"/></svg>'
 head=('<link rel="icon" href="data:image/svg+xml,%s">\n<meta name="theme-color" content="#0f3a2a">\n'
-      '<meta name="description" content="Zakiya: Die ganze Geschichte des Islams: Propheten, Mohammed, Sunniten und Schiiten, Alltag und Ende der Zeit. Mit Filmen und Quellen.">\n'
+      '<meta name="description" content="Zakiya: Die ganze Geschichte des Islams: Propheten, Muhammad, Sunniten und Schiiten, Alltag und Ende der Zeit. Mit Filmen und Quellen.">\n'
       '<style>#shareChap{display:none!important}</style>')%urllib.parse.quote(icon)
 a='<link rel="artifact-thumbnail" href="thumb.jpg">'; assert h.count(a)==1; h=h.replace(a,head)
 a='<script src="inhalt.js"></script>'; assert h.count(a)==1; h=h.replace(a,'<script>\n'+js+'\n</script>')

@@ -577,7 +577,7 @@ blockquote{border-radius:20px}
 
 <main id="main">
 <section class="view" id="v-start">
-<div class="home pat" data-p="m"><div class="wrap homeg"><span id="homePlate" style="display:contents"></span><p class="sal" lang="ar">السلام عليكم</p><h1>Die ganze Geschichte des Islams</h1><p>Von Adam bis heute: die Propheten, das Leben Mohammeds ﷺ, seine Gefährten und die Schlachten, zwei Wege nach 632, der Glaube im Alltag und das Ende der Zeit.</p></div></div>
+<div class="home pat" data-p="m"><div class="wrap homeg"><span id="homePlate" style="display:contents"></span><p class="sal" lang="ar">السلام عليكم</p><h1>Die ganze Geschichte des Islams</h1><p>Von Adam bis heute: die Propheten, das Leben Muhammads ﷺ, seine Gefährten und die Schlachten, zwei Wege nach 632, der Glaube im Alltag und das Ende der Zeit.</p></div></div>
 <div class="wrap cont"><a class="contc" id="contc" href="#k-islam"></a></div>
 <div class="wrap" id="neu"></div>
 <div class="wrap"><figure class="daily" id="daily"></figure></div>
@@ -645,7 +645,7 @@ blockquote{border-radius:20px}
 <h3 id="herkunft">Woher die Inhalte dieser App kommen</h3>
 <div class="cards">
 <div class="card"><h3 style="margin-top:0">Koran</h3><p>Jeder Vers ist mit <a href="https://quran.com/de">quran.com</a> verlinkt. In der App stehen die Verse <b>sinngemäß in einfachem Deutsch</b>, nicht als wörtliche Übersetzung. Für den genauen Wortlaut tippst du den Link an und wählst dort eine deutsche Übersetzung.</p></div>
-<div class="card"><h3 style="margin-top:0">Hadithe</h3><p>Jeder Hadith ist mit Buch und Nummer bei <a href="https://sunnah.com">sunnah.com</a> verlinkt. Buchari und Muslim gelten bei Sunniten als die zuverlässigsten Sammlungen. Bei Tirmidhi, Abu Dawud, Ibn Madscha und Nasa'i steht die Bewertung dabei, wo sie wichtig ist. Schiitische Werke wie al-Kafi oder Nahdsch al-Balagha zeigen die schiitische Sicht.</p></div>
+<div class="card"><h3 style="margin-top:0">Hadithe</h3><p>Jeder Hadith ist mit Buch und Nummer bei <a href="https://sunnah.com">sunnah.com</a> verlinkt. Bukhari und Muslim gelten bei Sunniten als die zuverlässigsten Sammlungen. Bei Tirmidhi, Abu Dawud, Ibn Madscha und Nasa'i steht die Bewertung dabei, wo sie wichtig ist. Schiitische Werke wie al-Kafi oder Nahdsch al-Balagha zeigen die schiitische Sicht.</p></div>
 <div class="card"><h3 style="margin-top:0">Geschichte</h3><p>Frühe Geschichtswerke wie Ibn Ischaq, at-Tabari und Ibn Saad, dazu Chroniken, Augenzeugen und Fachbücher. Viele Berichte darin haben schwache Überliefererketten. Darum sind sie oft gelb markiert. Steht hinter einem Beleg „Nachlesen“, führt der Link zu einer frei lesbaren Seite, oft zu Wikipedia. Das ersetzt das Buch nicht, hilft dir aber beim schnellen Nachschauen.</p></div>
 <div class="card"><h3 style="margin-top:0">Geprüft im Dezember 2026</h3><p>Alle rund 450 Hadith-Nummern wurden auf sunnah.com und alle rund 550 Koranstellen auf quran.com nachgeschlagen und mit dem Text in der App verglichen. Danach wurden alle Kapitel, Personen, das Lexikon, das Quiz und die Filmtexte Satz für Satz geprüft. Was nur in späteren Erzählungen, bei Auslegern oder in der Sira steht, ist jetzt auch im Text so gekennzeichnet („Die Ausleger sagen …“, „Ibn Ischaq erzählt …“). Die Geschichten sind spannend wie ein Roman erzählt, aber ohne neue Fakten: Spannung entsteht durch den Aufbau, nicht durch Erfundenes. Vier neue Kapitel (Leute der Höhle, Luqman, die Halskette, Ka'b ibn Malik) kamen danach dazu. Jede Angabe darin wurde vorher an der Quelle nachgeschlagen. Trotzdem gilt: Diese App ersetzt keinen Gelehrten. Bei religiösen Fragen frag einen Imam oder eine Gelehrte.</p></div>
 </div>
@@ -668,7 +668,7 @@ const {CH,EMB,LEX,QZ,DIFF,PERS,LIB,DE,HAD,FILMS,DAY,SERIE}=window.INHALT;
 SERIE.folgen.forEach(f=>{if(f.film)for(const k in FILMS)if(FILMS[k].ch===f.ch)delete FILMS[k]});
 const $=id=>document.getElementById(id);
 const AL={g:'sicher',y:'umstritten',r:'schwach'};
-const PART={p:'Teil 1: Die Propheten',m:'Teil 2: Der Prophet Mohammed ﷺ',k:'Teil 3: Gefährten und Schlachten',g:'Teil 4: Die Weggabelung',s:'☀ Pfad der Sunniten',h:'☾ Pfad der Schiiten',z:'Teil 5: Heute',a:'Teil 6: Glaube im Alltag',e:'Teil 7: Das Ende der Zeit'};
+const PART={p:'Teil 1: Die Propheten',m:'Teil 2: Der Prophet Muhammad ﷺ',k:'Teil 3: Gefährten und Schlachten',g:'Teil 4: Die Weggabelung',s:'☀ Pfad der Sunniten',h:'☾ Pfad der Schiiten',z:'Teil 5: Heute',a:'Teil 6: Glaube im Alltag',e:'Teil 7: Das Ende der Zeit'};
 const GR={prophet:['Propheten und ihre Familien','p'],familie:['Familie des Propheten','m'],frau:['Frauen des Propheten','m'],gefaehrte:['Gefährten','s'],imam:['Imame','h'],herrscher:['Herrscher und Gegner','z'],andere:['Weitere Personen','z'],gelehrter:['Gelehrte','g']};
 const by=k=>CH.filter(c=>c.p===k);
 const PM=[...by('p'),...by('m'),...by('k')],G=by('g')[0],S=by('s'),H=by('h'),Z=by('z')[0],A=by('a'),E=by('e');
@@ -749,7 +749,7 @@ const TREES=[
     ['Azar','Azar','x','Vater Ibrahims',[
      ['Ibrahim','Ibrahim','pr','Freund Gottes, mit Hadschar und Sara',[
       ['Ismail','Ismail','pr','Sohn Hadschars, baut mit Ibrahim die Kaaba',[
-       ['etwa 2500 Jahre: die Araber von Mekka','','gap','',[['Mohammed ﷺ','','pr','der letzte Prophet, siehe zweiter Baum']]]]],
+       ['etwa 2500 Jahre: die Araber von Mekka','','gap','',[['Muhammad ﷺ','','pr','der letzte Prophet, siehe zweiter Baum']]]]],
       ['Ishaq','Ishaq','pr','Sohn Saras',[
        ['Yaqub','Yaqub','pr','auch Israel genannt, zwölf Söhne',[
         ['Yusuf','Yusuf','pr','und sein Bruder Binyamin'],
@@ -760,13 +760,13 @@ const TREES=[
        ['','','gap','',[['Ayyub','Ayyub','pr','nach der Überlieferung über Ishaqs Sohn Esau']]]]],
       ['','','gap','',[['Schu\'aib','Schu\'aib','pr','zu Madyan, nach der Überlieferung ein Nachkomme Ibrahims']]]]],
      ['','','gap','über Ibrahims Bruder Haran',[['Lut','Lut','pr','Neffe Ibrahims']]]]]]]]]]]]]},
-{id:'familie',t:'Die Familie des Propheten',d:'Alle stammen aus dem Stamm Quraisch in Mekka. Hier siehst du, warum Haschimiten und Umayyaden Verwandte und doch oft Rivalen waren, und wie die zwölf Imame von Mohammed ﷺ abstammen.',n:
+{id:'familie',t:'Die Familie des Propheten',d:'Alle stammen aus dem Stamm Quraisch in Mekka. Hier siehst du, warum Haschimiten und Umayyaden Verwandte und doch oft Rivalen waren, und wie die zwölf Imame von Muhammad ﷺ abstammen.',n:
 ['Abd Manaf','','x','Urgroßvater des Großvaters',[
  ['Haschim','','x','nach ihm heißt die Familie „Haschimiten“',[
   ['Abd al-Muttalib','Abd al-Muttalib','fa','Großvater des Propheten',[
    ['Abdullah','Abdullah ibn Abd al-Muttalib','fa','und Amina, die Eltern',[
-    ['Mohammed ﷺ','','pr','mit Chadidscha sechs Kinder, mit Maria ein Sohn',[
-     ['Qasim','','fa','starb als Kind'],['Zainab','Zainab bint Mohammed','fa',''],['Ruqayya','Ruqayya','fa','heiratete Uthman'],['Umm Kulthum','Umm Kulthum bint Mohammed','fa','heiratete nach Ruqayyas Tod Uthman'],
+    ['Muhammad ﷺ','','pr','mit Chadidscha sechs Kinder, mit Maria ein Sohn',[
+     ['Qasim','','fa','starb als Kind'],['Zainab','Zainab bint Muhammad','fa',''],['Ruqayya','Ruqayya','fa','heiratete Uthman'],['Umm Kulthum','Umm Kulthum bint Muhammad','fa','heiratete nach Ruqayyas Tod Uthman'],
      ['Fatima','Fatima','fa','heiratete Ali',[
       ['Hasan','Hasan','im','2. Imam',[['Qasim','Qasim ibn al-Hasan','fa','fiel in Kerbela']]],
       ['Husain','Husain','im','3. Imam, Kerbela',[
@@ -797,19 +797,19 @@ const FAM={};(function(){const walk=(n,par,tid,far)=>{if(n[2]==='gap'){(n[4]||[]
  (n[4]||[]).forEach(c=>{walk(c,n,tid,0)});
  if(me){const f=FAM[me];const add=(c,fr)=>{if(c[2]==='gap'){(c[4]||[]).forEach(x=>add(x,1));return}if(c[2]==='chain'){if(c[4]&&c[4][0])add(c[4][0],0);return}f.kids.push([c,fr])};(n[4]||[]).forEach(c=>add(c,0))}};
  TREES.forEach(t=>walk(t.n,null,t.id,0))})();
-const PAR2={'Ismail':['Hadschar','Hadschar'],'Ishaq':['Sara','Sara'],'Hasan':['Ali','Ali'],'Husain':['Ali','Ali'],'Zainab bint Ali':['Ali','Ali'],'Mohammed':['Amina','Amina'],'Zainab bint Mohammed':['Chadidscha','Chadidscha'],'Ruqayya':['Chadidscha','Chadidscha'],'Umm Kulthum bint Mohammed':['Chadidscha','Chadidscha'],'Fatima':['Chadidscha','Chadidscha'],'Yahya':['Zakariyas Frau',''],'Ali':['Fatima bint Asad','']};
+const PAR2={'Ismail':['Hadschar','Hadschar'],'Ishaq':['Sara','Sara'],'Hasan':['Ali','Ali'],'Husain':['Ali','Ali'],'Zainab bint Ali':['Ali','Ali'],'Muhammad':['Amina','Amina'],'Zainab bint Muhammad':['Chadidscha','Chadidscha'],'Ruqayya':['Chadidscha','Chadidscha'],'Umm Kulthum bint Muhammad':['Chadidscha','Chadidscha'],'Fatima':['Chadidscha','Chadidscha'],'Yahya':['Zakariyas Frau',''],'Ali':['Fatima bint Asad','']};
 function famHTML(p){const f=FAM[p[0]];if(!f)return '';const chip=(n,fr)=>{const l=n[0]+(fr?' <small>(Nachfahre)</small>':'');return n[1]?`<a href="#p-${slug(n[1])}">${l}</a>`:`<span>${l}</span>`};const p2=PAR2[p[0]];if(p2&&f.par&&!f.far&&!f._p2){f._p2=1}
  return `<h3>Familie</h3><div class="fam">${f.par?`<div><b>${f.far?'Vorfahr':'Eltern'}</b><div class="pch">${chip(f.par,0)}${p2&&!f.far?chip([p2[0],p2[1]],0):''}</div></div>`:''}${f.kids.length?`<div><b>${f.kids.some(k=>!k[1])?'Kinder':'Nachkommen'}</b><div class="pch">${f.kids.map(k=>chip(k[0],k[1])).join('')}</div></div>`:''}</div><p><a class="btn ghost small" href="#stammbaum-${f.tree}">Im Stammbaum ansehen</a></p>`}
 /* Zeitstrahl */
 const ZEIT=[
-['Vor Mohammed ﷺ','Die Jahreszahlen der frühen Propheten kennt niemand genau. Die Reihenfolge stammt aus Koran, Tora und Überlieferung.',[
+['Vor Muhammad ﷺ','Die Jahreszahlen der frühen Propheten kennt niemand genau. Die Reihenfolge stammt aus Koran, Tora und Überlieferung.',[
  ['?','Adam, Nuh, Hud und Salih','Die frühesten Propheten, lange vor jeder Geschichtsschreibung','adam'],
  ['um 2000 v. Chr.?','Ibrahim','Er baut mit Ismail die Kaaba. Datum sehr unsicher','ibrahim'],
  ['um 1300 v. Chr.?','Musa','Auszug aus Ägypten, die Tora','musa'],
  ['um 1000 v. Chr.','Dawud und Sulaiman','Könige und Propheten in Jerusalem','dawud-sulaiman'],
  ['um Christi Geburt','Isa','Geboren von Maryam, ohne Vater','isa']]],
 ['Das Leben des Propheten','',[
- ['570','Geburt Mohammeds ﷺ','Im „Jahr des Elefanten“ in Mekka','jugend'],
+ ['570','Geburt Muhammads ﷺ','Im „Jahr des Elefanten“ in Mekka','jugend'],
  ['595','Heirat mit Chadidscha','','familie'],
  ['610','Die erste Offenbarung','In der Höhle Hira: „Lies!“','offenbarung'],
  ['615','Flucht nach Abessinien','Muslime finden Schutz beim christlichen König','mekka-zeit'],
@@ -821,7 +821,7 @@ const ZEIT=[
  ['627','Der Graben','Salmans Idee, und ein Sturm in der Nacht','graben'],
  ['um 627','Die Verleumdung','Aischas Halskette und die Verse der Sure an-Nur','ifk'],
  ['628','Vertrag von Hudaibiya','','medina'],
- ['629','Mu\'ta','Chalid nimmt die Fahne auf','chalid'],
+ ['629','Mu\'ta','Khalid nimmt die Fahne auf','chalid'],
  ['630','Befreiung Mekkas','Fast ohne Blutvergießen','befreiung'],
  ['630','Feldzug nach Tabuk','Ka\'b ibn Malik und die drei, die zurückblieben','kab'],
  ['632','Abschied und Tod','Abschiedspredigt, Ghadir Chumm, Tod in Medina','abschied']]],
@@ -841,7 +841,7 @@ const ZEIT=[
  ['765','Tod Dschafar as-Sadiqs','Lehrer vieler Gelehrter, 6. Imam','imame','h'],
  ['818','Tod Ali ar-Ridas','Der 8. Imam, begraben in Maschhad','imame','h'],
  ['um 830','Haus der Weisheit','Übersetzer und Forscher in Bagdad','bagdad'],
- ['870','Tod al-Bucharis','Seine Sammlung gilt Sunniten als die sicherste','gelehrte','s'],
+ ['870','Tod al-Bukharis','Seine Sammlung gilt Sunniten als die sicherste','gelehrte','s'],
  ['874','Die kleine Verborgenheit','Der 12. Imam zieht sich zurück','ghaiba','h'],
  ['941','Die große Verborgenheit','','ghaiba','h'],
  ['1099','Kreuzfahrer in Jerusalem','','osmanen'],
@@ -861,7 +861,7 @@ const ORTE=[
 ['Mekka',39.83,21.42,'Die Kaaba. Hier wurde der Prophet geboren und empfing die erste Offenbarung.','mekka',1,'l'],
 ['Medina',39.61,24.47,'Die Stadt des Propheten nach der Hidschra. Hier ist sein Grab.','hidschra',1],
 ['Badr',38.77,23.73,'Erste große Schlacht der Muslime, 624.','badr',0],
-['Mu\'ta',35.7,31.07,'Hier fielen drei Fahnenträger, dann nahm Chalid die Fahne, 629.','chalid',0],
+['Mu\'ta',35.7,31.07,'Hier fielen drei Fahnenträger, dann nahm Khalid die Fahne, 629.','chalid',0],
 ['Yarmuk',35.95,32.72,'Entscheidende Schlacht gegen Byzanz, 636.','chalid',0],
 ['Taif',40.6,21.1,'Der Prophet wurde hier mit Steinen vertrieben.','mekka-zeit',0],
 ['Jemen',44.2,15.35,'Von hier zog Abraha mit dem Elefanten gegen Mekka.','jugend',0],
@@ -888,7 +888,7 @@ const ORTE=[
 ['Qom',50.88,34.64,'Wichtige Stadt schiitischer Gelehrsamkeit.','iran',0],
 ['Isfahan',51.67,32.65,'Prachtstadt der Safawiden.','iran',1],
 ['Maschhad',59.6,36.3,'Grab des 8. Imams Ali ar-Rida.','imame',1],
-['Buchara',64.4,39.77,'Heimat al-Bucharis.','gelehrte',1]];
+['Buchara',64.4,39.77,'Heimat al-Bukharis.','gelehrte',1]];
 const REG={'all':['Übersicht',-10,66,11,46.5],'arab':['Arabien',33.5,50,12.5,29.0],'sham':['Syrien und Palästina',32.5,40.5,26.9,37.2],'irak':['Irak',41.5,48.8,29.6,37],'iran':['Iran',47,66,28,41]};
 const SEAS=[
 [[-10,46.5],[-1.2,46.5],[-1.5,43.4],[-3.8,43.5],[-8,43.7],[-9.3,43],[-8.8,41.5],[-9.5,38.7],[-8.9,37],[-6.3,36.5],[-5.6,36.05],[-5.9,35.8],[-6.8,34],[-7.6,33.6],[-9.6,30.4],[-10,29.5]],
@@ -987,10 +987,10 @@ const keys=Object.keys(ENT).sort((a,b)=>b.length-a.length);
 const RX=new RegExp(`(^|[^\\p{L}\\p{N}])(${keys.map(esc).join('|')})(?![\\p{L}\\p{N}])`,'u');
 const chapLinks=ids=>ids.map(i=>CH.find(c=>c.id===i)).filter(Boolean).map(c=>`<a href="#k-${c.id}">${c.t}</a>`).join('');
 function decorate(root){
- const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,th,h1,h3,h4,.amp,.nl,mark,.dc')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,th,h1,h3,h4,.amp,.nl,mark,.dc,.an')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);const used=new Set();
  nodes.forEach(n=>{
-  const t=n.nodeValue.replace(/Mohammed(?![\s ]*ﷺ)(?![\p{L}])/gu,'Mohammed ﷺ');
+  const t=n.nodeValue.replace(/Muhammad(?![\s\u00a0]*ﷺ)(?![\p{L}])(?! (?:Abduh|Iqbal|Asad|Ahmad|XII|al-|ibn ))/gu,'Muhammad\u00a0ﷺ');
   const frag=document.createDocumentFragment();let rest=t,m,g=0;
   while(rest&&(m=rest.match(RX))&&g++<30){const w=m[2],ix=m.index+m[1].length;
    const id=ENT[w]&&ENT[w].k==='pers'?'p:'+ENT[w].d[0]:w;
@@ -1036,7 +1036,7 @@ function toggleSpeak(c){
 /* Personen */
 let pf='alle';
 function renderPers(){
- const t=$('persQ').value.trim().toLowerCase();
+ const t=alt($('persQ').value).trim().toLowerCase();
  $('persF').innerHTML=[['alle','Alle'],...Object.entries(GR).map(([k,v])=>[k,v[0]])].map(f=>`<button type="button" data-f="${f[0]}" class="${pf===f[0]?'on':''}">${f[1]}</button>`).join('');
  $('pers').innerHTML=PERS.filter(p=>(pf==='alle'||p[2]===pf)&&(!t||(p[0]+p[1].join(' ')+p[3]+p[4]).toLowerCase().includes(t))).map(p=>`<a class="pcard" data-p="${GR[p[2]][1]}" href="#p-${slug(p[0])}"><span class="mono" aria-hidden="true">${mono(p[0])}</span><span><b>${p[0]}</b>${p[1].length?` <small style="display:inline">(${p[1].join(', ')})</small>`:''}<small>${p[3]}</small><p>${p[4]}</p></span></a>`).join('')||'<p>Niemand gefunden.</p>';
 }
@@ -1070,7 +1070,7 @@ function renderLib(){
  <div class="libc" data-p="a"><span class="em">${svg('kette')}</span><div><b>Usul.ai</b><small>KI-Recherche in klassischen Texten</small><p>Durchsucht tausende klassische islamische Bücher. Gut, um Antworten nachzuprüfen.</p><a class="btn ghost" href="https://usul.ai/chat">Usul öffnen</a></div></div></div>
  <h3>Hadith-Bücher</h3><div class="lib">${LIB.map(b=>`<div class="libc" data-p="${b[2]}"><span class="em">${svg('kette')}</span><div><b>${b[0]}</b><small>${b[1]}, ${b[2]==='h'?'☾ schiitisch':'☀ sunnitisch'}</small><p>${b[3]}</p><a class="btn ghost" href="${b[4]}">Online lesen</a></div></div>`).join('')}</div>
  <h3>Auf Deutsch</h3><div class="lib">${DE.map(d=>`<div class="libc"><div><b>${d[0]}</b><p>${d[1]}</p><a class="btn ghost" href="${d[2]}">Öffnen</a></div></div>`).join('')}</div>
- <p style="color:var(--mut);font-size:15px">Gedruckt gibt es eine deutsche Auswahl aus al-Buchari von Dieter Ferchl (Reclam).</p>
+ <p style="color:var(--mut);font-size:15px">Gedruckt gibt es eine deutsche Auswahl aus al-Bukhari von Dieter Ferchl (Reclam).</p>
  <h3>12 bekannte Hadithe, einfach gesagt</h3><ol class="hads">${HAD.map(h=>`<li><p>${h[0]}</p><small>${h[1]}</small></li>`).join('')}</ol>
  <p><a class="btn ghost" href="#k-hadith">Kapitel: Was ist ein Hadith?</a></p>`;
 }
@@ -1084,7 +1084,7 @@ function vidHTML(v,cls,name){if(v.yt&&!window.claude){const in_=`<img src="${v.b
 function renderFilmList(){
  const heute=new Date().toLocaleDateString('sv-SE'),da=SERIE.folgen.filter(f=>f.film).reverse(),bald=SERIE.folgen.filter(f=>!f.film);
  const los=dmy(SERIE.start);
- $('filmList').innerHTML=`<h2>${SERIE.name}</h2><p style="margin-top:0">Unsere Anime-Serie: die Propheten, Mohammed ﷺ und seine Gefährten. Ab ${los} kommt jeden Tag eine neue Folge, den ganzen Ramadan lang.</p>
+ $('filmList').innerHTML=`<h2>${SERIE.name}</h2><p style="margin-top:0">Unsere Anime-Serie: die Propheten, Muhammad ﷺ und seine Gefährten. Ab ${los} kommt jeden Tag eine neue Folge, den ganzen Ramadan lang.</p>
  ${da.map(f=>`<div class="folge">${vidHTML(f.film,'quer','Folge '+f.nr+': '+f.t)}<div class="ftxt"><small>Folge ${f.nr}${f.datum>heute?', schon vorab zu sehen':''}</small><h3>${f.t}</h3><p>${f.film.dauer} Minuten. Neueste Fassung vom ${dmy(f.film.stand)}.</p><p class="flinks">${f.film.yt?`<a href="${ytURL(f.film)}" target="_blank" rel="noopener">Auf YouTube öffnen</a>`:`<a href="${f.film.hd}" target="_blank" rel="noopener">In HD ansehen (${f.film.hdmb} MB)</a>`}<a href="#k-${f.ch}">Kapitel lesen</a></p><p class="fq">Quellen: ${f.q} Bilder und Stimme sind mit KI erstellt.${f.film.yt?' Die Videos kommen von YouTube und laden erst, wenn du sie abspielst.':''}</p></div></div>
  ${f.clip?`<div class="folge hoch">${vidHTML(f.clip,'hoch','Kurzclip: '+f.clip.t)}<div class="ftxt"><small>Kurzclip zu Folge ${f.nr}</small><h3>${f.clip.t}</h3><p>${f.clip.dauer} Minuten, im Hochformat mit Untertiteln. Neueste Fassung vom ${dmy(f.clip.stand)}.</p><p class="flinks">${f.clip.yt?`<a href="${ytURL(f.clip)}" target="_blank" rel="noopener">Auf YouTube öffnen</a>`:`<a href="${f.clip.hd}" target="_blank" rel="noopener">In HD ansehen (${f.clip.hdmb} MB)</a>`}</p></div></div>`:''}`).join('')}
  ${bald.length?`<h3>Demnächst</h3><ol class="bald">${bald.map(f=>`<li><span>${f.datum>heute?dmy(f.datum,1):'bald'}</span><b>Folge ${f.nr}: ${f.t}</b></li>`).join('')}</ol><p class="fq">Der Ramadan beginnt mit dem Neumond. Die Termine können sich um einen Tag verschieben.</p>`:''}
@@ -1231,7 +1231,7 @@ function renderFilm(k){const f=FILMS[k];if(!f){location.hash='filme';return}stop
  bar.onkeydown=e=>{const m={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(m){seekTo(fi+m);e.preventDefault()}else if(e.key==='Home'){seekTo(0);e.preventDefault()}else if(e.key==='End'){seekTo(f.scenes.length-1);e.preventDefault()}else if(e.key===' '||e.key==='k'){toggle();e.preventDefault()}};
  requestAnimationFrame(paintBar)}
 /* Lexikon, Quiz, Spiel */
-function renderLex(f=''){const t=f.trim().toLowerCase(),G={},order=[];LEX.filter(l=>!t||(l[0]+l[1]).toLowerCase().includes(t)).forEach(l=>{const k=/^[a-zäöü]/i.test(l[0])&&!/^(a\.s\.|r\.a\.)$/.test(l[0])?l[0].replace(/^(al-|as-|asch-|at-|ad-|an-)/,'').charAt(0).toUpperCase().replace('Ä','A').replace('Ö','O').replace('Ü','U'):'Zeichen';if(!G[k]){G[k]=[];order.push(k)}G[k].push(l)});$('lex').innerHTML=order.map(k=>`<h3 class="lexl">${k}</h3><dl>${G[k].map(l=>`<div><dt>${l[0]}</dt><dd>${l[1]}</dd></div>`).join('')}</dl>`).join('')||'<p>Nichts gefunden.</p>'}
+function renderLex(f=''){const t=alt(f).trim().toLowerCase(),G={},order=[];LEX.filter(l=>!t||(l[0]+l[1]).toLowerCase().includes(t)).forEach(l=>{const k=/^[a-zäöü]/i.test(l[0])&&!/^(a\.s\.|r\.a\.)$/.test(l[0])?l[0].replace(/^(al-|as-|asch-|at-|ad-|an-)/,'').charAt(0).toUpperCase().replace('Ä','A').replace('Ö','O').replace('Ü','U'):'Zeichen';if(!G[k]){G[k]=[];order.push(k)}G[k].push(l)});$('lex').innerHTML=order.map(k=>`<h3 class="lexl">${k}</h3><dl>${G[k].map(l=>`<div><dt>${l[0]}</dt><dd>${l[1]}</dd></div>`).join('')}</dl>`).join('')||'<p>Nichts gefunden.</p>'}
 $('lexQ').addEventListener('input',e=>renderLex(e.target.value));
 let lexKnown=LS.get('iv2-lexknown',[]),lexT=LS.get('iv2-lext',0),LC={deck:[],i:0,flip:false};
 const LXK=LEX.filter(l=>!/^(ﷺ|a\.s\.|r\.a\.)$/.test(l[0]));
@@ -1288,7 +1288,7 @@ ST.ready.then(async()=>{if(!ST.db)return;try{const q=await ST.db.collection('dat
 let dictBase='';
 const SYS=`Du bist der Lernhelfer in der App „Zakiya“ (Geschichte des Islams von Adam bis heute). Regeln:
 - Antworte auf Deutsch, in einfachen Worten wie für einen Jugendlichen. Kurz: höchstens 150 Wörter, außer man bittet um mehr. Kurze Sätze, gern eine kurze Liste.
-- Sei respektvoll: schreib „Mohammed ﷺ“, bei anderen Propheten „(a.s.)“.
+- Sei respektvoll: schreib „Muhammad ﷺ“, bei anderen Propheten „(a.s.)“.
 - Wenn Sunniten und Schiiten etwas verschieden sehen, sag es kurz und neutral.
 - Wenn Juden oder Christen eine Geschichte anders erzählen (Tora, Bibel), darfst du das kurz erwähnen.
 - Sag ehrlich, wenn etwas umstritten, schwach belegt oder eine Legende ist.
@@ -1355,6 +1355,8 @@ document.addEventListener('selectionchange',()=>{clearTimeout(stt);stt=setTimeou
 selBtn.addEventListener('pointerdown',e=>{e.preventDefault();selBtn.hidden=true;askAI(`Was bedeutet „${selT}“ hier? Erklär es kurz.`,cur&&$('v-kap').classList.contains('on')?ctxChap(cur):'')});
 
 /* Suche */
+// Suche versteht auch andere Schreibweisen (Mohammed, Chalid, Buchari)
+const alt=q=>q.replace(/m[ou]h?amm?[ea]d(?![a-zäöü])/gi,'Muhammad').replace(/chalid|khaled/gi,'Khalid').replace(/buchari|bokhari/gi,'Bukhari');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯʿʾ'’]/g,'');
 let IDX=null;
 function buildIdx(){IDX=[];
@@ -1365,7 +1367,7 @@ function buildIdx(){IDX=[];
  HAD.forEach(h=>IDX.push({g:'Hadithe',t:h[0],s:'Bekannter Hadith',txt:'',h:'#bibliothek'}));
  Object.entries(FILMS).forEach(([k,f])=>IDX.push({g:'Lernfilme',t:f.t,s:'Lernfilm',txt:f.scenes.map(s=>s.n).join(' '),h:'#film-'+k}));
  SERIE.folgen.forEach(f=>IDX.push({g:'Filmserie',t:'Folge '+f.nr+': '+f.t,s:f.film?SERIE.name:SERIE.name+', ab '+dmy(f.datum),txt:f.clip?f.clip.t:'',h:'#filme'}))}
-function search(q){if(!IDX)buildIdx();const n=norm(q.trim());if(n.length<2){$('sres').innerHTML=`<p class="note" style="padding:20px 0">Suche nach Kapiteln, Personen, Begriffen, Büchern und Hadithen. Zum Beispiel: Zamzam, Kerbela, Bilal, Fasten.</p>`;return}
+function search(q){if(!IDX)buildIdx();q=alt(q);const n=norm(q.trim());if(n.length<2){$('sres').innerHTML=`<p class="note" style="padding:20px 0">Suche nach Kapiteln, Personen, Begriffen, Büchern und Hadithen. Zum Beispiel: Zamzam, Kerbela, Bilal, Fasten.</p>`;return}
  const res=IDX.map(it=>{const t=norm(it.t),x=norm(it.txt),al=(it.al||[]).map(norm);let sc=0;if(t===n||al.includes(n))sc+=60;else if(t.startsWith(n))sc+=35;else if(t.includes(n)||al.some(a=>a.includes(n)))sc+=20;if(norm(it.s).includes(n))sc+=6;let i=x.indexOf(n),k=0;while(i>=0&&k<20){k++;i=x.indexOf(n,i+1)}sc+=Math.min(k,10)*2;return {it,sc,k}}).filter(r=>r.sc>0).sort((a,b)=>b.sc-a.sc);
  if(!res.length){$('sres').innerHTML=`<p style="padding:20px 0">Nichts gefunden.</p><button class="btn ai-only" type="button" data-askq="${escH(q)}">KI fragen: „${escH(q)}“</button>`;return}
  const groups={};res.slice(0,40).forEach(r=>{(groups[r.it.g]=groups[r.it.g]||[]).push(r)});

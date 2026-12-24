@@ -10,7 +10,7 @@ Um ihn zu verstehen, müssen wir 56 Jahre zurück. Zu einem anderen Kind.
 
 @@4
 
-818. Ali ar-Rida ist tot, und sein Sohn Muhammad ist erst sieben oder acht Jahre alt. Kann ein Kind Imam sein? Viele zweifeln. Schiiten antworten: Isa sprach schon in der Wiege, und Yahya bekam als Kind Weisheit.
+818. Ali ar-Rida ist tot, und sein Sohn <span class="an">Muhammad</span> ist erst sieben oder acht Jahre alt. Kann ein Kind Imam sein? Viele zweifeln. Schiiten antworten: Isa sprach schon in der Wiege, und Yahya bekam als Kind Weisheit.
 
 Die Überlieferung erzählt von einer Prüfung. Der Kalif al-Mamun versammelt die Gelehrten. Der oberste Richter, Yahya ibn Aktham, tritt gegen den Jungen an und stellt ihm vor allen schwierige Rechtsfragen. Der Junge beantwortet jede.
 
@@ -36,7 +36,7 @@ Sein Sohn Hasan heißt al-Askari, nach dem Militärviertel von Samarra, in dem e
 
 @@11
 
-Hier beginnt das größte Geheimnis der Zwölferschia. Nach schiitischem Glauben gab es doch einen Sohn, geboren 869, am 15. Schaban. Sein Name ist Muhammad, wie der Name des Propheten. Man nennt ihn al-Mahdi, „der Rechtgeleitete“, und al-Qaim, „der sich erheben wird“.
+Hier beginnt das größte Geheimnis der Zwölferschia. Nach schiitischem Glauben gab es doch einen Sohn, geboren 869, am 15. Schaban. Sein Name ist <span class="an">Muhammad</span>, wie der Name des Propheten. Man nennt ihn al-Mahdi, „der Rechtgeleitete“, und al-Qaim, „der sich erheben wird“.
 
 Warum wusste niemand von ihm? Schiiten sagen: Die Geburt wurde vor den Abbasiden geheim gehalten, denn sie fürchteten den angekündigten Erlöser.
 
@@ -48,7 +48,7 @@ Und so stehen wir wieder beim Totengebet von Samarra. Dschafar will beginnen. Da
 
 @@16
 
-Wohin ist er gegangen? Nach schiitischem Glauben lebt er, nur verborgen. Von 874 bis 941 erreichen ihn die Gläubigen über vier Vertreter in Bagdad, einer nach dem anderen: Uthman ibn Said, sein Sohn Muhammad, Husain ibn Ruh und zuletzt Ali as-Samuri. Sie bringen Fragen hin und Antworten zurück, Briefe mit Unterschrift.
+Wohin ist er gegangen? Nach schiitischem Glauben lebt er, nur verborgen. Von 874 bis 941 erreichen ihn die Gläubigen über vier Vertreter in Bagdad, einer nach dem anderen: Uthman ibn Said, sein Sohn <span class="an">Muhammad</span>, Husain ibn Ruh und zuletzt Ali as-Samuri. Sie bringen Fragen hin und Antworten zurück, Briefe mit Unterschrift.
 
 941 liegt der vierte Vertreter im Sterben. Da kommt ein letzter Brief: Es wird keinen Vertreter mehr geben.
 
