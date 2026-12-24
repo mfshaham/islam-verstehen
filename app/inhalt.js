@@ -1,4 +1,4 @@
-/* Inhalte der App „Islam verstehen“ – Kapitel, Symbolbilder, Lexikon, Quiz */
+/* Inhalte der App „Zakiya“ – Kapitel, Symbolbilder, Lexikon, Quiz */
 window.INHALT=(()=>{
 const lk=(c,n,t)=>`<a href="https://sunnah.com/${c}:${n}">${t} ${n}</a>`;
 const B=n=>lk('bukhari',n,'Buchari'),M=n=>lk('muslim',n,'Muslim'),T=n=>lk('tirmidhi',n,'Tirmidhi'),AD=n=>lk('abudawud',n,'Abu Dawud'),IM=n=>lk('ibnmajah',n,'Ibn Madscha');
@@ -3788,5 +3788,16 @@ husain:{t:'Husain und Kerbela',ch:'husain',scenes:[
 {n:'Zainab, Husains Schwester, führte die gefangenen Frauen und Kinder. Als man sie verhöhnte, sagte sie nach schiitischen Quellen: Ich habe nur Schönes gesehen. Durch sie und den vierten Imam wird die Geschichte von Kerbela bis heute weitererzählt.',q:'Schiitische Quellen, z. B. Ibn Tawus',v:`${sky('night')}${moon(30,16,6)}${dunes('#2c3a63','#22305a',62)}${[60,86,112].map(x=>put('camel',x,82,.8,'fl-walk')).join('')}`,vs:[`${sky('dusk')}${dunes('#a8784a','#8a6a3a',66)}${[30,60,90,120].map(x=>put('camel',x,70,.8,'fl-walk')).join('')}`,`${sky('day')}${palace(80,72)}${glow(80,50,20,'#fff6d8')}`]},
 {n:'Heute pilgern zu Arbain, vierzig Tage nach Aschura, Millionen Menschen nach Kerbela, viele zu Fuß. Sunniten und Schiiten erinnern sich an Husain, den der Prophet so liebte: Husain ist von mir, und ich bin von Husain.',q:'Tirmidhi 3775',v:`${sky('dusk')}${ground(66,'#c9a66b')}${glow(80,46,30,'#ffd36b')}${put('dome',80,78,1.5)}${Array.from({length:12},(_,i)=>`<circle cx="${8+i*13}" cy="${82+(i%3)}" r="1.2" fill="#ffd36b" class="fl-tw"/>`).join('')}`,vs:[`${sky('day')}${ground(72,'#c9a66b')}${put('dome',80,70,2)}${[20,40,120,140].map(x=>put('banner',x,66,.8)).join('')}${lights(10,8)}`]},
 {end:true,n:'Merkbild: Zelt, Palme und Fluss. Jeder Tag ist Aschura, jedes Land ist Kerbela.',q:'Kapitel „Husain und Kerbela“'}]}});
-return {CH,EMB,LEX,QZ,DIFF,PERS,LIB,DE,HAD,FILMS,DAY};
+/* Filmserie: neue Folge oder neue Fassung = nur hier eintragen (stand = Datum der Fassung, datum = Erscheinungstag) */
+const FB='https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/';
+const SERIE={name:'Spuren des Lichts',start:'2027-02-07',folgen:[
+{nr:1,t:'Adam und Hawwa',ch:'adam',datum:'2027-02-07',
+ film:{stand:'2026-12-24',dauer:'4:54',mb:32,klein:FB+'12026151-bc5f-4048-8717-61a731c925f7.mp4',hd:FB+'3136bdba-bd89-450d-b882-2e5c04d90724.mp4',hdmb:154,bild:FB+'bdf7b8d9-778d-4400-bdcf-350391f17253.jpg'},
+ clip:{t:'Der erste Feind des Menschen',stand:'2026-12-24',dauer:'0:58',mb:13,klein:FB+'824a7ca4-b3ef-42b0-a958-f5e9632b29a3.mp4',hd:FB+'5231eea5-e5b3-4e15-88d5-12022d5b3d91.mp4',hdmb:38,bild:FB+'9db6c354-c14e-44ab-b10c-d68300af4edb.jpg'},
+ q:'Koran 2:30–39, 7:11–25, 15:29, 18:50, 20:115–123, 39:6. Hadith: Abu Dawud 4693, Buchari 3326.'},
+{nr:2,t:'Die zwei Söhne Adams',ch:'adam',datum:'2027-02-08'},
+{nr:3,t:'Nuh und die Arche',ch:'nuh',datum:'2027-02-09'},
+{nr:4,t:'Ibrahim: Das Feuer',ch:'ibrahim',datum:'2027-02-10'},
+{nr:5,t:'Ibrahim: Das Tal ohne Wasser',ch:'ibrahim',datum:'2027-02-11'}]};
+return {CH,EMB,LEX,QZ,DIFF,PERS,LIB,DE,HAD,FILMS,DAY,SERIE};
 })();

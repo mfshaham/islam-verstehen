@@ -1,4 +1,6 @@
-# Anleitung für Claude (Projekt „Islam verstehen“)
+# Anleitung für Claude (Projekt „Zakiya“, früher „Islam verstehen“)
+
+App und Internetseite heißen **Zakiya**, die Filmserie heißt **Spuren des Lichts** (festgelegt am 24.12.2026). Nur die Adresse und der Ordnername heißen noch islam-verstehen.
 
 ## Arbeitsweise
 - Antworten auf Deutsch, einfach und kurz. Claude übernimmt alles Technische.
@@ -14,7 +16,7 @@
 - Anime-Filme: Propheten, Kalifen, alle Gefährten (auch Khalid, Bilal, Salman, Musab) und die Familie des Propheten nie mit Gesicht oder Haaren, ohne Ausnahme: nur von hinten, mit Umhang und Licht statt Gesicht (Entscheidung des Nutzers vom 24.12.2026: im Zweifel die strengere Meinung). Mohammed ﷺ nie als Figur, nur Licht oder die Sicht der anderen. Schlachten ohne Blut.
 
 ## Aufbau
-- `app/inhalt.js`: alle Inhalte (window.INHALT: CH Kapitel, EMB Embleme, LEX, QZ, PERS, LIB, HAD, DE, DAY, FILMS, DIFF).
+- `app/inhalt.js`: alle Inhalte (window.INHALT: CH Kapitel, EMB Embleme, LEX, QZ, PERS, LIB, HAD, DE, DAY, FILMS, DIFF, SERIE). SERIE = Filmserie mit Links, Fassung und Terminen.
 - `app/index.html`: die App (Quelle).
 - `docs/`: gebaute Web-App, wird veröffentlicht. Nie von Hand ändern, immer neu bauen.
 - `arbeit/film/`: Filme und Clips, Szenen, Texte und Zeiten getrennt nach Sprache (README.md dort lesen). Pflicht: nach jedem Schritt zwischenspeichern, Film und Clip immer auch ohne Stimme und ohne Schrift sichern, damit andere Sprachen möglich bleiben.
@@ -34,4 +36,4 @@
 1. check.js und smoke.py ohne Fehler.
 2. Bauen, dann committen und pushen.
 3. Live über GitHub Pages (Ordner docs) und, falls verknüpft, Netlify (netlify.toml veröffentlicht docs).
-4. Falls in der Sitzung ein Claude-Artefakt „Islam verstehen“ verfügbar ist: app/index.html und app/inhalt.js dort ebenfalls aktualisieren.
+4. Falls in der Sitzung ein Claude-Artefakt „Zakiya“ verfügbar ist: app/index.html, app/inhalt.js und app/thumb.jpg dort ebenfalls aktualisieren.

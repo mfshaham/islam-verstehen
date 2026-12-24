@@ -208,6 +208,11 @@
  "fertig": {
   "hd": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/3136bdba-bd89-450d-b882-2e5c04d90724.mp4",
   "klein": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/12026151-bc5f-4048-8717-61a731c925f7.mp4",
-  "clip": "noch offen: wartet auf den App-Namen (Bau: marke.json, render_sn.py, audio_n.py in der Higgsfield-Umgebung /home/user/film)"
- }
+  "clip": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/824a7ca4-b3ef-42b0-a958-f5e9632b29a3.mp4",
+  "stand": "2026-12-24",
+  "clip_hd": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/5231eea5-e5b3-4e15-88d5-12022d5b3d91.mp4",
+  "bild_film": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/bdf7b8d9-778d-4400-bdcf-350391f17253.jpg",
+  "bild_clip": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/9db6c354-c14e-44ab-b10c-d68300af4edb.jpg"
+ },
+ "archiv_clip_zakiya": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/19054dae-06aa-434f-af27-f56f4fa1c5eb.zip"
 }

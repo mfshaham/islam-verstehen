@@ -17,7 +17,10 @@ Folge 1 ist fertig, dort gibt es alle Dateien. `drehbuch.de.txt` fehlt dort, wei
 
 ## Name und Datum
 `marke.json` enthält den Namen der Reihe und das Datum für Titel, Abspann und Clip-Ende. In den Texten stehen dafür Platzhalter wie `{name}`. Änderung = nur die Schrift-Szenen neu rendern, keine Credits.
-Jeder Clip endet mit: Titel, wo der ganze Film läuft, Name, Datum, Quellen, KI-Hinweis.
+Jeder Clip endet mit: Titel, wo der ganze Film läuft, App-Name (Zakiya), Serie, Datum, Quellen, KI-Hinweis.
+
+## In App und Internetseite einbauen
+In `app/inhalt.js` unter `SERIE` die Folge ergänzen: `film` und `clip` mit Links (klein, hd, bild), Dauer, Größe und `stand` (Datum der Fassung), dazu die Quellen in `q`. Danach prüfen, bauen, pushen. Startseite, Filmseite, Kapitel und Suche zeigen die Folge dann von selbst. Kleine Fassung: 720p, rund 6 MB pro Minute.
 
 ## Mediendateien (zu groß für GitHub)
 Pro Folge ein ZIP, Link in `szenen.json` unter `archiv`. Inhalt: Film und Clip **ohne Stimme und ohne Schrift**, Geräusche und Stimme als eigene Spuren, alle Bilder, Animationen, Bauplan, LIESMICH.txt.
