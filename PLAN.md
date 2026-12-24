@@ -16,5 +16,5 @@
 ## Nächste Schritte (bei „weiter“ der Reihe nach)
 1. Teil 3 ausbauen: Bilal, Hamza, Musab ibn Umair, Mu'ta/Dschafar, Hunain und Tabuk, Abu Huraira, Thumama ibn Uthal (Buchari 4372), Abu Dharr
 2. Kalifen-Kapitel (abu-bakr, umar, uthman, ali-kalif) weiter ausbauen
-3. Anime-Filme (Ramadan 2027) in die App einbauen, sobald fertig
+3. Anime-Filme (Ramadan 2027) in die App einbauen, sobald fertig. Sprechertexte liegen in arbeit/film/ (02-nuh.txt fertig, 658 Wörter, gut 7 Minuten)
 4. Gesamttest, bauen, veröffentlichen
