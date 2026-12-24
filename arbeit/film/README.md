@@ -38,3 +38,9 @@ Ob die Links auf Dauer halten, ist nicht zugesichert: Der Nutzer lädt jedes ZIP
 3. Stimme aufnehmen. Regeln wie im Deutschen: keine Stimme für Propheten, keine KI-Koranrezitation.
 4. Passt die Stimme in die alten Zeiten: Film ohne Schrift + Geräusche + neue Stimme zusammenlegen. Ist sie länger: mit dem Bauplan neu bauen, die Bilder passen sich an die Stimme an. Beides kostet nur die neue Stimme.
 5. Geräusche für eine neue Fassung neu laden (Lizenz pro Video).
+
+## Fester Speicherort: YouTube (seit 24.12.2026)
+- Folge 1: https://www.youtube.com/watch?v=2PGxAK1Rzts (nicht gelistet, Kanal @mfshaham, wird evtl. in Zakiya umbenannt).
+- Ablauf pro Folge: HD-Datei mit vidIQ importieren, Entwurf mit Titel, Kapiteln, Quellen, KI-Hinweis und Vorschaubild anlegen, Nutzer fragt man nach Freigabe und Sichtbarkeit, veröffentlichen (kostenlos, 3 Uploads am Tag). Dann in `app/inhalt.js` bei der Folge `film.yt` eintragen und mit `arbeit/kanal/karte.py` das Titelbild `app/film-<nr>.jpg` bauen.
+- Die App zeigt `film.yt` als YouTube-Spieler, erst nach dem Antippen geladen. `klein` und `hd` (Higgsfield) sind nur noch Reserve.
+- Der Clip liegt noch bei Higgsfield.

@@ -8,6 +8,6 @@ I.CH.forEach(c=>{['id','t','s','f','kg','cq'].forEach(k=>{if(!c[k])err.push(c.id
 });
 I.PERS.forEach(p=>(p[5]||[]).forEach(r=>{if(!ids.has(r))err.push('Person '+p[0]+' verweist auf '+r)}));
 I.SERIE.folgen.forEach(f=>{const n='Folge '+f.nr;if(!ids.has(f.ch))err.push(n+' verweist auf '+f.ch);if(!/^\d{4}-\d\d-\d\d$/.test(f.datum))err.push(n+' Datum');
- [f.film,f.clip].filter(Boolean).forEach(v=>{if(!/^\d{4}-\d\d-\d\d$/.test(v.stand)||!v.dauer)err.push(n+' Fassung ohne Datum oder Dauer');['klein','hd','bild'].forEach(k=>{if(!/^https:\/\//.test(v[k]||''))err.push(n+' '+k+' fehlt')})});if(f.film&&!f.q)err.push(n+' ohne Quellen')});
+ [f.film,f.clip].filter(Boolean).forEach(v=>{if(v.yt&&!/^[\w-]{11}$/.test(v.yt))err.push(n+' YouTube-Kennung');if(!/^\d{4}-\d\d-\d\d$/.test(v.stand)||!v.dauer)err.push(n+' Fassung ohne Datum oder Dauer');['klein','hd','bild'].forEach(k=>{if(!/^https:\/\//.test(v[k]||''))err.push(n+' '+k+' fehlt')})});if(f.film&&!f.q)err.push(n+' ohne Quellen')});
 console.log('Kapitel',I.CH.length,'Personen',I.PERS.length,'Begriffe',I.LEX.length,'Quiz',I.QZ.length);
 console.log(err.length?err.join('\n'):'Keine Datenfehler');

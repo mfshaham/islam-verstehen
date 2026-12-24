@@ -25,6 +25,8 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
 """%ver)
 open(D+'.nojekyll','w').write('')
 shutil.copy(os.path.join(R,'app','thumb.jpg'),D+'vorschau.jpg')
+for f in os.listdir(os.path.join(R,'app')):
+    if f.startswith('film-') and f.endswith('.jpg'): shutil.copy(os.path.join(R,'app',f),D+f)
 # Symbol
 svg='''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#0f3a2a"/>
 <g transform="translate(256 256)" fill="#cfa548"><rect x="-118" y="-118" width="236" height="236"/><rect x="-118" y="-118" width="236" height="236" transform="rotate(45)"/></g>
