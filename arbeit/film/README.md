@@ -52,3 +52,8 @@ Ob die Links auf Dauer halten, ist nicht zugesichert: Der Nutzer lädt jedes ZIP
 - Automatische Synchronisierung von YouTube auf „Manuell veröffentlichen“ stellen oder abschalten, weil sie Koranverse ungeprüft übersetzt und nicht bearbeitet werden kann.
 - Neue Sprache: `text/<sprache>.json` übersetzen, prüfen lassen, Stimme erzeugen (etwa 2,5 Credits pro Minute), mit den vorhandenen Geräuschen mischen, Tonspur in Länge des Films ausgeben.
 - Stand 24.12.2026: Deutsche und englische Untertitel für Folge 1 sind fertig (`01-adam/untertitel/`), noch nicht bei YouTube hochgeladen und noch nicht von einem Kenner geprüft. Englischer Serienname: „Traces of Light“. Weitere Sprachen hat der Nutzer auf später verschoben, nicht von selbst weitermachen.
+
+## Prüfung am 24.12.2026 (alle fünf Folgen gegen Koran, Hadith und Ibn Kathir)
+- Offen in Folge 1, Film und Clip: Satz 6.03 sagt „Soll ich euch den Baum der Ewigkeit zeigen?“. In Koran 20:120 spricht der Satan Adam allein an („O Adam, soll ich dich …“). Richtig: „Soll ich dir …“. Neue Aufnahme kostet 0,46 Credits (Eleven v4, Stimme 1ad38ba4-9cc4-4f2f-9fde-b0fefdf67ae5), danach Film und Clip neu zu YouTube.
+- Feinheit in Folge 1, Satz 4.14: Iblis bittet um Aufschub bis zur Auferstehung (7:14), gewährt wird er „bis zum Tag der bekannten Zeit“ (15:37–38, 38:80–81). So lassen oder bei einer neuen Aufnahme ändern in „und er bekommt Aufschub“.
+- Korrigiert: Folge 2 (Koran 5:28 genauer, Hirtenstab und Schafe gestrichen, weil nur spätere Berichte), Quellenhinweise in Folge 3, 4 und 5.

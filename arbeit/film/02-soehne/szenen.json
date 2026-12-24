@@ -3,6 +3,31 @@
  "nr": 2,
  "vorlage_app": "adam (Abschnitt „Der erste Mord“)",
  "status": "Drehbuch fertig, noch keine Bilder",
+ "clip": {
+  "saetze": [
+   "1.01",
+   "1.02",
+   "1.04",
+   "1.08",
+   "1.09",
+   "3.01",
+   "3.02",
+   "3.03",
+   "3.04",
+   "3.05",
+   "3.08",
+   "3.09",
+   "4.04",
+   "4.05",
+   "4.06",
+   "4.08",
+   "4.09",
+   "7.01",
+   "7.02",
+   "7.03",
+   "7.11"
+  ]
+ },
  "szenen": [
   {
    "id": "1",
@@ -30,7 +55,7 @@
    "plan_start": 38.7,
    "plan_ende": 78.0,
    "bild": "Zwei Figuren in Umhängen von hinten, eine hell, eine dunkel, zwischen ihnen zwei flache Steine mit verhüllten Gaben. Auf eine Seite fällt warmes Licht, die andere bleibt grau.",
-   "ton": "Lagerfeuer, Schafe aus der Ferne, dann ein kalter Windstoß.",
+   "ton": "Lagerfeuer, leiser Wind, dann ein kalter Windstoß.",
    "quelle": "Koran 5:27. Die Namen Habil und Qabil stehen nicht im Koran.",
    "saetze": [
     "2.01",
@@ -49,7 +74,7 @@
   {
    "id": "3",
    "plan_start": 78.0,
-   "plan_ende": 116.7,
+   "plan_ende": 118.0,
    "bild": "Zwei lange Schatten auf der Erde, einer hebt die Hand. Die helle Figur von hinten, die Hände aus Licht bleiben offen und unten.",
    "ton": "Wind wird stärker, tiefes Grollen in der Ferne.",
    "quelle": "Koran 5:27–28",
@@ -67,9 +92,9 @@
   },
   {
    "id": "4",
-   "plan_start": 116.7,
-   "plan_ende": 145.3,
-   "bild": "Dunkle Wolken ziehen über das Feld. Der dunkle Schatten wächst, der helle verschwindet. Die Tat selbst sieht man nicht. Ein leerer Hirtenstab fällt ins Gras.",
+   "plan_start": 118.0,
+   "plan_ende": 146.7,
+   "bild": "Dunkle Wolken ziehen über das Feld. Der dunkle Schatten wächst, der helle verschwindet. Die Tat selbst sieht man nicht. Ein helles Tuch sinkt langsam ins Gras.",
    "ton": "Herzschlag, der schneller wird. Dann drei Sekunden völlige Stille.",
    "quelle": "Koran 5:30",
    "saetze": [
@@ -86,8 +111,8 @@
   },
   {
    "id": "5",
-   "plan_start": 145.3,
-   "plan_ende": 181.3,
+   "plan_start": 146.7,
+   "plan_ende": 182.7,
    "bild": "Der Rabe ganz nah, Erde fliegt. Die dunkle Figur sinkt von hinten auf die Knie. Später ein kleiner Hügel aus Erde im ersten Morgenlicht.",
    "ton": "Kratzen in der Erde, ein einzelner Rabenruf, dann leiser Regen.",
    "quelle": "Koran 5:31",
@@ -105,8 +130,8 @@
   },
   {
    "id": "6",
-   "plan_start": 181.3,
-   "plan_ende": 222.0,
+   "plan_start": 182.7,
+   "plan_ende": 223.3,
    "bild": "Aus dem dunklen Feld werden viele kleine Lichter, Häuser, Städte, ein Meer aus Lichtern. Eine Hand aus Licht fängt ein fallendes Licht auf.",
    "ton": "Tiefer Wind, dann ruhige Nacht mit fernen Stimmen.",
    "quelle": "Bukhari 3335, Koran 5:32. „Unschuldig“ fasst den Vers zusammen: jemand, der nicht gemordet und kein Unheil auf der Erde gestiftet hat.",
@@ -121,8 +146,8 @@
   },
   {
    "id": "7",
-   "plan_start": 222.0,
-   "plan_ende": 276.0,
+   "plan_start": 223.3,
+   "plan_ende": 277.3,
    "bild": "Ein Jugendlicher von heute von hinten auf einer Treppe, das Handy leuchtet in seiner Hand. Andere lachen als Schatten im Hintergrund. Er steht auf und geht zu ihnen ins Licht.",
    "ton": "Stadt am Abend, Lachen aus der Ferne, Schritte.",
    "quelle": "Ibn Kathir zu Koran 5:27, Bukhari 6065",
@@ -149,8 +174,8 @@
   },
   {
    "id": "8",
-   "plan_start": 276.0,
-   "plan_ende": 316.0,
+   "plan_start": 277.3,
+   "plan_ende": 317.3,
    "bild": "Zelte werden zu Dörfern, Generationen ziehen als Umrisse über einen Hügel. Dann fünf schlichte Steine ohne Gesicht in der Dämmerung, eine kleine Flamme flackert dahinter. Weit weg eine Figur mit Kapuze.",
    "ton": "Kinderlachen, das leiser wird. Wind. Ein fernes Donnern über dem Meer.",
    "quelle": "Ibn Abbas bei al-Hakim (zehn Generationen). Vorschau auf Folge 3: Bukhari 4920, Koran 29:14",
@@ -169,30 +194,5 @@
     "8.12"
    ]
   }
- ],
- "clip": {
-  "saetze": [
-   "1.01",
-   "1.02",
-   "1.04",
-   "1.08",
-   "1.09",
-   "3.01",
-   "3.02",
-   "3.03",
-   "3.04",
-   "3.05",
-   "3.08",
-   "3.09",
-   "4.04",
-   "4.05",
-   "4.06",
-   "4.08",
-   "4.09",
-   "7.01",
-   "7.02",
-   "7.03",
-   "7.11"
-  ]
- }
+ ]
 }
