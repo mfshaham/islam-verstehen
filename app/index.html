@@ -551,6 +551,27 @@ blockquote{border-radius:20px}
 .folge.hoch .vid{width:min(100%,300px);margin:16px auto 0;border-radius:14px}
 @media(min-width:640px){.folge.hoch{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:center}.folge.hoch .vid{width:244px;margin:16px 0 16px 16px}.folge.hoch .verr{grid-column:1/-1;grid-row:2}}
 .bald{list-style:none;padding:0;margin:0}.bald li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.bald span{color:var(--gold);font-weight:600}
+/* Stimmt das? */
+.my{--c:var(--y);border:1px solid color-mix(in srgb,var(--goldl) 24%,var(--line));border-radius:16px;background:var(--surf);margin:10px 0;overflow:hidden}
+.my[data-u=ja],.mf [data-u=ja]{--c:var(--g)}.my[data-u=halb],.mf [data-u=halb]{--c:var(--y)}.my[data-u=schwach],.mf [data-u=schwach]{--c:var(--r)}.my[data-u=bibel],.mf [data-u=bibel]{--c:var(--com)}.my[data-u=volk],.mf [data-u=volk]{--c:var(--shi)}
+.my summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:12px;align-items:center;padding:14px 16px;min-height:56px}
+.my summary::-webkit-details-marker{display:none}
+.my summary b{font-size:18px;line-height:1.35}
+.my summary::after{content:"?";width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 "Reem Kufi",system-ui;background:var(--surf2);color:var(--mut)}
+.my[open] summary::after{content:"";background:var(--c)}
+.my summary:focus-visible,.mf button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.my>div{padding:0 16px 16px}
+.my p{margin:.6em 0;font-size:17px}.my small{color:var(--mut);font-size:14px;line-height:1.5;display:block}
+.mu{display:inline-block;font-weight:600;font-size:14.5px;padding:3px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink)}
+.mya{margin-top:.8em}
+.mf{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.mf button{--c:var(--acc);min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:15.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.mf button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.mf [data-u=alle]::before{display:none}
+.mf button i{font-style:normal;color:var(--mut);font-size:14px}
+#stimmtPage .note,#art h3+.note{padding-left:0}
+@media(max-width:700px){.mf{flex-wrap:nowrap;overflow-x:auto;margin:14px calc(-1*max(4vw,16px));padding:2px max(4vw,16px);scrollbar-width:none}.mf::-webkit-scrollbar{display:none}.mf button{flex:none}}
+.mf [aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surf));font-weight:600}
 </style>
 </head>
 <body>
@@ -572,6 +593,7 @@ blockquote{border-radius:20px}
 <a class="more" href="#karte" data-v="karte"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Orte</a>
 <a class="more" href="#stammbaum" data-v="stammbaum"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><circle cx="5" cy="19.5" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="19" cy="19.5" r="2"/><path d="M12 6.5v13M12 12H5v5.5M12 12h7v5.5"/></svg>Stammbaum</a>
 <a class="more" href="#lexikon" data-v="lexikon"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Lexikon</a>
+<a class="more" href="#stimmt" data-v="stimmt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/></svg>Stimmt das?</a>
 <a class="more" href="#quellen" data-v="quellen"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Quellen prüfen</a>
 </nav>
 
@@ -627,6 +649,7 @@ blockquote{border-radius:20px}
 <section class="view" id="v-zeitstrahl"><div class="wrap sec" id="zeitPage"></div></section>
 <section class="view" id="v-karte"><div class="wrap sec" id="kartePage"></div></section>
 <section class="view" id="v-stammbaum"><div class="wrap sec" id="treePage"></div></section>
+<section class="view" id="v-stimmt"><div class="wrap sec" id="stimmtPage"></div></section>
 <section class="view" id="v-quellen"><div class="wrap sec">
 <h2>Wie prüft man, ob etwas echt ist?</h2>
 <div class="cards">
@@ -663,7 +686,7 @@ blockquote{border-radius:20px}
 <script src="inhalt.js"></script>
 <script>
 {
-const {CH,EMB,LEX,QZ,DIFF,PERS,LIB,DE,HAD,FILMS,DAY,SERIE}=window.INHALT;
+const {CH,EMB,LEX,QZ,DIFF,PERS,LIB,DE,HAD,FILMS,DAY,SERIE,STIMMT}=window.INHALT;
 // Sobald eine Folge der Filmserie fertig ist, ersetzt sie den Lernfilm zum gleichen Kapitel
 SERIE.folgen.forEach(f=>{if(f.film)for(const k in FILMS)if(FILMS[k].ch===f.ch)delete FILMS[k]});
 const $=id=>document.getElementById(id);
@@ -694,7 +717,7 @@ const slug=n=>n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[
 const mono=n=>n.replace(/^(al-|asch-|at-|as-)/,'').charAt(0);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const PBY={};PERS.forEach(p=>PBY[slug(p[0])]=p);
-const ICO={zeit:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',karte:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',baum:'<circle cx="12" cy="4.5" r="2"/><circle cx="5" cy="19.5" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="19" cy="19.5" r="2"/><path d="M12 6.5v13M12 12H5v5.5M12 12h7v5.5"/>',buch:'<path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M8 7h8M8 11h6"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',pers:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h5M7 14h8M16 9.5h1"/>',lex:'<path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/>',spiel:'<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17h.01"/>',ki:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',quelle:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>'};
+const ICO={frag:'<circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/>',zeit:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',karte:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',baum:'<circle cx="12" cy="4.5" r="2"/><circle cx="5" cy="19.5" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="19" cy="19.5" r="2"/><path d="M12 6.5v13M12 12H5v5.5M12 12h7v5.5"/>',buch:'<path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M8 7h8M8 11h6"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',pers:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h5M7 14h8M16 9.5h1"/>',lex:'<path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/>',spiel:'<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17h.01"/>',ki:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',quelle:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>'};
 const ico=(k,c)=>`<span class="ico" style="--c:${c}"><svg viewBox="0 0 24 24">${ICO[k]}</svg></span>`;
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
 
@@ -736,7 +759,7 @@ function renderStart(){
  $('parts').innerHTML=parts.map(([k,l,h])=>{const t=PART[k].split(': '),pick=[l[1]||l[0],l[0],l[2]||l[0]];return `<a class="pb pat" data-p="${k}" href="#${h}"><span><small>${t.length>1?t[0]+', ':''}${l.length} Kapitel</small><b>${t[t.length-1]}</b><span class="bar2"><i style="width:${cnt(l)/l.length*100}%"></i></span><small>${cnt(l)} von ${l.length} gelesen</small></span><span class="fan">${pick.map(c=>plate(c)).join('')}</span></a>`}).join('');
  {const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),it=DAY[(n+d.getFullYear())%DAY.length],lab={v:'Vers des Tages',h:'Hadith des Tages',w:'Wort des Tages'}[it[0]];$('daily').innerHTML=`<figcaption>${lab}</figcaption><blockquote>${it[1]}</blockquote><div class="dsrc"><span>${it[2]}</span><button class="btn ghost small" type="button" id="dcopy">Kopieren</button></div>`;$('dcopy').onclick=()=>{const t=`„${it[1]}“ (${$('daily').querySelector('.dsrc span').textContent})`;try{navigator.clipboard.writeText(t).then(()=>toast('Kopiert. Du kannst es jetzt teilen.'),()=>toast('Kopieren ging nicht.'))}catch(e){toast('Kopieren ging nicht.')}}}
  {const B=Object.keys(PART).map(k=>{const l=by(k),n=l.filter(c=>read[c.id]).length;return {k,t:PART[k].replace(/^Teil \d: |^[☀☾] /,''),n,all:l.length,c:l[0]}}).filter(b=>b.all);const nq=CH.filter(c=>cqs[c.id]).length;$('badges').innerHTML=B.map(b=>`<div class="bdg${b.n===b.all?' got':''}" title="${b.n} von ${b.all} Kapiteln gelesen"><span class="bem pat" data-p="${b.k}">${b.c?svg(b.c.e):''}</span><b>${b.t}</b><small>${b.n===b.all?'Geschafft':b.n+' von '+b.all}</small></div>`).join('')+`<div class="bdg${nq===CH.length?' got':''}"><span class="bem pat" data-p="a">${svg('buch')}</span><b>Alle Kapitel-Checks</b><small>${nq===CH.length?'Geschafft':nq+' von '+CH.length}</small></div>`}
- $('explore').innerHTML=[['bibliothek','buch','Hadith-Bibliothek','var(--sun)'],['filme','film','Filme','var(--acc)'],['personen','pers','Personen','var(--shi)'],['ki','ki','KI-Helfer','var(--gold)'],['spiel','spiel','Spiel','var(--sun)'],['quiz','quiz','Quiz','var(--shi)'],['zeitstrahl','zeit','Zeitstrahl','var(--acc)'],['karte','karte','Orte','var(--shi)'],['stammbaum','baum','Stammbaum','var(--gold)'],['lexikon','lex','Lexikon','var(--com)'],['quellen','quelle','Quellen prüfen','var(--g)']].map(t=>`<a class="tile" href="#${t[0]}">${ico(t[1],t[3])}<b style="font-size:17px">${t[2]}</b></a>`).join('');
+ $('explore').innerHTML=[['bibliothek','buch','Hadith-Bibliothek','var(--sun)'],['filme','film','Filme','var(--acc)'],['personen','pers','Personen','var(--shi)'],['ki','ki','KI-Helfer','var(--gold)'],['spiel','spiel','Spiel','var(--sun)'],['quiz','quiz','Quiz','var(--shi)'],['zeitstrahl','zeit','Zeitstrahl','var(--acc)'],['karte','karte','Orte','var(--shi)'],['stammbaum','baum','Stammbaum','var(--gold)'],['lexikon','lex','Lexikon','var(--com)'],['stimmt','frag','Stimmt das?','var(--gold)'],['quellen','quelle','Quellen prüfen','var(--g)']].map(t=>`<a class="tile" href="#${t[0]}">${ico(t[1],t[3])}<b style="font-size:17px">${t[2]}</b></a>`).join('');
 }
 /* Stammbaum */
 const TREES=[
@@ -950,6 +973,17 @@ function navHTML(c){
 }
 const PL={};
 const plain=c=>PL[c.id]||(PL[c.id]=[...c.s,c.mk||'',...c.f.map(f=>f[1]+': '+f[2])].map(t=>{const d=document.createElement('div');d.innerHTML=t;return d.textContent.replace(/\s+/g,' ').trim()}).filter(Boolean));
+/* Stimmt das? Bekannte Behauptungen mit Einordnung */
+const UR={ja:['Stimmt','Sicher belegt.'],halb:['Halb wahr oder unsicher','Ein Teil stimmt, oder die Gelehrten sind sich nicht einig.'],bibel:['Bibel und Christentum','So steht es in der Bibel oder in christlicher Tradition, nicht im Koran.'],schwach:['Schwach oder erfunden','Wird als alter Bericht erzählt, hält der Prüfung aber nicht stand.'],volk:['Volksmund und Kultur','Erzählungen, Bräuche und Gerüchte ohne Grundlage im Islam.']};
+const myth=(m,k)=>`<details class="my" data-u="${m.u}"><summary><b>„${m.t.replace(/„/g,'‚').replace(/“/g,'‘')}“</b></summary><div><span class="mu">${UR[m.u][0]}</span><p>${m.a}</p><small>${m.q}${k?` · <a href="#k-${m.ch}">Zum Kapitel</a>`:''}</small></div></details>`;
+const myBox=id=>{const L=STIMMT.filter(m=>m.ch===id);return L.length?`<h3>Stimmt das?</h3><p class="note">Das hört man oft. Tipp drauf und sieh, woher es kommt.</p>${L.map(m=>myth(m)).join('')}<p class="mya"><a href="#stimmt">Alle ${STIMMT.length} ansehen</a></p>`:''};
+let myf='alle';
+function renderStimmt(){
+ const L=STIMMT.filter(m=>myf==='alle'||m.u===myf);
+ $('stimmtPage').innerHTML=`<h2>Stimmt das?</h2><p class="note">Vieles über den Islam hat man schon gehört. Aber was davon ist echt? Überleg erst selbst, dann tipp drauf.</p><div class="mf" role="group" aria-label="Nach Herkunft filtern">${[['alle','Alle'],...Object.entries(UR).map(([k,v])=>[k,v[0]])].map(([k,t])=>`<button type="button" data-u="${k}" aria-pressed="${myf===k}">${t} <i>${k==='alle'?STIMMT.length:STIMMT.filter(m=>m.u===k).length}</i></button>`).join('')}</div>${myf==='alle'?'':`<p class="note">${UR[myf][1]}</p>`}${L.map(m=>myth(m,1)).join('')}`;
+ $('stimmtPage').querySelectorAll('.mf button').forEach(b=>b.onclick=()=>{myf=b.dataset.u;renderStimmt()});
+ decorate($('stimmtPage'));
+}
 function renderChap(id){
  const c=CH.find(x=>x.id===id)||CH[0];cur=c;if((c.p==='s'||c.p==='h')&&path!==c.p){path=c.p;saveProg()}
  const list=c.p==='p'||c.p==='m'||c.p==='k'||c.p==='a'||c.p==='e'?by(c.p):c.p==='s'?S:c.p==='h'?H:[c];
@@ -961,6 +995,7 @@ function renderChap(id){
  ${c.s.map(p=>/^<(h\d|div|blockquote|table|ul|ol|p|figure)\b/.test(p)?p:`<p>${p}</p>`).join('')}
  ${c.diff?`<h3>Die Unterschiede kurz</h3><div class="scroll"><table class="stack"><thead><tr><th>Thema</th><th class="s">☀ Sunniten</th><th class="h">☾ Schiiten</th></tr></thead><tbody>${DIFF.map(d=>`<tr><td><b>${d[0]}</b></td><td data-l="☀ Sunniten">${d[1]}</td><td data-l="☾ Schiiten">${d[2]}</td></tr>`).join('')}</tbody></table></div>`:''}
  ${c.lib?`<p><a class="btn" href="#bibliothek">Zur Hadith-Bibliothek →</a></p>`:''}
+ ${myBox(c.id)}
  ${c.mk?`<div class="merk pat" data-p="${c.p}">${plate(c)}<span><b>Merkbild:</b> ${c.mk}</span></div>`:''}
  <h3>Belege und Echtheit</h3><ul class="evl">${c.f.map(f=>`<li><span class="amp ${f[0]}">${AL[f[0]]}</span><b>${f[1]}</b><small>${f[2]}</small></li>`).join('')}</ul>
  <div class="pn">${navHTML(c)}</div></article></div>`;
@@ -987,7 +1022,7 @@ const keys=Object.keys(ENT).sort((a,b)=>b.length-a.length);
 const RX=new RegExp(`(^|[^\\p{L}\\p{N}])(${keys.map(esc).join('|')})(?![\\p{L}\\p{N}])`,'u');
 const chapLinks=ids=>ids.map(i=>CH.find(c=>c.id===i)).filter(Boolean).map(c=>`<a href="#k-${c.id}">${c.t}</a>`).join('');
 function decorate(root){
- const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,th,h1,h3,h4,.amp,.nl,mark,.dc,.an')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,th,h1,h3,h4,.amp,.nl,mark,.dc,.an,summary,.mu')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);const used=new Set();
  nodes.forEach(n=>{
   const t=n.nodeValue.replace(/Muhammad(?![\s\u00a0]*ﷺ)(?![\p{L}])(?! (?:Abduh|Iqbal|Asad|Ahmad|XII|al-|ibn ))/gu,'Muhammad\u00a0ﷺ');
@@ -1362,6 +1397,7 @@ let IDX=null;
 function buildIdx(){IDX=[];
  CH.forEach(c=>IDX.push({g:'Kapitel',t:c.t,s:PART[c.p],txt:plain(c).join(' '),h:'#k-'+c.id,ch:c}));
  PERS.forEach(p=>IDX.push({g:'Personen',t:p[0],s:p[3],txt:[p[1].join(' '),p[4]].join(' '),h:'#p-'+slug(p[0]),al:p[1]}));
+ STIMMT.forEach(m=>IDX.push({g:'Stimmt das?',t:m.t,s:UR[m.u][0],txt:m.a,h:'#stimmt'}));
  LEX.forEach(l=>IDX.push({g:'Begriffe',t:l[0],s:l[1],txt:'',h:'#lexikon',lex:l[0]}));
  LIB.forEach(b=>IDX.push({g:'Bibliothek',t:b[0],s:b[1],txt:b[3],h:'#bibliothek'}));
  HAD.forEach(h=>IDX.push({g:'Hadithe',t:h[0],s:'Bekannter Hadith',txt:'',h:'#bibliothek'}));
@@ -1387,7 +1423,7 @@ let idx=0;const scrolls={};
 try{if(!history.state||typeof history.state.i!=='number')history.replaceState({i:0},'')}catch(e){}
 idx=(history.state&&history.state.i)||0;
 $('back').onclick=()=>{if(idx>0)history.back();else location.hash='start'};
-const TTL={start:'Zakiya',pfad:'Lernpfad',bibliothek:'Bibliothek',personen:'Personen',ki:'KI-Helfer',filme:'Filme',spiel:'Spiel & Quiz',quiz:'Quiz',lexikon:'Lexikon',quellen:'Quellen prüfen',stammbaum:'Stammbaum',zeitstrahl:'Zeitstrahl',karte:'Orte',person:'Person',film:'Lernfilm'};
+const TTL={start:'Zakiya',pfad:'Lernpfad',bibliothek:'Bibliothek',personen:'Personen',ki:'KI-Helfer',filme:'Filme',spiel:'Spiel & Quiz',quiz:'Quiz',lexikon:'Lexikon',quellen:'Quellen prüfen',stimmt:'Stimmt das?',stammbaum:'Stammbaum',zeitstrahl:'Zeitstrahl',karte:'Orte',person:'Person',film:'Lernfilm'};
 function route(){
  scrolls[idx]=scrollY;let back=false;
  try{const st=history.state;if(st&&typeof st.i==='number'){back=st.i<idx;idx=st.i}else{idx++;history.replaceState({i:idx},'')}}catch(e){}
@@ -1415,6 +1451,7 @@ function route(){
  if(v==='ki')renderKI();
  if(v==='stammbaum')renderTree();
  if(v==='zeitstrahl')renderZeit();
+ if(v==='stimmt')renderStimmt();
  if(v==='karte'){if(h==='karte')REGK='all';renderKarte()}
  if(back&&scrolls[idx]!=null&&!hl){const y=scrolls[idx];requestAnimationFrame(()=>window.scrollTo(0,y))}else if(!noTop)window.scrollTo(0,0);
 }

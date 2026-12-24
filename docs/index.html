@@ -565,6 +565,27 @@ blockquote{border-radius:20px}
 .folge.hoch .vid{width:min(100%,300px);margin:16px auto 0;border-radius:14px}
 @media(min-width:640px){.folge.hoch{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:center}.folge.hoch .vid{width:244px;margin:16px 0 16px 16px}.folge.hoch .verr{grid-column:1/-1;grid-row:2}}
 .bald{list-style:none;padding:0;margin:0}.bald li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.bald span{color:var(--gold);font-weight:600}
+/* Stimmt das? */
+.my{--c:var(--y);border:1px solid color-mix(in srgb,var(--goldl) 24%,var(--line));border-radius:16px;background:var(--surf);margin:10px 0;overflow:hidden}
+.my[data-u=ja],.mf [data-u=ja]{--c:var(--g)}.my[data-u=halb],.mf [data-u=halb]{--c:var(--y)}.my[data-u=schwach],.mf [data-u=schwach]{--c:var(--r)}.my[data-u=bibel],.mf [data-u=bibel]{--c:var(--com)}.my[data-u=volk],.mf [data-u=volk]{--c:var(--shi)}
+.my summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:12px;align-items:center;padding:14px 16px;min-height:56px}
+.my summary::-webkit-details-marker{display:none}
+.my summary b{font-size:18px;line-height:1.35}
+.my summary::after{content:"?";width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 "Reem Kufi",system-ui;background:var(--surf2);color:var(--mut)}
+.my[open] summary::after{content:"";background:var(--c)}
+.my summary:focus-visible,.mf button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.my>div{padding:0 16px 16px}
+.my p{margin:.6em 0;font-size:17px}.my small{color:var(--mut);font-size:14px;line-height:1.5;display:block}
+.mu{display:inline-block;font-weight:600;font-size:14.5px;padding:3px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink)}
+.mya{margin-top:.8em}
+.mf{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.mf button{--c:var(--acc);min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:15.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.mf button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.mf [data-u=alle]::before{display:none}
+.mf button i{font-style:normal;color:var(--mut);font-size:14px}
+#stimmtPage .note,#art h3+.note{padding-left:0}
+@media(max-width:700px){.mf{flex-wrap:nowrap;overflow-x:auto;margin:14px calc(-1*max(4vw,16px));padding:2px max(4vw,16px);scrollbar-width:none}.mf::-webkit-scrollbar{display:none}.mf button{flex:none}}
+.mf [aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surf));font-weight:600}
 </style>
 </head>
 <body>
@@ -586,6 +607,7 @@ blockquote{border-radius:20px}
 <a class="more" href="#karte" data-v="karte"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Orte</a>
 <a class="more" href="#stammbaum" data-v="stammbaum"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><circle cx="5" cy="19.5" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="19" cy="19.5" r="2"/><path d="M12 6.5v13M12 12H5v5.5M12 12h7v5.5"/></svg>Stammbaum</a>
 <a class="more" href="#lexikon" data-v="lexikon"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Lexikon</a>
+<a class="more" href="#stimmt" data-v="stimmt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/></svg>Stimmt das?</a>
 <a class="more" href="#quellen" data-v="quellen"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Quellen prüfen</a>
 </nav>
 
@@ -641,6 +663,7 @@ blockquote{border-radius:20px}
 <section class="view" id="v-zeitstrahl"><div class="wrap sec" id="zeitPage"></div></section>
 <section class="view" id="v-karte"><div class="wrap sec" id="kartePage"></div></section>
 <section class="view" id="v-stammbaum"><div class="wrap sec" id="treePage"></div></section>
+<section class="view" id="v-stimmt"><div class="wrap sec" id="stimmtPage"></div></section>
 <section class="view" id="v-quellen"><div class="wrap sec">
 <h2>Wie prüft man, ob etwas echt ist?</h2>
 <div class="cards">
@@ -4467,6 +4490,39 @@ husain:{t:'Husain und Kerbela',ch:'husain',scenes:[
 {n:'Heute pilgern zu Arbain, vierzig Tage nach Aschura, Millionen Menschen nach Kerbela, viele zu Fuß. Sunniten und Schiiten erinnern sich an Husain, den der Prophet so liebte: Husain ist von mir, und ich bin von Husain.',q:'Tirmidhi 3775',v:`${sky('dusk')}${ground(66,'#c9a66b')}${glow(80,46,30,'#ffd36b')}${put('dome',80,78,1.5)}${Array.from({length:12},(_,i)=>`<circle cx="${8+i*13}" cy="${82+(i%3)}" r="1.2" fill="#ffd36b" class="fl-tw"/>`).join('')}`,vs:[`${sky('day')}${ground(72,'#c9a66b')}${put('dome',80,70,2)}${[20,40,120,140].map(x=>put('banner',x,66,.8)).join('')}${lights(10,8)}`]},
 {end:true,n:'Merkbild: Zelt, Palme und Fluss. Jeder Tag ist Aschura, jedes Land ist Kerbela.',q:'Kapitel „Husain und Kerbela“'}]}});
 /* Filmserie: neue Folge oder neue Fassung = nur hier eintragen (stand = Datum der Fassung, datum = Erscheinungstag) */
+/* STIMMT: Bekannte Behauptungen, eingeordnet. u = Urteil:
+   ja stimmt | halb halb wahr oder unsicher | bibel aus Bibel und Christentum | schwach schwacher oder erfundener Bericht | volk Volksmund und Kultur */
+const NA=n=>lk('nasai',n,'Nasai');
+const STIMMT=[
+{ch:'adam',u:'halb',t:'Hawwa wurde aus Adams Rippe erschaffen.',a:'Der Koran sagt nur: Gott erschuf aus Adam seine Frau. Eine Rippe erwähnt er nicht. Ein sicherer Hadith sagt: Die Frau wurde aus einer Rippe erschaffen. Er nennt aber weder Hawwa noch Adam. Es geht darin darum, gut zu Frauen zu sein. In einem anderen Hadith heißt es nur: Sie ist „wie“ eine Rippe. Dass es Adams linke Rippe war, während er schlief, erzählen spätere Berichte, und so steht es auch in der Bibel. Viele alte Gelehrte haben es wörtlich verstanden, andere sehen darin ein Bild.',q:`${Q('4:1')}, ${B(3331)}, ${B(5184)}, Ibn Kathir zu 2:35 und 4:1; 1. Mose 2,21–22`},
+{ch:'adam',u:'volk',t:'Die verbotene Frucht war ein Apfel.',a:'Einen Apfel nennt weder der Koran noch die Bibel. Er kommt aus europäischen Bildern.',q:`${Q('2:35')}; 1. Mose 3`},
+{ch:'adam',u:'bibel',t:'Hawwa ist schuld, sie hat Adam verführt.',a:'In der Bibel isst zuerst Eva und gibt dann Adam die Frucht. Der Koran erzählt es anders: Der Satan flüstert beiden zu, beide essen, beide bereuen. An einer Stelle nennt er sogar nur Adam. Ein Hadith deutet an, dass auch Hawwa ihren Anteil hatte. Aber die Schuld allein trägt sie im Islam nicht.',q:`${Q('7:20')} bis ${Q('7:23')}, ${Q('20:121')}, ${B(3330)}; 1. Mose 3,6`},
+{ch:'adam',u:'halb',t:'Adam landete in Indien und Hawwa in Dschidda.',a:'Das erzählen spätere Berichte, zum Beispiel von al-Hasan al-Basri. Andere nennen andere Orte. Der Koran sagt nichts dazu.',q:'Ibn Kathir zu 2:36'},
+{ch:'adam',u:'halb',t:'Adams Sohn tötete seinen Bruder wegen einer Frau.',a:'Der Koran erzählt nur vom Opfer und vom Mord. Der Streit um eine schöne Schwester steht in alten Erklärungen zum Koran, nicht im Koran selbst.',q:`${Q('5:27')}, Ibn Kathir zu 5:27`},
+{ch:'nuh',u:'bibel',t:'Die Arche landete auf dem Berg Ararat.',a:'Die Bibel nennt die „Berge von Ararat“. Der Koran nennt einen anderen Namen: Dschudi.',q:`${Q('11:44')}; 1. Mose 8,4`},
+{ch:'engel',u:'halb',t:'Der Todesengel heißt Azrael.',a:'Der Koran nennt ihn nur „Engel des Todes“. Der Name Izra’il ist sehr bekannt, kommt aber aus späteren Berichten.',q:`${Q('32:11')}, Ibn Kathir zu 32:11`},
+{ch:'engel',u:'bibel',t:'Iblis war ein gefallener Engel.',a:'Der gefallene Engel ist vor allem eine christliche Vorstellung. Der Koran sagt: Iblis war einer von den Dschinn. Auch unter Muslimen gab es früher einige, die ihn für einen Engel hielten. Die meisten Gelehrten sagen aber: Er war keiner.',q:Q('18:50')},
+{ch:'ibrahim',u:'ja',t:'Ein Gecko blies in Ibrahims Feuer.',a:'Klingt wie ein Märchen, steht aber in einem sicheren Hadith. Der Prophet sagte über den Gecko, dass er gegen Ibrahim ins Feuer blies.',q:B(3359)},
+{ch:'ibrahim',u:'bibel',t:'Ibrahim sollte Ishaq opfern.',a:'Die Bibel nennt Isaak. Der Koran nennt keinen Namen. Die meisten Muslime sagen: Es war Ismail. Einige frühe Gelehrte, zum Beispiel at-Tabari, dachten an Ishaq.',q:`${Q('37:101')} bis ${Q('37:112')}; 1. Mose 22`},
+{ch:'yusuf',u:'volk',t:'Yusuf heiratete später Zulaicha.',a:'Der Koran sagt nur „die Frau des Aziz“. Den Namen und die Hochzeit machten vor allem persische Dichter berühmt.',q:Q('12:30')},
+{ch:'musa',u:'halb',t:'Musa verbrannte sich als Kind die Zunge an glühender Kohle.',a:'Der Koran erzählt nur, dass Musa bat: „Löse den Knoten meiner Zunge.“ Die Geschichte mit der Dattel und der Kohle steht in alten Erklärungen zum Koran. Eine sehr ähnliche erzählt auch der Midrasch, eine alte jüdische Schrift.',q:`${Q('20:27')}, Ibn Kathir zu 20:27; Schemot Rabba 1,26`},
+{ch:'musa',u:'halb',t:'Der Pharao von Musa hieß Ramses.',a:'Weder Koran noch Bibel nennen seinen Namen. Ramses ist eine Vermutung, die durch Filme bekannt wurde.',q:`${Q('28:4')}; 2. Mose 1`},
+{ch:'jugend',u:'schwach',t:'Als der Prophet geboren wurde, bebte der Palast des Perserkönigs, und das heilige Feuer der Perser erlosch.',a:'Das steht in alten Büchern und wird oft erzählt. Der Hadith-Kenner adh-Dhahabi hielt den Bericht aber für nicht annehmbar.',q:'adh-Dhahabi, Tarikh al-Islam: „munkar gharib“'},
+{ch:'jugend',u:'halb',t:'Chadidscha war bei der Hochzeit 40 Jahre alt.',a:'Das ist die bekannteste Zahl. Andere alte Berichte nennen 28 Jahre. Sicher weiß man es nicht.',q:'Ibn Saad; andere Berichte: Ibn Ischaq'},
+{ch:'mekka-zeit',u:'schwach',t:'Bilal konnte kein „sch“ aussprechen, aber Gott hörte es richtig.',a:'Eine schöne Geschichte, aber ohne Quelle. Die Gelehrten Ibn Kathir und al-Mizzi fanden keine Grundlage dafür. Der Prophet wählte Bilal sogar wegen seiner Stimme für den Gebetsruf aus.',q:`Ibn Kathir, al-Bidaya; as-Sachawi, al-Maqasid al-hasana; ${AD(499)}`},
+{ch:'hidschra',u:'halb',t:'Eine Spinne und eine Taube versteckten die Höhle.',a:'Der Koran sagt nur: Gott half mit Heeren, die niemand sah. Beim Spinnennetz sind sich die Gelehrten nicht einig. Ibn Kathir und Ibn Hadschar nannten den Bericht gut, al-Albani nannte ihn schwach. Die Taube ist noch schwächer belegt.',q:`${Q('9:40')}, Musnad Ahmad 3251`},
+{ch:'hidschra',u:'schwach',t:'Medina begrüßte den Propheten mit dem Lied „Tala\'a l-badru alaina“.',a:'Das Lied ist schön und berühmt. Dass es an diesem Tag gesungen wurde, ist aber nur schwach belegt. Sicher ist: Ganz Medina freute sich.',q:B(3925)},
+{ch:'wunder',u:'schwach',t:'Der Prophet warf keinen Schatten.',a:'Dafür gibt es keinen sicheren Bericht. Solche Geschichten entstanden aus Liebe zu ihm. Der Koran betont: Er war ein Mensch.',q:Q('18:110')},
+{ch:'umar',u:'volk',t:'Umar begrub vor dem Islam seine Tochter lebendig.',a:'Das hört man in vielen Vorträgen. In den alten, verlässlichen Büchern steht es nicht. Auch das ägyptische Fatwa-Amt nennt es erfunden. Seine älteste Tochter Hafsa lebte und heiratete später den Propheten.',q:'<a href="https://www.dar-alifta.org/en/fatwa/details/24090">Dar al-Ifta, Ägypten</a>'},
+{ch:'osmanen',u:'volk',t:'Halbmond und Stern sind seit dem Propheten das Zeichen des Islam.',a:'Der Prophet hatte kein solches Zeichen. Bekannt wurde es vor allem durch das Osmanische Reich, viele Jahrhunderte später.',q:E('Star and crescent')},
+{ch:'hadith',u:'schwach',t:'Der Prophet sagte: „Sucht Wissen, auch wenn es in China ist.“',a:'Der Satz ist schwach oder erfunden. Echt ist aber: Wer einen Weg geht, um Wissen zu suchen, dem macht Gott den Weg ins Paradies leicht.',q:M(2699)},
+{ch:'hadith',u:'halb',t:'Das Paradies liegt unter den Füßen der Mütter.',a:'Fast richtig. Genau so ist der Satz schwach belegt. Aber ein guter Hadith sagt fast dasselbe: „Bleib bei ihr, das Paradies ist unter ihren Füßen.“',q:NA(3104)+', hasan'},
+{ch:'hadith',u:'schwach',t:'Der Prophet sagte: „Die Liebe zur Heimat gehört zum Glauben.“',a:'Hadith-Gelehrte sagen: Das ist kein Hadith. Seine Heimat zu lieben ist trotzdem nicht falsch. Auch der Prophet verließ Mekka schweren Herzens.',q:T(3925)},
+{ch:'heute',u:'volk',t:'Das blaue Auge (Nazar) schützt vor dem bösen Blick.',a:'Den bösen Blick gibt es nach einem sicheren Hadith wirklich. Aber eine Perle schützt nicht davor, das ist ein alter Volksbrauch. Der Prophet warnte vor Amuletten. Schutz suchen Muslime bei Gott, zum Beispiel mit den letzten beiden Suren. Über Anhänger mit Koranversen sind sich die Gelehrten nicht einig.',q:`${M(2188)}, Musnad Ahmad 17422, ${Q('113:1')}, ${Q('114:1')}`},
+{ch:'heute',u:'volk',t:'Wer nachts die Nägel schneidet, bekommt Unglück.',a:'Das ist Aberglaube, den es in vielen Ländern gibt. Im Islam darf man die Nägel jederzeit schneiden. Nur länger als 40 Tage soll man nicht warten.',q:`${M(258)}, <a href="https://islamqa.info/en/answers/11993">IslamQA 11993</a>`},
+{ch:'heute',u:'volk',t:'Schwarze Katzen oder der Monat Safar bringen Unglück.',a:'Nein. Der Prophet hat schlechte Vorzeichen klar abgelehnt, auch den Aberglauben um Safar.',q:B(5757)},
+{ch:'heute',u:'volk',t:'Zwangsheirat gehört zum Islam.',a:'Eine Frau namens Khansa wurde gegen ihren Willen verheiratet. Der Prophet erklärte die Ehe für ungültig. Er sagte auch: Man muss die Frau vorher fragen. Manche alten Rechtsschulen gaben dem Vater trotzdem mehr Macht. Zwang kommt heute vor allem aus Familientraditionen.',q:`${B(5138)}, ${B(5136)}`},
+{ch:'heute',u:'volk',t:'Neil Armstrong hörte auf dem Mond den Gebetsruf und wurde Muslim.',a:'Ein modernes Gerücht. Armstrong hat es selbst verneint. 1983 ließ er es sogar über das US-Außenministerium richtigstellen.',q:'<a href="https://www.armstrongmuseum.org/10-myths-about-neil-armstrong">Armstrong-Museum</a>'}];
 const FB='https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/';
 const SERIE={name:'Spuren des Lichts',start:'2027-02-07',folgen:[
 {nr:1,t:'Adam und Hawwa',ch:'adam',datum:'2027-02-07',
@@ -4477,13 +4533,13 @@ const SERIE={name:'Spuren des Lichts',start:'2027-02-07',folgen:[
 {nr:3,t:'Nuh und die Arche',ch:'nuh',datum:'2027-02-09'},
 {nr:4,t:'Ibrahim: Das Feuer',ch:'ibrahim',datum:'2027-02-10'},
 {nr:5,t:'Ibrahim: Das Tal ohne Wasser',ch:'ibrahim',datum:'2027-02-11'}]};
-return {CH,EMB,LEX,QZ,DIFF,PERS,LIB,DE,HAD,FILMS,DAY,SERIE};
+return {CH,EMB,LEX,QZ,DIFF,PERS,LIB,DE,HAD,FILMS,DAY,SERIE,STIMMT};
 })();
 
 </script>
 <script>
 {
-const {CH,EMB,LEX,QZ,DIFF,PERS,LIB,DE,HAD,FILMS,DAY,SERIE}=window.INHALT;
+const {CH,EMB,LEX,QZ,DIFF,PERS,LIB,DE,HAD,FILMS,DAY,SERIE,STIMMT}=window.INHALT;
 // Sobald eine Folge der Filmserie fertig ist, ersetzt sie den Lernfilm zum gleichen Kapitel
 SERIE.folgen.forEach(f=>{if(f.film)for(const k in FILMS)if(FILMS[k].ch===f.ch)delete FILMS[k]});
 const $=id=>document.getElementById(id);
@@ -4514,7 +4570,7 @@ const slug=n=>n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[
 const mono=n=>n.replace(/^(al-|asch-|at-|as-)/,'').charAt(0);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const PBY={};PERS.forEach(p=>PBY[slug(p[0])]=p);
-const ICO={zeit:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',karte:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',baum:'<circle cx="12" cy="4.5" r="2"/><circle cx="5" cy="19.5" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="19" cy="19.5" r="2"/><path d="M12 6.5v13M12 12H5v5.5M12 12h7v5.5"/>',buch:'<path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M8 7h8M8 11h6"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',pers:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h5M7 14h8M16 9.5h1"/>',lex:'<path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/>',spiel:'<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17h.01"/>',ki:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',quelle:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>'};
+const ICO={frag:'<circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/>',zeit:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',karte:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',baum:'<circle cx="12" cy="4.5" r="2"/><circle cx="5" cy="19.5" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="19" cy="19.5" r="2"/><path d="M12 6.5v13M12 12H5v5.5M12 12h7v5.5"/>',buch:'<path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M8 7h8M8 11h6"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',pers:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h5M7 14h8M16 9.5h1"/>',lex:'<path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/>',spiel:'<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17h.01"/>',ki:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',quelle:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>'};
 const ico=(k,c)=>`<span class="ico" style="--c:${c}"><svg viewBox="0 0 24 24">${ICO[k]}</svg></span>`;
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
 
@@ -4556,7 +4612,7 @@ function renderStart(){
  $('parts').innerHTML=parts.map(([k,l,h])=>{const t=PART[k].split(': '),pick=[l[1]||l[0],l[0],l[2]||l[0]];return `<a class="pb pat" data-p="${k}" href="#${h}"><span><small>${t.length>1?t[0]+', ':''}${l.length} Kapitel</small><b>${t[t.length-1]}</b><span class="bar2"><i style="width:${cnt(l)/l.length*100}%"></i></span><small>${cnt(l)} von ${l.length} gelesen</small></span><span class="fan">${pick.map(c=>plate(c)).join('')}</span></a>`}).join('');
  {const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),it=DAY[(n+d.getFullYear())%DAY.length],lab={v:'Vers des Tages',h:'Hadith des Tages',w:'Wort des Tages'}[it[0]];$('daily').innerHTML=`<figcaption>${lab}</figcaption><blockquote>${it[1]}</blockquote><div class="dsrc"><span>${it[2]}</span><button class="btn ghost small" type="button" id="dcopy">Kopieren</button></div>`;$('dcopy').onclick=()=>{const t=`„${it[1]}“ (${$('daily').querySelector('.dsrc span').textContent})`;try{navigator.clipboard.writeText(t).then(()=>toast('Kopiert. Du kannst es jetzt teilen.'),()=>toast('Kopieren ging nicht.'))}catch(e){toast('Kopieren ging nicht.')}}}
  {const B=Object.keys(PART).map(k=>{const l=by(k),n=l.filter(c=>read[c.id]).length;return {k,t:PART[k].replace(/^Teil \d: |^[☀☾] /,''),n,all:l.length,c:l[0]}}).filter(b=>b.all);const nq=CH.filter(c=>cqs[c.id]).length;$('badges').innerHTML=B.map(b=>`<div class="bdg${b.n===b.all?' got':''}" title="${b.n} von ${b.all} Kapiteln gelesen"><span class="bem pat" data-p="${b.k}">${b.c?svg(b.c.e):''}</span><b>${b.t}</b><small>${b.n===b.all?'Geschafft':b.n+' von '+b.all}</small></div>`).join('')+`<div class="bdg${nq===CH.length?' got':''}"><span class="bem pat" data-p="a">${svg('buch')}</span><b>Alle Kapitel-Checks</b><small>${nq===CH.length?'Geschafft':nq+' von '+CH.length}</small></div>`}
- $('explore').innerHTML=[['bibliothek','buch','Hadith-Bibliothek','var(--sun)'],['filme','film','Filme','var(--acc)'],['personen','pers','Personen','var(--shi)'],['spiel','spiel','Spiel','var(--sun)'],['quiz','quiz','Quiz','var(--shi)'],['zeitstrahl','zeit','Zeitstrahl','var(--acc)'],['karte','karte','Orte','var(--shi)'],['stammbaum','baum','Stammbaum','var(--gold)'],['lexikon','lex','Lexikon','var(--com)'],['quellen','quelle','Quellen prüfen','var(--g)']].map(t=>`<a class="tile" href="#${t[0]}">${ico(t[1],t[3])}<b style="font-size:17px">${t[2]}</b></a>`).join('');
+ $('explore').innerHTML=[['bibliothek','buch','Hadith-Bibliothek','var(--sun)'],['filme','film','Filme','var(--acc)'],['personen','pers','Personen','var(--shi)'],['spiel','spiel','Spiel','var(--sun)'],['quiz','quiz','Quiz','var(--shi)'],['zeitstrahl','zeit','Zeitstrahl','var(--acc)'],['karte','karte','Orte','var(--shi)'],['stammbaum','baum','Stammbaum','var(--gold)'],['lexikon','lex','Lexikon','var(--com)'],['stimmt','frag','Stimmt das?','var(--gold)'],['quellen','quelle','Quellen prüfen','var(--g)']].map(t=>`<a class="tile" href="#${t[0]}">${ico(t[1],t[3])}<b style="font-size:17px">${t[2]}</b></a>`).join('');
 }
 /* Stammbaum */
 const TREES=[
@@ -4770,6 +4826,17 @@ function navHTML(c){
 }
 const PL={};
 const plain=c=>PL[c.id]||(PL[c.id]=[...c.s,c.mk||'',...c.f.map(f=>f[1]+': '+f[2])].map(t=>{const d=document.createElement('div');d.innerHTML=t;return d.textContent.replace(/\s+/g,' ').trim()}).filter(Boolean));
+/* Stimmt das? Bekannte Behauptungen mit Einordnung */
+const UR={ja:['Stimmt','Sicher belegt.'],halb:['Halb wahr oder unsicher','Ein Teil stimmt, oder die Gelehrten sind sich nicht einig.'],bibel:['Bibel und Christentum','So steht es in der Bibel oder in christlicher Tradition, nicht im Koran.'],schwach:['Schwach oder erfunden','Wird als alter Bericht erzählt, hält der Prüfung aber nicht stand.'],volk:['Volksmund und Kultur','Erzählungen, Bräuche und Gerüchte ohne Grundlage im Islam.']};
+const myth=(m,k)=>`<details class="my" data-u="${m.u}"><summary><b>„${m.t.replace(/„/g,'‚').replace(/“/g,'‘')}“</b></summary><div><span class="mu">${UR[m.u][0]}</span><p>${m.a}</p><small>${m.q}${k?` · <a href="#k-${m.ch}">Zum Kapitel</a>`:''}</small></div></details>`;
+const myBox=id=>{const L=STIMMT.filter(m=>m.ch===id);return L.length?`<h3>Stimmt das?</h3><p class="note">Das hört man oft. Tipp drauf und sieh, woher es kommt.</p>${L.map(m=>myth(m)).join('')}<p class="mya"><a href="#stimmt">Alle ${STIMMT.length} ansehen</a></p>`:''};
+let myf='alle';
+function renderStimmt(){
+ const L=STIMMT.filter(m=>myf==='alle'||m.u===myf);
+ $('stimmtPage').innerHTML=`<h2>Stimmt das?</h2><p class="note">Vieles über den Islam hat man schon gehört. Aber was davon ist echt? Überleg erst selbst, dann tipp drauf.</p><div class="mf" role="group" aria-label="Nach Herkunft filtern">${[['alle','Alle'],...Object.entries(UR).map(([k,v])=>[k,v[0]])].map(([k,t])=>`<button type="button" data-u="${k}" aria-pressed="${myf===k}">${t} <i>${k==='alle'?STIMMT.length:STIMMT.filter(m=>m.u===k).length}</i></button>`).join('')}</div>${myf==='alle'?'':`<p class="note">${UR[myf][1]}</p>`}${L.map(m=>myth(m,1)).join('')}`;
+ $('stimmtPage').querySelectorAll('.mf button').forEach(b=>b.onclick=()=>{myf=b.dataset.u;renderStimmt()});
+ decorate($('stimmtPage'));
+}
 function renderChap(id){
  const c=CH.find(x=>x.id===id)||CH[0];cur=c;if((c.p==='s'||c.p==='h')&&path!==c.p){path=c.p;saveProg()}
  const list=c.p==='p'||c.p==='m'||c.p==='k'||c.p==='a'||c.p==='e'?by(c.p):c.p==='s'?S:c.p==='h'?H:[c];
@@ -4781,6 +4848,7 @@ function renderChap(id){
  ${c.s.map(p=>/^<(h\d|div|blockquote|table|ul|ol|p|figure)\b/.test(p)?p:`<p>${p}</p>`).join('')}
  ${c.diff?`<h3>Die Unterschiede kurz</h3><div class="scroll"><table class="stack"><thead><tr><th>Thema</th><th class="s">☀ Sunniten</th><th class="h">☾ Schiiten</th></tr></thead><tbody>${DIFF.map(d=>`<tr><td><b>${d[0]}</b></td><td data-l="☀ Sunniten">${d[1]}</td><td data-l="☾ Schiiten">${d[2]}</td></tr>`).join('')}</tbody></table></div>`:''}
  ${c.lib?`<p><a class="btn" href="#bibliothek">Zur Hadith-Bibliothek →</a></p>`:''}
+ ${myBox(c.id)}
  ${c.mk?`<div class="merk pat" data-p="${c.p}">${plate(c)}<span><b>Merkbild:</b> ${c.mk}</span></div>`:''}
  <h3>Belege und Echtheit</h3><ul class="evl">${c.f.map(f=>`<li><span class="amp ${f[0]}">${AL[f[0]]}</span><b>${f[1]}</b><small>${f[2]}</small></li>`).join('')}</ul>
  <div class="pn">${navHTML(c)}</div></article></div>`;
@@ -4807,7 +4875,7 @@ const keys=Object.keys(ENT).sort((a,b)=>b.length-a.length);
 const RX=new RegExp(`(^|[^\\p{L}\\p{N}])(${keys.map(esc).join('|')})(?![\\p{L}\\p{N}])`,'u');
 const chapLinks=ids=>ids.map(i=>CH.find(c=>c.id===i)).filter(Boolean).map(c=>`<a href="#k-${c.id}">${c.t}</a>`).join('');
 function decorate(root){
- const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,th,h1,h3,h4,.amp,.nl,mark,.dc,.an')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,th,h1,h3,h4,.amp,.nl,mark,.dc,.an,summary,.mu')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);const used=new Set();
  nodes.forEach(n=>{
   const t=n.nodeValue.replace(/Muhammad(?![\s\u00a0]*ﷺ)(?![\p{L}])(?! (?:Abduh|Iqbal|Asad|Ahmad|XII|al-|ibn ))/gu,'Muhammad\u00a0ﷺ');
@@ -5182,6 +5250,7 @@ let IDX=null;
 function buildIdx(){IDX=[];
  CH.forEach(c=>IDX.push({g:'Kapitel',t:c.t,s:PART[c.p],txt:plain(c).join(' '),h:'#k-'+c.id,ch:c}));
  PERS.forEach(p=>IDX.push({g:'Personen',t:p[0],s:p[3],txt:[p[1].join(' '),p[4]].join(' '),h:'#p-'+slug(p[0]),al:p[1]}));
+ STIMMT.forEach(m=>IDX.push({g:'Stimmt das?',t:m.t,s:UR[m.u][0],txt:m.a,h:'#stimmt'}));
  LEX.forEach(l=>IDX.push({g:'Begriffe',t:l[0],s:l[1],txt:'',h:'#lexikon',lex:l[0]}));
  LIB.forEach(b=>IDX.push({g:'Bibliothek',t:b[0],s:b[1],txt:b[3],h:'#bibliothek'}));
  HAD.forEach(h=>IDX.push({g:'Hadithe',t:h[0],s:'Bekannter Hadith',txt:'',h:'#bibliothek'}));
@@ -5207,7 +5276,7 @@ let idx=0;const scrolls={};
 try{if(!history.state||typeof history.state.i!=='number')history.replaceState({i:0},'')}catch(e){}
 idx=(history.state&&history.state.i)||0;
 $('back').onclick=()=>{if(idx>0)history.back();else location.hash='start'};
-const TTL={start:'Zakiya',pfad:'Lernpfad',bibliothek:'Bibliothek',personen:'Personen',ki:'KI-Helfer',filme:'Filme',spiel:'Spiel & Quiz',quiz:'Quiz',lexikon:'Lexikon',quellen:'Quellen prüfen',stammbaum:'Stammbaum',zeitstrahl:'Zeitstrahl',karte:'Orte',person:'Person',film:'Lernfilm'};
+const TTL={start:'Zakiya',pfad:'Lernpfad',bibliothek:'Bibliothek',personen:'Personen',ki:'KI-Helfer',filme:'Filme',spiel:'Spiel & Quiz',quiz:'Quiz',lexikon:'Lexikon',quellen:'Quellen prüfen',stimmt:'Stimmt das?',stammbaum:'Stammbaum',zeitstrahl:'Zeitstrahl',karte:'Orte',person:'Person',film:'Lernfilm'};
 function route(){
  scrolls[idx]=scrollY;let back=false;
  try{const st=history.state;if(st&&typeof st.i==='number'){back=st.i<idx;idx=st.i}else{idx++;history.replaceState({i:idx},'')}}catch(e){}
@@ -5235,6 +5304,7 @@ function route(){
  if(v==='ki')renderKI();
  if(v==='stammbaum')renderTree();
  if(v==='zeitstrahl')renderZeit();
+ if(v==='stimmt')renderStimmt();
  if(v==='karte'){if(h==='karte')REGK='all';renderKarte()}
  if(back&&scrolls[idx]!=null&&!hl){const y=scrolls[idx];requestAnimationFrame(()=>window.scrollTo(0,y))}else if(!noTop)window.scrollTo(0,0);
 }
