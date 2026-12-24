@@ -18,7 +18,7 @@ Folge 1 ist fertig, dort gibt es alle Dateien. `drehbuch.de.txt` fehlt dort, wei
 ## Name und Datum
 `marke.json` enthält den Namen der Reihe und das Datum für Titel, Abspann und Clip-Ende. In den Texten stehen dafür Platzhalter wie `{name}`. Änderung = nur die Schrift-Szenen neu rendern, keine Credits.
 Jeder Clip endet mit: Titel, `clip_wo`, App-Name (Zakiya), Serie, `clip_wann`, Quellen, KI-Hinweis.
-**Bis zum Trailer (geplant 03.02.2027) kein Datum und kein Ramadan:** nicht im Clip, nicht im Kanalbanner, nicht in der App. In der App steuert das `termine:false` in `SERIE` (`app/inhalt.js`), am Tag des Trailers auf `true` stellen. Texte je Phase stehen in `marke.json` unter `clip_phasen`. Ausnahme: Im Abspann von Film 1 steht noch „Jeden Tag im Ramadan eine neue Folge“.
+**Bis zum Trailer (geplant 03.02.2027) kein Datum und kein Ramadan:** nicht im Clip, nicht im Kanalbanner, nicht in der App. In der App steuert das `termine:false` in `SERIE` (`app/inhalt.js`), am Tag des Trailers auf `true` stellen. Texte je Phase stehen in `marke.json` unter `clip_phasen`. Auch YouTube-Beschreibung und Schlagwörter ohne Datum und ohne „Ramadan 2027“. Film 1 hat seit 24.12.2026 einen Abspann ohne Ramadan (HD bei Higgsfield `3199d335-4cb6-4e3a-89a2-3dbd2f5cf780.mp4`). Die App spielt noch B3XhIsj077k (alter Abspann), bis die neue Fassung bei YouTube ist, frühestens 25.12.2026 ab 9 Uhr.
 
 ## In App und Internetseite einbauen
 In `app/inhalt.js` unter `SERIE` die Folge ergänzen: `film` und `clip` mit Links (klein, hd, bild), Dauer, Größe und `stand` (Datum der Fassung), dazu die Quellen in `q`. Danach prüfen, bauen, pushen. Startseite, Filmseite, Kapitel und Suche zeigen die Folge dann von selbst. Kleine Fassung: 720p, rund 6 MB pro Minute.
