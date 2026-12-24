@@ -543,7 +543,7 @@ blockquote{border-radius:20px}
 .neu:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .npl{width:46px;height:46px;border-radius:50%;background:#cfa548;display:grid;place-items:center;flex:none}.npl svg{width:20px;height:20px;fill:#14231c;margin-left:3px}
 .folge{background:var(--surf);border:1px solid color-mix(in srgb,var(--goldl) 35%,var(--line));border-radius:20px;overflow:hidden;margin:16px 0}
-.vid{display:block;width:100%;background:#0a1224;border:0}.vid.quer{aspect-ratio:16/9}.vid.hoch{aspect-ratio:9/16}
+.vid{display:block;position:relative;overflow:hidden;width:100%;background:#0a1224}.vid video{position:absolute;inset:0;width:100%;height:100%;display:block}.vplay{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0 0 14px 14px;background:none;cursor:pointer;display:grid;place-content:end start}.vplay[hidden]{display:none}.vplay .npl{width:60px;height:60px;box-shadow:0 4px 18px rgba(0,0,0,.45)}.vplay:focus-visible{outline:3px solid #cfa548;outline-offset:-5px}.vid.quer{aspect-ratio:16/9}.vid.hoch{aspect-ratio:9/16}
 .vid.aus{display:grid;place-content:center;justify-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;text-align:center;padding:16px;background:linear-gradient(#0a1224,#3a3148)}
 .ftxt{padding:14px 18px 16px}.ftxt small{color:var(--mut);font-weight:600;font-size:14px}.ftxt h3{margin:.1em 0 .25em}.ftxt p{margin:.3em 0;font-size:16px}
 .flinks{display:flex;flex-wrap:wrap;gap:0 20px}.flinks a{display:inline-flex;align-items:center;min-height:44px}
@@ -1075,7 +1075,7 @@ function renderLib(){
 /* Filme */
 const fmin=f=>Math.max(1,Math.round(f.scenes.reduce((a,s)=>a+fdur(s),0)/60));
 const WEB='https://mfshaham.github.io/islam-verstehen/';
-function vidHTML(v,cls,name){return window.claude?`<a class="vid ${cls} aus" href="${WEB}#filme" target="_blank" rel="noopener"><span class="npl">${PLI}</span><span>Auf der Internetseite ansehen</span></a>`:`<video class="vid ${cls}" controls playsinline preload="none" poster="${v.bild}" src="${v.klein}" aria-label="${name}"></video><p class="verr" hidden>Das Video lädt gerade nicht. Prüfe dein Internet oder <a href="${v.klein}">öffne es direkt</a>.</p>`}
+function vidHTML(v,cls,name){return window.claude?`<a class="vid ${cls} aus" href="${WEB}#filme" target="_blank" rel="noopener"><span class="npl">${PLI}</span><span>Auf der Internetseite ansehen</span></a>`:`<div class="vid ${cls}"><video playsinline preload="none" poster="${v.bild}" src="${v.klein}" aria-label="${name}"></video><button type="button" class="vplay" aria-label="${name} abspielen"><span class="npl">${PLI}</span></button></div><p class="verr" hidden>Das Video lädt gerade nicht. Prüfe dein Internet oder <a href="${v.klein}">öffne es direkt</a>.</p>`}
 function renderFilmList(){
  const heute=new Date().toLocaleDateString('sv-SE'),da=SERIE.folgen.filter(f=>f.film).reverse(),bald=SERIE.folgen.filter(f=>!f.film);
  const los=dmy(SERIE.start);
@@ -1084,7 +1084,7 @@ function renderFilmList(){
  ${f.clip?`<div class="folge hoch">${vidHTML(f.clip,'hoch','Kurzclip: '+f.clip.t)}<div class="ftxt"><small>Kurzclip zu Folge ${f.nr}</small><h3>${f.clip.t}</h3><p>${f.clip.dauer} Minuten, im Hochformat mit Untertiteln. Neueste Fassung vom ${dmy(f.clip.stand)}.</p><p class="flinks"><a href="${f.clip.hd}" target="_blank" rel="noopener">In HD ansehen (${f.clip.hdmb} MB)</a></p></div></div>`:''}`).join('')}
  ${bald.length?`<h3>Demnächst</h3><ol class="bald">${bald.map(f=>`<li><span>${f.datum>heute?dmy(f.datum,1):'bald'}</span><b>Folge ${f.nr}: ${f.t}</b></li>`).join('')}</ol><p class="fq">Der Ramadan beginnt mit dem Neumond. Die Termine können sich um einen Tag verschieben.</p>`:''}
  <h2 style="margin-top:1.6em">Lernfilme</h2><p style="margin-top:0">Kurze animierte Kapitel mit Erzähler. Nur Symbole, ohne Menschen und Gesichter.</p><div class="fgrid">${Object.entries(FILMS).sort((a,b)=>CH.findIndex(x=>x.id===a[1].ch)-CH.findIndex(x=>x.id===b[1].ch)).map(([k,f])=>{const c=CH.find(x=>x.id===f.ch);return `<a class="fcard pat" data-p="${c.p}" href="#film-${k}">${plate(c)}<span class="pl" aria-hidden="true">${PLI}</span><span class="ft"><b>${f.t}</b><small>${f.scenes.length} Szenen, etwa ${fmin(f)} Minuten</small></span></a>`}).join('')}</div>`;
- const vs=$('filmList').querySelectorAll('video');vs.forEach(v=>{v.onplay=()=>{v.nextElementSibling.hidden=true;stopSpeak();vs.forEach(o=>o!==v&&o.pause())};v.onerror=()=>{v.nextElementSibling.hidden=false}});
+ const vs=$('filmList').querySelectorAll('video');vs.forEach(v=>{const b=v.nextElementSibling,er=v.parentNode.nextElementSibling;b.onclick=()=>{v.controls=true;b.hidden=true;er.hidden=true;stopSpeak();vs.forEach(o=>o!==v&&o.pause());v.play().catch(()=>{});v.focus()};v.onplay=()=>{b.hidden=true;vs.forEach(o=>o!==v&&o.pause())};v.onerror=()=>{er.hidden=false}});
 }
 let FK='',fi=0,fplay=false,ftok=0;
 function sayLine(text){text=text.replace(/ﷺ/g,', sallallahu alaihi wa sallam,').replace(/[\u0600-\u06FF]+/g,' ');return new Promise(res=>{let ok=false;const done=()=>{if(ok)return;ok=true;clearTimeout(t);res()};const t=setTimeout(done,text.split(' ').length*650+5000);
