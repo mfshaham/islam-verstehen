@@ -4844,7 +4844,7 @@ function navHTML(c){
 const PL={};
 const plain=c=>PL[c.id]||(PL[c.id]=[...c.s,c.mk||'',...c.f.map(f=>f[1]+': '+f[2])].map(t=>{const d=document.createElement('div');d.innerHTML=t;return d.textContent.replace(/\s+/g,' ').trim()}).filter(Boolean));
 /* Stimmt das? Bekannte Behauptungen mit Einordnung */
-const UR={ja:['Stimmt','Sicher belegt.'],halb:['Halb wahr oder unsicher','Ein Teil stimmt, oder die Gelehrten sind sich nicht einig.'],bibel:['Bibel und Christentum','So steht es in der Bibel oder in christlicher Tradition, nicht im Koran.'],schwach:['Schwach oder erfunden','Wird als alter Bericht erzählt, hält der Prüfung aber nicht stand.'],volk:['Volksmund und Kultur','Erzählungen, Bräuche und Gerüchte ohne Grundlage im Islam.']};
+const UR={ja:['Stimmt','Sicher belegt.'],halb:['Halb wahr oder unsicher','Ein Teil stimmt, oder die Gelehrten sind sich nicht einig.'],bibel:['Bibel und Christentum','So steht es in der Bibel oder in christlicher Tradition, nicht im Koran.'],schwach:['Schwach oder erfunden','Wird als alter Bericht erzählt, hält der Prüfung aber nicht stand.'],volk:['Gerücht oder Brauch','Volksmund, Kultur und falsche Vorstellungen ohne Grundlage im Islam.']};
 const myth=(m,k)=>`<details class="my" data-u="${m.u}"><summary><b>„${m.t.replace(/„/g,'‚').replace(/“/g,'‘')}“</b></summary><div><span class="mu">${UR[m.u][0]}</span><p>${m.a}</p><small>${m.q}${k?` · <a href="#k-${m.ch}">Zum Kapitel</a>`:''}</small></div></details>`;
 const myBox=id=>{const L=STIMMT.filter(m=>m.ch===id);return L.length?`<h3>Stimmt das?</h3><p class="note">Das hört man oft. Tipp drauf und sieh, woher es kommt.</p>${L.map(m=>myth(m)).join('')}<p class="mya"><a href="#stimmt">Alle ${STIMMT.length} ansehen</a></p>`:''};
 let myf='alle';
