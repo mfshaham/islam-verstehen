@@ -3824,10 +3824,11 @@ const STIMMT=[
 {ch:'heute',u:'volk',t:'Zwangsheirat gehört zum Islam.',a:'Eine Frau namens Khansa wurde gegen ihren Willen verheiratet. Der Prophet erklärte die Ehe für ungültig. Er sagte auch: Man muss die Frau vorher fragen. Manche alten Rechtsschulen gaben dem Vater trotzdem mehr Macht. Zwang kommt heute vor allem aus Familientraditionen.',q:`${B(5138)}, ${B(5136)}`},
 {ch:'heute',u:'volk',t:'Neil Armstrong hörte auf dem Mond den Gebetsruf und wurde Muslim.',a:'Ein modernes Gerücht. Armstrong hat es selbst verneint. 1983 ließ er es sogar über das US-Außenministerium richtigstellen.',q:'<a href="https://www.armstrongmuseum.org/10-myths-about-neil-armstrong">Armstrong-Museum</a>'}];
 const FB='https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/';
-const SERIE={name:'Spuren des Lichts',start:'2027-02-07',folgen:[
+/* termine:false = App verrät keine Daten und kein Ramadan. Am Tag des Trailers (geplant 03.02.2027) auf true stellen. */
+const SERIE={name:'Spuren des Lichts',start:'2027-02-07',termine:false,folgen:[
 {nr:1,t:'Adam und Hawwa',ch:'adam',datum:'2027-02-07',
  film:{yt:'B3XhIsj077k',stand:'2026-12-24',dauer:'4:54',mb:154,klein:FB+'08dda3e2-a52a-44c5-8baf-4bec03c19448.mp4',hd:FB+'08dda3e2-a52a-44c5-8baf-4bec03c19448.mp4',hdmb:154,bild:'https://mfshaham.github.io/islam-verstehen/film-1.jpg'},
- clip:{yt:'VRWs9XqH-Ts',t:'Der erste Feind des Menschen',stand:'2026-12-24',dauer:'0:58',mb:38,klein:FB+'8410de5b-607d-4ac1-a7eb-4332f6672bef.mp4',hd:FB+'8410de5b-607d-4ac1-a7eb-4332f6672bef.mp4',hdmb:38,bild:'https://mfshaham.github.io/islam-verstehen/clip-1.jpg'},
+ clip:{t:'Der erste Feind des Menschen',stand:'2026-12-24',dauer:'0:58',mb:38,klein:FB+'867c1883-1ad6-4d72-bd8f-23ecbb1417e2.mp4',hd:FB+'867c1883-1ad6-4d72-bd8f-23ecbb1417e2.mp4',hdmb:38,bild:'https://mfshaham.github.io/islam-verstehen/clip-1.jpg'},
  q:'Koran 2:30–39, 7:11–25, 15:29, 18:50, 20:115–123, 39:6. Hadith: Abu Dawud 4693, Bukhari 3326.'},
 {nr:2,t:'Die zwei Söhne Adams',ch:'adam',datum:'2027-02-08'},
 {nr:3,t:'Nuh und die Arche',ch:'nuh',datum:'2027-02-09'},

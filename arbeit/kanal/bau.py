@@ -20,7 +20,7 @@ banner=f'''<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440"><d
 {huegel(1130,40,3,"#3a3550")}{huegel(1185,46,5,"#1d2036")}{huegel(1260,40,9,"#0a0e1d")}
 <g text-anchor="middle"><text x="1280" y="705" font-family="Cinzel" font-size="190" letter-spacing="14" fill="url(#g)">ZAKIYA</text>
 <text x="1280" y="800" font-family="Cinzel" font-size="60" letter-spacing="4" fill="#fdf3dc">Spuren des Lichts</text>
-<text x="1280" y="878" font-family="Mont" font-size="42" fill="#fff">Ab 7. Februar jeden Tag eine Folge</text></g></svg>'''
+<text x="1280" y="878" font-family="Mont" font-size="42" fill="#fff">Die ganze Geschichte kommt bald</text></g></svg>'''
 with sync_playwright() as p:
     b=p.chromium.launch()
     for n,s,w,h in(('Zakiya Kanalbild.png',bild,800,800),('Zakiya Banner.png',banner,2560,1440)):

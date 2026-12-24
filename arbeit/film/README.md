@@ -17,7 +17,8 @@ Folge 1 ist fertig, dort gibt es alle Dateien. `drehbuch.de.txt` fehlt dort, wei
 
 ## Name und Datum
 `marke.json` enthält den Namen der Reihe und das Datum für Titel, Abspann und Clip-Ende. In den Texten stehen dafür Platzhalter wie `{name}`. Änderung = nur die Schrift-Szenen neu rendern, keine Credits.
-Jeder Clip endet mit: Titel, wo der ganze Film läuft, App-Name (Zakiya), Serie, Datum, Quellen, KI-Hinweis.
+Jeder Clip endet mit: Titel, `clip_wo`, App-Name (Zakiya), Serie, `clip_wann`, Quellen, KI-Hinweis.
+**Bis zum Trailer (geplant 03.02.2027) kein Datum und kein Ramadan:** nicht im Clip, nicht im Kanalbanner, nicht in der App. In der App steuert das `termine:false` in `SERIE` (`app/inhalt.js`), am Tag des Trailers auf `true` stellen. Texte je Phase stehen in `marke.json` unter `clip_phasen`. Ausnahme: Im Abspann von Film 1 steht noch „Jeden Tag im Ramadan eine neue Folge“.
 
 ## In App und Internetseite einbauen
 In `app/inhalt.js` unter `SERIE` die Folge ergänzen: `film` und `clip` mit Links (klein, hd, bild), Dauer, Größe und `stand` (Datum der Fassung), dazu die Quellen in `q`. Danach prüfen, bauen, pushen. Startseite, Filmseite, Kapitel und Suche zeigen die Folge dann von selbst. Kleine Fassung: 720p, rund 6 MB pro Minute.
@@ -43,7 +44,7 @@ Ob die Links auf Dauer halten, ist nicht zugesichert: Der Nutzer lädt jedes ZIP
 - Folge 1: https://www.youtube.com/watch?v=B3XhIsj077k (Fassung 2 mit „Soll ich dir“, nicht gelistet; die alte Fassung 2PGxAK1Rzts löscht der Nutzer selbst, Kanal @mfshaham, wird evtl. in Zakiya umbenannt).
 - Ablauf pro Folge: HD-Datei mit vidIQ importieren, Entwurf mit Titel, Kapiteln, Quellen, KI-Hinweis und Vorschaubild anlegen, Nutzer fragt man nach Freigabe und Sichtbarkeit, veröffentlichen (kostenlos, 3 Uploads am Tag). Dann in `app/inhalt.js` bei der Folge `film.yt` eintragen und mit `arbeit/kanal/karte.py` das Titelbild `app/film-<nr>.jpg` bauen.
 - Die App zeigt `film.yt` als YouTube-Spieler, erst nach dem Antippen geladen. `klein` und `hd` (Higgsfield) sind nur noch Reserve.
-- Clip zu Folge 1: https://www.youtube.com/watch?v=VRWs9XqH-Ts (alte Fassung mit „euch“ und Datum am Ende; die korrigierte Fassung wartet auf ein neues Ende ohne Datum, siehe Projektplan Version 5; nicht gelistet, der Nutzer will ihn später als Short öffentlich machen). Clips bekommen `clip.yt` und das Titelbild `app/clip-<nr>.jpg` aus `arbeit/kanal/karte_hoch.py`.
+- Clip zu Folge 1: neue Fassung vom 24.12.2026 mit „dir“ und Ende ohne Datum. HD bei Higgsfield `867c1883-1ad6-4d72-bd8f-23ecbb1417e2.mp4`, vidIQ-Entwurf c7003c8d-ae6f-4cad-85ff-6e661c486a12 (nicht gelistet), wartet auf Freigabe des Nutzers. Die App spielt so lange die Higgsfield-Datei. Nach dem Hochladen `clip.yt` in `SERIE` eintragen. Die alte Fassung https://www.youtube.com/watch?v=VRWs9XqH-Ts („euch“, Datum am Ende) nicht mehr verwenden. Clips bekommen `clip.yt` und das Titelbild `app/clip-<nr>.jpg` aus `arbeit/kanal/karte_hoch.py`.
 - Lernfilme: Sobald eine Folge mit `film` eingetragen ist, blendet die App den alten Lernfilm zum selben Kapitel von selbst aus (Wunsch des Nutzers vom 24.12.2026: Filme ersetzen die Lernfilme). Die Daten bleiben in `FILMS`.
 
 ## Mehrere Sprachen auf YouTube
