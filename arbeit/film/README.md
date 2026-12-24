@@ -53,6 +53,13 @@ Ob die Links auf Dauer halten, ist nicht zugesichert: Der Nutzer lädt jedes ZIP
 - Neue Sprache: `text/<sprache>.json` übersetzen, prüfen lassen, Stimme erzeugen (etwa 2,5 Credits pro Minute), mit den vorhandenen Geräuschen mischen, Tonspur in Länge des Films ausgeben.
 - Stand 24.12.2026: Deutsche und englische Untertitel für Folge 1 sind fertig (`01-adam/untertitel/`), noch nicht bei YouTube hochgeladen und noch nicht von einem Kenner geprüft. Englischer Serienname: „Traces of Light“. Weitere Sprachen hat der Nutzer auf später verschoben, nicht von selbst weitermachen.
 
+## „Stimmt das?“ in jedem Film (Wunsch des Nutzers vom 24.12.2026)
+- Kurz vor der Lehre und der Vorschau kommt eine eigene Szene „Stimmt das?“ (25 bis 50 Sekunden): 1 bis 3 bekannte Behauptungen zur Folge, ehrlich eingeordnet (stimmt, halb wahr, Bibel, schwach oder erfunden, Volksmund).
+- Wiederkehrendes Bild: altes offenes Buch im Lampenlicht, goldener Funke. Der Stempel mit dem Urteil kommt beim Schnitt dazu, nie aus der KI. Das Grundbild kann für alle Folgen gleich bleiben (spart Credits).
+- Die passenden Behauptungen stehen geprüft in `app/inhalt.js` unter `STIMMT` (nach Kapitel). Neue immer zuerst dort prüfen und eintragen, dann ins Drehbuch.
+- Drin in den Drehbüchern: Folge 2 (Streit um eine Frau, Hawwa und die Rippe), 3 (Ararat, Name des Sohnes), 4 (Gecko, Namrud), 5 (Ismail oder Ishaq).
+- Folge 1 hat die Szene noch nicht. Vorschlag für später, zwischen „Die Reue“ und „Die Erde“, etwa 1,2 Credits: „Stimmt das? Viele denken: Es war ein Apfel. Doch den nennt weder der Koran noch die Bibel. Und war Hawwa schuld? In der Bibel isst sie zuerst. Der Koran sagt: Der Satan flüsterte beiden zu. Beide aßen. Und beide bereuten.“ Erst nach Freigabe des Nutzers, danach neuer Upload und neue Zeiten.
+
 ## Prüfung am 24.12.2026 (alle fünf Folgen gegen Koran, Hadith und Ibn Kathir)
 - Erledigt am 24.12.2026: Satz 6.03 heißt in Film und Clip jetzt „Soll ich dir den Baum der Ewigkeit zeigen?“ (Koran 20:120, der Satan spricht Adam allein an). Neue Aufnahme 0,46 Credits, Bild unverändert, nur 2,8 Sekunden Ton getauscht. In der Bau-Umgebung: voice/6_neu.wav, flicken.py.
 - Feinheit in Folge 1, Satz 4.14: Iblis bittet um Aufschub bis zur Auferstehung (7:14), gewährt wird er „bis zum Tag der bekannten Zeit“ (15:37–38, 38:80–81). So lassen oder bei einer neuen Aufnahme ändern in „und er bekommt Aufschub“.

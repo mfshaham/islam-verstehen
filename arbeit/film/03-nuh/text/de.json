@@ -9,7 +9,9 @@
   "5": "Das Schiff",
   "6": "Die Flut",
   "7": "Der Sohn",
-  "8": "Der Friede"
+  "8": "Der Friede",
+  "9": "Stimmt das?",
+  "10": "Der Ruf"
  },
  "saetze": {
   "1.01": "Wellen, hoch wie Berge.",
@@ -140,16 +142,25 @@
   "8.12": "Er sollte rufen, nicht zwingen.",
   "8.13": "Bis heute steht im Koran:",
   "8.14": "Friede sei auf Nuh in allen Welten.",
-  "8.15": "Vielleicht kennst du das.",
-  "8.16": "Du sagst das Richtige, und keiner hört zu.",
-  "8.17": "Dann denk an Nuh.",
-  "8.18": "Zähl nicht, wie viele dir folgen.",
-  "8.19": "Frag dich, ob du das Richtige tust.",
-  "8.20": "Und lange nach ihm steht wieder einer ganz allein vor seinem Volk.",
-  "8.21": "Vor ihm lodert ein Feuer.",
-  "8.22": "Und sie wollen ihn hineinwerfen.",
-  "8.23": "Sein Name:",
-  "8.24": "Ibrahim."
+  "9.01": "Stimmt das?",
+  "9.02": "Viele sagen:",
+  "9.03": "Die Arche liegt auf dem Berg Ararat.",
+  "9.04": "Das kommt aus der Bibel.",
+  "9.05": "Der Koran nennt einen anderen Berg:",
+  "9.06": "Dschudi.",
+  "9.07": "Und wie hieß der Sohn?",
+  "9.08": "Der Koran nennt keinen Namen.",
+  "9.09": "Spätere Gelehrte nennen ihn Yam.",
+  "10.01": "Vielleicht kennst du das.",
+  "10.02": "Du sagst das Richtige, und keiner hört zu.",
+  "10.03": "Dann denk an Nuh.",
+  "10.04": "Zähl nicht, wie viele dir folgen.",
+  "10.05": "Frag dich, ob du das Richtige tust.",
+  "10.06": "Und lange nach ihm steht wieder einer ganz allein vor seinem Volk.",
+  "10.07": "Vor ihm lodert ein Feuer.",
+  "10.08": "Und sie wollen ihn hineinwerfen.",
+  "10.09": "Sein Name:",
+  "10.10": "Ibrahim."
  },
  "clip_haken": "Sein eigener Sohn hörte nicht"
 }

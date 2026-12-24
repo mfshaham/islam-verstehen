@@ -219,10 +219,10 @@
   {
    "id": "8",
    "plan_start": 362.0,
-   "plan_ende": 438.7,
-   "bild": "Die Wolken reißen auf, das Schiff liegt auf einem Berg, erstes Grün. Kurz ein Jugendlicher von heute allein auf einer Bank, von hinten. Am Ende Feuerschein in der Nacht und eine Figur im Umhang davor.",
-   "ton": "Tropfen, Vögel, leichter Wind. Zum Schluss knisterndes Feuer.",
-   "quelle": "Koran 11:44, 11:48, 11:28, 37:79. Vorschau auf Folge 4: Koran 21:68, 37:97",
+   "plan_ende": 402.7,
+   "bild": "Die Wolken reißen auf, das Schiff liegt auf einem Berg, erstes Grün. Nuh von hinten schaut ins Tal.",
+   "ton": "Tropfen, Vögel, leichter Wind.",
+   "quelle": "Koran 11:44, 11:48, 11:28, 37:79",
    "saetze": [
     "8.01",
     "8.02",
@@ -237,17 +237,46 @@
     "8.11",
     "8.12",
     "8.13",
-    "8.14",
-    "8.15",
-    "8.16",
-    "8.17",
-    "8.18",
-    "8.19",
-    "8.20",
-    "8.21",
-    "8.22",
-    "8.23",
-    "8.24"
+    "8.14"
+   ]
+  },
+  {
+   "id": "9",
+   "plan_start": 402.7,
+   "plan_ende": 428.0,
+   "bild": "Ein altes Buch liegt offen im warmen Licht einer Lampe, Staub glitzert. Beim Satz „Stimmt das?“ löst sich ein goldener Funke und wandert über die Seiten. Keine lesbare Schrift. Dazu als Einblendung (vom Schnitt, nicht von der KI) ein Stempel: erst „Bibel“, dann „Spätere Erzählung“.",
+   "ton": "Geräusche werden leise, eine Seite wird umgeblättert, feines Knistern der Lampe.",
+   "quelle": "Koran 11:44; 1. Mose 8,4; Ibn Kathir zu 11:42",
+   "saetze": [
+    "9.01",
+    "9.02",
+    "9.03",
+    "9.04",
+    "9.05",
+    "9.06",
+    "9.07",
+    "9.08",
+    "9.09"
+   ]
+  },
+  {
+   "id": "10",
+   "plan_start": 428.0,
+   "plan_ende": 464.0,
+   "bild": "Ein Jugendlicher von heute allein auf einer Bank, von hinten. Am Ende Feuerschein in der Nacht und eine Figur im Umhang davor.",
+   "ton": "Leiser Wind, ferne Stimmen. Zum Schluss knisterndes Feuer.",
+   "quelle": "Vorschau auf Folge 4: Koran 21:68, 37:97",
+   "saetze": [
+    "10.01",
+    "10.02",
+    "10.03",
+    "10.04",
+    "10.05",
+    "10.06",
+    "10.07",
+    "10.08",
+    "10.09",
+    "10.10"
    ]
   }
  ]

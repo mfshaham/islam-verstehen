@@ -29,8 +29,8 @@
    "6.09",
    "6.10",
    "6.11",
-   "8.12",
-   "8.13"
+   "9.12",
+   "9.13"
   ]
  },
  "szenen": [
@@ -213,10 +213,10 @@
   {
    "id": "8",
    "plan_start": 345.3,
-   "plan_ende": 413.3,
-   "bild": "Ibrahim von hinten auf einem Weg in die Weite, Morgenlicht. Kurz ein Jugendlicher von heute allein auf einem Schulhof, von hinten. Am Ende ein leeres, helles Tal mit zwei fernen Umrissen.",
-   "ton": "Wind, Schritte auf Sand. Kurz ein Schulhof. Zum Schluss nur heißer Wind.",
-   "quelle": "Koran 37:99, 29:26, Bukhari 4563. Vorschau auf Folge 5: Bukhari 3364",
+   "plan_ende": 378.0,
+   "bild": "Ein altes Buch liegt offen im warmen Licht einer Lampe, Staub glitzert. Beim Satz „Stimmt das?“ löst sich ein goldener Funke und wandert über die Seiten. Keine lesbare Schrift. Dazu als Einblendung (vom Schnitt, nicht von der KI) ein Stempel: erst „Stimmt“, dann „Spätere Erzählung“.",
+   "ton": "Geräusche werden leise, eine Seite wird umgeblättert, feines Knistern der Lampe.",
+   "quelle": "Bukhari 3359; Koran 2:258",
    "saetze": [
     "8.01",
     "8.02",
@@ -227,17 +227,37 @@
     "8.07",
     "8.08",
     "8.09",
-    "8.10",
-    "8.11",
-    "8.12",
-    "8.13",
-    "8.14",
-    "8.15",
-    "8.16",
-    "8.17",
-    "8.18",
-    "8.19",
-    "8.20"
+    "8.10"
+   ]
+  },
+  {
+   "id": "9",
+   "plan_start": 378.0,
+   "plan_ende": 446.0,
+   "bild": "Ibrahim von hinten auf einem Weg in die Weite, Morgenlicht. Kurz ein Jugendlicher von heute allein auf einem Schulhof, von hinten. Am Ende ein leeres, helles Tal mit zwei fernen Umrissen.",
+   "ton": "Wind, Schritte auf Sand. Kurz ein Schulhof. Zum Schluss nur heißer Wind.",
+   "quelle": "Koran 37:99, 29:26, Bukhari 4563. Vorschau auf Folge 5: Bukhari 3364",
+   "saetze": [
+    "9.01",
+    "9.02",
+    "9.03",
+    "9.04",
+    "9.05",
+    "9.06",
+    "9.07",
+    "9.08",
+    "9.09",
+    "9.10",
+    "9.11",
+    "9.12",
+    "9.13",
+    "9.14",
+    "9.15",
+    "9.16",
+    "9.17",
+    "9.18",
+    "9.19",
+    "9.20"
    ]
   }
  ]
