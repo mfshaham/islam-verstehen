@@ -1,0 +1,26 @@
+{
+ "before": "gabelung",
+ "p": "k",
+ "y": "629–642",
+ "e": "fahne",
+ "t": "Chalid ibn al-Walid: Das Schwert Gottes",
+ "mk": "Die Fahne von Mu'ta: Drei trugen sie und fielen, dann hob Chalid sie auf.",
+ "cq": [
+  "Was sagte der Prophet, als Chalid bei den Banu Dschadhima falsch gehandelt hatte?",
+  [
+   "Er schwieg dazu",
+   "„O Gott, ich habe nichts zu tun mit dem, was Chalid getan hat“",
+   "Er lobte ihn trotzdem"
+  ],
+  1,
+  "Buchari 4339."
+ ],
+ "kg": [
+  "Chalid kämpfte bei Uhud gegen die Muslime und wurde später selbst Muslim.",
+  "Bei Mu'ta nahm er die Fahne auf, seitdem heißt er „Schwert Gottes“.",
+  "Er machte schwere Fehler, und als Umar ihn absetzte, kämpfte er unter einem anderen weiter."
+ ],
+ "f": "['g','Der Prophet berichtet unter Tränen von Mu\\'ta',`${B(4262)}, ${B(3757)}, ${B(3063)}`],['g','Chalid bei Hudaibiya',B(2731)],['y','Der Brief des Bruders, der Weg nach Medina','al-Waqidi, bei al-Baihaqi und Ibn Kathir, al-Bidaya'],['g','„Der Islam löscht aus, was davor war“ (zu Amr)',M(121)],['g','Drei Anführer, Dschafars Wunden',`${B(4260)}, ${B(4261)}`],['g','Chalid nimmt die Fahne ohne Befehl',B(1246)],['g','Neun zerbrochene Schwerter',B(4265)],['y','Heeresgrößen und Rückzug bei Mu\\'ta','Ibn Ischaq, al-Waqidi; die riesigen Zahlen halten Historiker für übertrieben'],['g','Ein Schwert Gottes',T(3846)],['g','Die Banu Dschadhima, Ibn Umar verweigert den Befehl',`${B(4339)}, ${B(7189)}`],['y','Ali zahlt Entschädigung','Ibn Ischaq, Sira'],['g','Keine Frau und keinen Arbeiter töten',`${AD(2669)}, ${IM(2842)}`],['g','Al-Yamama: siebzig Ansar, die Koran-Sammlung',`${B(4078)}, ${B(4986)}`],['g','Wahschi und Musailima',B(4072)],['y','Der Marsch durch die Wüste','at-Tabari, al-Baladhuri; Weg und Einzelheiten umstritten'],['y','Yarmuk, August 636',E('Battle of the Yarmuk')],['y','Umars Brief: „nicht aus Zorn“','at-Tabari, nach Saif ibn Umar'],['g','Abu Ubaida, der Treuhänder',B(3744)],['y','Die Worte auf dem Sterbebett; Homs oder Medina','Ibn Abd al-Barr, Ibn Asakir'],['g','Rüstungen für Gottes Sache gestiftet',B(1468)],['g','Umar lässt die Frauen weinen',`Überschrift vor ${B(1291)}`],['y','Malik ibn Nuwaira',E('Malik ibn Nuwayra')]",
+ "id": "chalid",
+ "story": "arbeit/roman/chalid.txt"
+}

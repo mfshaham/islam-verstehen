@@ -1,4 +1,4 @@
-# Fahrplan „Islam verstehen“ (Stand 22.12.2026)
+# Fahrplan „Islam verstehen“ (Stand 24.12.2026)
 
 ## Erledigt
 - Satz-für-Satz-Prüfung aller Inhalte (Dez. 2026)
@@ -11,6 +11,10 @@
 - Schiiten-Pfad neu erzählt (ghadir-schia, ali-imam, hasan-imam, husain, imame, ghaiba, iran): Einstieg mitten im Geschehen, Rückblende, Cliffhanger; neue Szenen aus Buchari 7207, 3671, 7300, 2704, 3753, Ibn Madscha 144, Muslim 1218a, al-Masudi. Korrigiert: Tabakvertrag war 1890 (Gutachten 1891, Ende 1892)
 - Endzeit-Pfad neu erzählt (tod-grab, zeichen, mahdi, daddschal, gericht, paradies): gleicher Aufbau; neue Szenen aus Buchari 1283, 1337, 1354, 1882, 2441, 2809, 3176, 3595, 3688, Muslim 187, 2807, 2884, 2942a, Tirmidhi 2308, Abu Dawud 4286 (schwach), Mekka 1979 ausführlicher
 
+- Neuer Teil 3 „Gefährten und Schlachten“ (Kennung k): badr, uhud, graben (mit Salmans Weg), chalid; Quellen gegen Buchari/Muslim/Tirmidhi-Texte und Koran geprüft; Personen, Quiz, Zeitstrahl, Karte, Lexikon ergänzt. Teile danach neu nummeriert (Weggabelung 4, Heute 5, Alltag 6, Endzeit 7)
+
 ## Nächste Schritte (bei „weiter“ der Reihe nach)
-1. Weitere Kapitel-Ideen: Abu Dharr in ar-Rabadha, Salman auf der Suche nach der Wahrheit (Musnad Ahmad, Kette prüfen), Thumama ibn Uthal (Buchari 4372)
-2. Gesamttest, bauen, veröffentlichen
+1. Teil 3 ausbauen: Bilal, Hamza, Musab ibn Umair, Mu'ta/Dschafar, Hunain und Tabuk, Abu Huraira, Thumama ibn Uthal (Buchari 4372), Abu Dharr
+2. Kalifen-Kapitel (abu-bakr, umar, uthman, ali-kalif) weiter ausbauen
+3. Anime-Filme (Ramadan 2027) in die App einbauen, sobald fertig
+4. Gesamttest, bauen, veröffentlichen

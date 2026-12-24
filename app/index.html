@@ -68,6 +68,7 @@ body.typing .nav{display:none}
 .toast[hidden]{display:none}
 [data-p=p]{--eb:#f4e2d6;--ei:#6e3a22;--el:#fffaf6;--ea:#b8402f;--d1:#9b5b3a;--d2:#351a0f}
 [data-p=m]{--eb:#dcefe5;--ei:#145238;--el:#fff;--ea:#b8402f;--d1:#1f6e50;--d2:#0a2a1e}
+[data-p=k]{--eb:#dde8f3;--ei:#1f3f60;--el:#fff;--ea:#b8402f;--d1:#34597f;--d2:#0f1f33}
 [data-p=g]{--eb:#e9e3ef;--ei:#4a3a5a;--el:#fff;--ea:#b8402f;--d1:#5b4a6b;--d2:#1e1726}
 [data-p=s]{--eb:#f6ead0;--ei:#7a520c;--el:#fffdf6;--ea:#b8402f;--d1:#9c6b14;--d2:#3e2605}
 [data-p=h]{--eb:#d5f0ec;--ei:#0b6e69;--el:#fff;--ea:#b8402f;--d1:#0e7a76;--d2:#042a29}
@@ -561,7 +562,7 @@ blockquote{border-radius:20px}
 
 <main id="main">
 <section class="view" id="v-start">
-<div class="home pat" data-p="m"><div class="wrap homeg"><span id="homePlate" style="display:contents"></span><p class="sal" lang="ar">السلام عليكم</p><h1>Die ganze Geschichte des Islams</h1><p>Von Adam bis heute: die Propheten, das Leben Mohammeds ﷺ, zwei Wege nach 632, der Glaube im Alltag und das Ende der Zeit.</p></div></div>
+<div class="home pat" data-p="m"><div class="wrap homeg"><span id="homePlate" style="display:contents"></span><p class="sal" lang="ar">السلام عليكم</p><h1>Die ganze Geschichte des Islams</h1><p>Von Adam bis heute: die Propheten, das Leben Mohammeds ﷺ, seine Gefährten und die Schlachten, zwei Wege nach 632, der Glaube im Alltag und das Ende der Zeit.</p></div></div>
 <div class="wrap cont"><a class="contc" id="contc" href="#k-islam"></a></div>
 <div class="wrap"><figure class="daily" id="daily"></figure></div>
 <div class="wrap sec">
@@ -649,15 +650,15 @@ blockquote{border-radius:20px}
 const {CH,EMB,LEX,QZ,DIFF,PERS,LIB,DE,HAD,FILMS,DAY}=window.INHALT;
 const $=id=>document.getElementById(id);
 const AL={g:'sicher',y:'umstritten',r:'schwach'};
-const PART={p:'Teil 1: Die Propheten',m:'Teil 2: Der Prophet Mohammed ﷺ',g:'Teil 3: Die Weggabelung',s:'☀ Pfad der Sunniten',h:'☾ Pfad der Schiiten',z:'Teil 4: Heute',a:'Teil 5: Glaube im Alltag',e:'Teil 6: Das Ende der Zeit'};
+const PART={p:'Teil 1: Die Propheten',m:'Teil 2: Der Prophet Mohammed ﷺ',k:'Teil 3: Gefährten und Schlachten',g:'Teil 4: Die Weggabelung',s:'☀ Pfad der Sunniten',h:'☾ Pfad der Schiiten',z:'Teil 5: Heute',a:'Teil 6: Glaube im Alltag',e:'Teil 7: Das Ende der Zeit'};
 const GR={prophet:['Propheten und ihre Familien','p'],familie:['Familie des Propheten','m'],frau:['Frauen des Propheten','m'],gefaehrte:['Gefährten','s'],imam:['Imame','h'],herrscher:['Herrscher und Gegner','z'],andere:['Weitere Personen','z'],gelehrter:['Gelehrte','g']};
 const by=k=>CH.filter(c=>c.p===k);
-const PM=[...by('p'),...by('m')],G=by('g')[0],S=by('s'),H=by('h'),Z=by('z')[0],A=by('a'),E=by('e');
+const PM=[...by('p'),...by('m'),...by('k')],G=by('g')[0],S=by('s'),H=by('h'),Z=by('z')[0],A=by('a'),E=by('e');
 const svg=e=>`<svg viewBox="0 0 100 100" aria-hidden="true">${EMB[e]||''}</svg>`;
 /* Sternmuster (Khatam) und Bogenfenster */
 const oct=(cx,cy,R)=>{const r=R*.7654;let d='';for(let k=0;k<16;k++){const a=Math.PI/8*k-Math.PI/2,q=k%2?r:R;d+=(k?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1)}return d+'Z'};
 document.documentElement.style.setProperty('--pat',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='#f3d68f' stroke-opacity='.2' stroke-width='1.1'><path d='${[[0,0],[56,0],[0,56],[56,56]].map(([x,y])=>oct(x,y,28)).join('')}${oct(28,28,11)}'/><circle cx='28' cy='28' r='3.2'/></svg>`)}")`);
-const PLT={p:['#2a130b','#9b5b3a','#f8dcc4','#2e150c'],m:['#06231a','#1f6e50','#e3f4ea','#072a1e'],g:['#1b1322','#5b4a6b','#ede4f3','#1d1525'],s:['#2b1904','#b07a17','#fbe9c2','#2f1c05'],h:['#03201f','#0b7a74','#d8f6f1','#032624'],z:['#24080f','#8a2e3e','#f8dde2','#290a12'],a:['#141e0b','#5e7a3a','#eef4e2','#18230d'],e:['#0c0e26','#3b4183','#e3e4f4','#0e1130']};
+const PLT={p:['#2a130b','#9b5b3a','#f8dcc4','#2e150c'],m:['#06231a','#1f6e50','#e3f4ea','#072a1e'],k:['#0d1a2b','#34597f','#dfeaf6','#101f33'],g:['#1b1322','#5b4a6b','#ede4f3','#1d1525'],s:['#2b1904','#b07a17','#fbe9c2','#2f1c05'],h:['#03201f','#0b7a74','#d8f6f1','#032624'],z:['#24080f','#8a2e3e','#f8dde2','#290a12'],a:['#141e0b','#5e7a3a','#eef4e2','#18230d'],e:['#0c0e26','#3b4183','#e3e4f4','#0e1130']};
 const hsh=t=>{let h=2166136261;for(const ch of t)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
 let PN=0;
 function plate(c,w){const P=PLT[c.p]||PLT.m,n=++PN,R=hsh(c.id||c.e);let r=R;const rnd=()=>((r=Math.imul(r^r>>>15,2246822507)^Math.imul(r^r>>>13,3266489909))>>>0)/4294967296;
@@ -710,7 +711,7 @@ function renderStart(){
  const n=nextUp()||CH[0],any=Object.keys(read).length,all=CH.length,done=cnt(CH);
  $('homePlate').innerHTML=plate({p:'m',e:'kaaba',id:'start-kaaba'});
  $('contc').href='#k-'+n.id;$('contc').innerHTML=`${plate(n)}<span><small>${any?'Weiterlesen':'Hier beginnen'}: ${PART[n.p]}</small><b>${n.t}</b><span class="bar2"><i style="width:${done/all*100}%"></i></span><small>${done} von ${all} Kapiteln gelesen</small></span><span class="btn go">${any?'Weiterlesen':'Jetzt anfangen'}</span>`;
- const parts=[['p',by('p'),'pfad-p'],['m',by('m'),'pfad-m'],['s',S,'pfad-s'],['h',H,'pfad-h'],['a',A,'pfad-a'],['e',E,'pfad-e']];
+ const parts=[['p',by('p'),'pfad-p'],['m',by('m'),'pfad-m'],['k',by('k'),'pfad-k'],['s',S,'pfad-s'],['h',H,'pfad-h'],['a',A,'pfad-a'],['e',E,'pfad-e']];
  $('parts').innerHTML=parts.map(([k,l,h])=>{const t=PART[k].split(': '),pick=[l[1]||l[0],l[0],l[2]||l[0]];return `<a class="pb pat" data-p="${k}" href="#${h}"><span><small>${t.length>1?t[0]+', ':''}${l.length} Kapitel</small><b>${t[t.length-1]}</b><span class="bar2"><i style="width:${cnt(l)/l.length*100}%"></i></span><small>${cnt(l)} von ${l.length} gelesen</small></span><span class="fan">${pick.map(c=>plate(c)).join('')}</span></a>`}).join('');
  {const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),it=DAY[(n+d.getFullYear())%DAY.length],lab={v:'Vers des Tages',h:'Hadith des Tages',w:'Wort des Tages'}[it[0]];$('daily').innerHTML=`<figcaption>${lab}</figcaption><blockquote>${it[1]}</blockquote><div class="dsrc"><span>${it[2]}</span><button class="btn ghost small" type="button" id="dcopy">Kopieren</button></div>`;$('dcopy').onclick=()=>{const t=`„${it[1]}“ (${$('daily').querySelector('.dsrc span').textContent})`;try{navigator.clipboard.writeText(t).then(()=>toast('Kopiert. Du kannst es jetzt teilen.'),()=>toast('Kopieren ging nicht.'))}catch(e){toast('Kopieren ging nicht.')}}}
  {const B=Object.keys(PART).map(k=>{const l=by(k),n=l.filter(c=>read[c.id]).length;return {k,t:PART[k].replace(/^Teil \d: |^[☀☾] /,''),n,all:l.length,c:l[0]}}).filter(b=>b.all);const nq=CH.filter(c=>cqs[c.id]).length;$('badges').innerHTML=B.map(b=>`<div class="bdg${b.n===b.all?' got':''}" title="${b.n} von ${b.all} Kapiteln gelesen"><span class="bem pat" data-p="${b.k}">${b.c?svg(b.c.e):''}</span><b>${b.t}</b><small>${b.n===b.all?'Geschafft':b.n+' von '+b.all}</small></div>`).join('')+`<div class="bdg${nq===CH.length?' got':''}"><span class="bem pat" data-p="a">${svg('buch')}</span><b>Alle Kapitel-Checks</b><small>${nq===CH.length?'Geschafft':nq+' von '+CH.length}</small></div>`}
@@ -794,10 +795,12 @@ const ZEIT=[
  ['619','Das Jahr der Trauer','Chadidscha und Abu Talib sterben','mekka-zeit'],
  ['um 620','Die Nachtreise','Nach Jerusalem und durch die Himmel','nachtreise'],
  ['622','Die Hidschra','Auswanderung nach Medina. Hier beginnt der islamische Kalender','hidschra'],
- ['624','Schlacht von Badr','','medina'],
- ['625','Schlacht von Uhud','','medina'],
+ ['624','Schlacht von Badr','Dreihundert gegen Tausend, am 17. Ramadan','badr'],
+ ['625','Schlacht von Uhud','Die Bogenschützen verlassen den Hügel','uhud'],
+ ['627','Der Graben','Salmans Idee, und ein Sturm in der Nacht','graben'],
  ['um 627','Die Verleumdung','Aischas Halskette und die Verse der Sure an-Nur','ifk'],
  ['628','Vertrag von Hudaibiya','','medina'],
+ ['629','Mu\'ta','Chalid nimmt die Fahne auf','chalid'],
  ['630','Befreiung Mekkas','Fast ohne Blutvergießen','befreiung'],
  ['630','Feldzug nach Tabuk','Ka\'b ibn Malik und die drei, die zurückblieben','kab'],
  ['632','Abschied und Tod','Abschiedspredigt, Ghadir Chumm, Tod in Medina','abschied']]],
@@ -805,6 +808,7 @@ const ZEIT=[
  ['632','Abu Bakr wird Kalif','Für Sunniten der erste Kalif','abu-bakr','s'],
  ['632','Ali ist der erste Imam','Für Schiiten vom Propheten bestimmt','ali-imam','h'],
  ['634','Umar wird Kalif','Jerusalem wird 637/638 friedlich übergeben','umar','s'],
+ ['636','Schlacht am Yarmuk','Das Heer des byzantinischen Kaisers wird in Syrien geschlagen','chalid'],
  ['644','Uthman wird Kalif','Der Koran wird in einer Fassung abgeschrieben','uthman','s'],
  ['656','Ali wird Kalif','Kamelschlacht, ein Jahr später Siffin','ali-kalif'],
  ['661','Ali wird ermordet','Hasan schließt Frieden, Muawiya herrscht','hasan-imam'],
@@ -835,7 +839,9 @@ function renderZeit(){$('zeitPage').innerHTML=`<h2>Zeitstrahl</h2><p>Von Adam bi
 const ORTE=[
 ['Mekka',39.83,21.42,'Die Kaaba. Hier wurde der Prophet geboren und empfing die erste Offenbarung.','mekka',1,'l'],
 ['Medina',39.61,24.47,'Die Stadt des Propheten nach der Hidschra. Hier ist sein Grab.','hidschra',1],
-['Badr',38.77,23.73,'Erste große Schlacht der Muslime, 624.','medina',0],
+['Badr',38.77,23.73,'Erste große Schlacht der Muslime, 624.','badr',0],
+['Mu\'ta',35.7,31.07,'Hier fielen drei Fahnenträger, dann nahm Chalid die Fahne, 629.','chalid',0],
+['Yarmuk',35.95,32.72,'Entscheidende Schlacht gegen Byzanz, 636.','chalid',0],
 ['Taif',40.6,21.1,'Der Prophet wurde hier mit Steinen vertrieben.','mekka-zeit',0],
 ['Jemen',44.2,15.35,'Von hier zog Abraha mit dem Elefanten gegen Mekka.','jugend',0],
 ['Aksum',38.72,14.13,'Das Reich des gerechten Königs von Abessinien, der die Muslime schützte.','mekka-zeit',0,'l'],
@@ -892,7 +898,7 @@ function drawMap(){
  const node=(c,x,yy,side,lw)=>{P[c.id]=[x,yy];const st=read[c.id]?'read':(nx&&nx.id===c.id?'next':'todo');const pos=side==='b'?`left:${-lw/2}px;width:${lw}px`:`width:${lw}px`;
   html+=`<a class="node ${st}" data-p="${c.p}" href="#k-${c.id}" style="left:${x}px;top:${yy}px"><span class="badge">${plate(c)}</span><span class="lab ${side}" style="${pos}"><small>${c.y}</small><b>${c.t}</b></span></a>`};
  const single=list=>list.forEach(c=>{y+=44;const x=W/2+Math.sin(k++*1.2)*W*.2,side=x<=W/2?'r':'l';node(c,x,y,side,(side==='r'?W-x:x)-62);y+=80});
- head(PART.p,'p');single(by('p'));y+=10;head(PART.m,'m');single(by('m'));y+=10;
+ head(PART.p,'p');single(by('p'));y+=10;head(PART.m,'m');single(by('m'));y+=10;head(PART.k,'k');single(by('k'));y+=10;
  head(PART.g,'g');y+=44;node(G,W/2,y,'b',Math.min(300,W*.8));y+=150;
  const xs=W*.25,xh=W*.75,lw=W*.46,step=176,ys=y+30;
  html+=`<span class="ph" data-part="s" style="left:${xs}px;top:${y-14}px;color:var(--sun)">☀ Sunniten</span><span class="ph" data-part="h" style="left:${xh}px;top:${y-14}px;color:var(--shi)">☾ Schiiten</span>`;
@@ -913,7 +919,7 @@ let cur=null,hl='';
 let endObs=null;function watchEnd(id){if(endObs)endObs.disconnect();endObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){endObs.disconnect();markRead(id)}},{rootMargin:'0px 0px -10% 0px'});endObs.observe($('cq')||$('art').querySelector('.pn'))}
 function navHTML(c){
  const L=x=>`<a class="nextc pat" data-p="${x.p}" href="#k-${x.id}">${plate(x)}<span><small>Weiter mit</small><b>${x.t}</b></span></a>`,Bk=x=>`<a class="btn ghost" href="#k-${x.id}">Zurück: ${x.t}</a>`;
- if(c.p==='p'||c.p==='m'){const i=PM.indexOf(c);return `${L(PM[i+1]||G)}${i>0?Bk(PM[i-1]):''}`}
+ if(c.p==='p'||c.p==='m'||c.p==='k'){const i=PM.indexOf(c);return `${L(PM[i+1]||G)}${i>0?Bk(PM[i-1]):''}`}
  if(c.p==='g')return `${Bk(PM[PM.length-1])}<span class="row" style="margin:0"><a class="btn s" href="#k-${S[0].id}">☀ Pfad der Sunniten</a><a class="btn h" href="#k-${H[0].id}">☾ Pfad der Schiiten</a></span>`;
  if(c.p==='s'||c.p==='h'){const X=c.p==='s'?S:H,i=X.indexOf(c);return `${L(X[i+1]||Z)}${Bk(X[i-1]||G)}`}
  if(c.p==='a'){const i=A.indexOf(c),nx=A[i+1]||E[0];return `${nx?L(nx):'<a class="btn" href="#pfad">Zum Lernpfad</a>'}${Bk(A[i-1]||Z)}`}
@@ -925,7 +931,7 @@ const PL={};
 const plain=c=>PL[c.id]||(PL[c.id]=[...c.s,c.mk||'',...c.f.map(f=>f[1]+': '+f[2])].map(t=>{const d=document.createElement('div');d.innerHTML=t;return d.textContent.replace(/\s+/g,' ').trim()}).filter(Boolean));
 function renderChap(id){
  const c=CH.find(x=>x.id===id)||CH[0];cur=c;if((c.p==='s'||c.p==='h')&&path!==c.p){path=c.p;saveProg()}
- const list=c.p==='p'||c.p==='m'||c.p==='a'||c.p==='e'?by(c.p):c.p==='s'?S:c.p==='h'?H:[c];
+ const list=c.p==='p'||c.p==='m'||c.p==='k'||c.p==='a'||c.p==='e'?by(c.p):c.p==='s'?S:c.p==='h'?H:[c];
  const film=Object.entries(FILMS).find(([k,f])=>f.ch===c.id);
  const mins=Math.max(1,Math.round(plain(c).join(' ').split(/\s+/).length/170));
  $('chap').innerHTML=`<div class="hero pat" data-p="${c.p}"><div class="wrap">${plate(c)}<div><p class="meta"><b>${PART[c.p]}</b>${list.length>1?`<span>Kapitel ${list.indexOf(c)+1} von ${list.length}</span>`:''}<span>${c.y}</span><span>${mins} Min. Lesezeit</span></p><h1>${c.t}</h1><div class="row">${film?`<a class="btn" href="#film-${film[0]}">▶ Lernfilm</a>`:''}<button class="btn ghost speak" type="button" id="spk">▶ Vorlesen</button><button class="btn ghost ai-only" type="button" id="askChap">KI fragen</button><button class="btn ghost" type="button" id="shareChap">Teilen</button></div></div></div></div>

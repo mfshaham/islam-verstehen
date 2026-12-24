@@ -1,0 +1,26 @@
+{
+ "before": "gabelung",
+ "p": "k",
+ "y": "627",
+ "e": "graben",
+ "t": "Der Graben: Salman und der Sturm",
+ "mk": "Palme, Graben und Sturm: Salmans Weg, Salmans Idee und das Ende der Belagerung.",
+ "cq": [
+  "Warum schoss Hudhaifa nicht auf Abu Sufyan?",
+  [
+   "Er hatte keinen Pfeil mehr",
+   "Er erkannte ihn nicht",
+   "Der Prophet hatte gesagt: Scheuche sie nicht auf"
+  ],
+  2,
+  "Muslim 1788."
+ ],
+ "kg": [
+  "Salman suchte jahrelang nach der Wahrheit und kam als Sklave nach Medina.",
+  "Nach der Sira war der Graben seine Idee; er hielt ein riesiges Heer auf.",
+  "Ein eisiger Sturm beendete die Belagerung."
+ ],
+ "f": "['g','Hudhaifa in der Sturmnacht, Abu Sufyan am Feuer',M(1788)],['g','Salmans ganze Geschichte: Feuer, Kirche, Reisen, drei Zeichen, dreihundert Palmen',`${U('https://hadithprophet.com/hadith-27210.html','Musnad Ahmad 23737')}; Kette gilt als gut (hasan)`],['g','Mehr als zehn Herren',B(3946)],['y','Seine Heimat: Isfahan oder Ramhurmuz',`${B(3947)}, ${U('https://hadithprophet.com/hadith-27210.html','Musnad Ahmad 23737')}`],['y','Zehntausend gegen dreitausend; Salman schlägt den Graben vor','Ibn Ischaq und Ibn Hischam, Sira; al-Waqidi'],['g','Kälte, Hunger, Gerste mit altem Fett',`${B(4099)}, ${B(4100)}`],['g','Der Prophet trägt Erde und singt',`${B(4104)}, ${B(4106)}`],['g','Der Stein auf dem Bauch, der Felsen wird zu Sand',B(4101)],['g','Die Blitze am Felsen',`${U('https://sunnah.com/nasai:3176','Nasai 3176')} (hasan)`],['g','Was die Heuchler sagten und was die Gläubigen sagten',`${Q('33:12')}, ${Q('33:22')}`],['g','„Die Herzen stiegen bis in die Kehlen“',`${Q('33:10')}, ${Q('33:11')}, ${B(4103)}`],['g','Das verpasste Nachmittagsgebet',B(4112)],['g','Saad ibn Muadhs Zelt in der Moschee; sein Urteil',B(4122)],['y','Nuaim ibn Masud zwischen den Fronten','Ibn Ischaq, Sira, ohne starke Kette'],['g','Wind und unsichtbare Heere, Gott ersparte den Kampf',`${Q('33:9')}, ${Q('33:25')}`],['g','„Von jetzt an kommen sie nicht mehr zu uns“',B(4110)],['g','Salman und Abu d-Darda',B(1968)],['g','Glaube bei den Sternen',B(4897)],['r','„Salman gehört zu uns, den Leuten des Hauses“','at-Tabarani, al-Hakim; Kette schwach'],['y','Zahl der Getöteten bei den Banu Quraiza','Ibn Ischaq nennt 400 bis 900; unter Historikern umstritten']",
+ "id": "graben",
+ "story": "arbeit/roman/graben.txt"
+}

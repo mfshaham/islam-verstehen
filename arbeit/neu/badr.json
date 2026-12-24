@@ -1,0 +1,26 @@
+{
+ "before": "gabelung",
+ "p": "k",
+ "y": "624",
+ "e": "falken",
+ "t": "Badr: Dreihundert gegen Tausend",
+ "mk": "Zwei Falken im Sturzflug: So schossen die zwei Jungen los, als sie Abu Dschahl sahen.",
+ "cq": [
+  "Warum durften Hudhaifa und sein Vater nicht bei Badr mitkämpfen?",
+  [
+   "Weil sie zu jung waren",
+   "Weil sie den Quraisch versprochen hatten, nicht zu kämpfen",
+   "Weil es zu wenige Kamele gab"
+  ],
+  1,
+  "Muslim 1787: „Wir halten unser Versprechen ihnen gegenüber.“"
+ ],
+ "kg": [
+  "Die Muslime suchten eine Karawane und trafen auf ein Heer von tausend Mann.",
+  "Etwas mehr als 310 Muslime siegten am 17. Ramadan 624.",
+  "Der Koran sagt: Der Sieg kommt nur von Gott, nicht von der Zahl."
+ ],
+ "f": "['g','Die zwei Jungen und Abu Dschahl, „wie zwei Falken“',`${B(3141)}, ${B(3988)}`],['g','Erlaubnis zur Verteidigung; Klöster, Kirchen, Synagogen, Moscheen',`${Q('22:39')}, ${Q('22:40')}`],['g','Nur eine Karawane, niemand wurde getadelt',B(3951)],['g','Uthman bleibt bei seiner kranken Frau, der Tochter des Propheten',B(3698)],['g','Über 310 Mann wie bei Talut',B(3957)],['g','Drei Männer, ein Kamel',`${U('https://en.tohed.com/hadith/musnad-ahmad/3901','Musnad Ahmad 3901')}; Kette gilt als gut (hasan)`],['g','Hudhaifas Versprechen',M(1787)],['y','Abu Sufyan weicht mit der Karawane ans Meer aus','Ibn Ischaq, Sira'],['g','„Als würden sie in den Tod getrieben“, lieber die Karawane',`${Q('8:6')}, ${Q('8:7')}`],['g','Al-Miqdad und Saad ibn Ubada',`${B(3952)}, ${M(1779)}`],['g','Der geschlagene Wasserträger',M(1779)],['g','Zehn Kamele am Tag, also tausend Mann; Utba auf dem roten Kamel',U('https://sunnah.com/ahmad:948','Musnad Ahmad 948')],['g','Regen und Schlaf vor der Schlacht',Q('8:11')],['g','Das Gebet bis zum Morgen',`${U('https://sunnah.com/ahmad:948','Musnad Ahmad 948')}, ${M(1763)}`],['g','Der Zweikampf von Hamza, Ali und Ubaida',`${B(3965)}, ${U('https://sunnah.com/ahmad:948','Musnad Ahmad 948')}`],['g','Umair und die Datteln',M(1901)],['g','Umayya wollte nicht mitkommen',`${B(3632)}, ${B(3950)}`],['g','Abdurrahman wollte Umayya schützen',B(2301)],['g','Siebzig Tote, siebzig Gefangene',B(3986)],['g','Chadidschas Halskette',`${AD(2692)} (hasan)`],['g','„Wenn al-Mutim noch lebte“',B(4023)],['g','Harithas Mutter',B(3982)],['g','„Nicht ihr habt sie getötet“, tausend Engel, der Sieg von Gott',`${Q('8:17')}, ${Q('8:9')}, ${Q('8:10')}, ${Q('3:123')}`],['g','„Tag der Unterscheidung“',Q('8:41')],['g','Gabriel über die Engel von Badr',B(3992)],['g','Tadel wegen des Lösegelds',`${Q('8:67')}, ${Q('8:68')}`],['y','Vierzehn gefallene Muslime, Ubaidas Tod, zwei hingerichtete Gefangene','Ibn Ischaq, Sira']",
+ "id": "badr",
+ "story": "arbeit/roman/badr.txt"
+}

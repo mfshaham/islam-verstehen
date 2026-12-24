@@ -10,7 +10,8 @@
 - Spannend wie ein Roman, aber Spannung nur durch Aufbau (Einstieg mitten im Geschehen, Rückblende, Cliffhanger), nie durch neue Fakten. Zuschreibungen behalten („Ibn Ischaq erzählt“, „Die Ausleger sagen“).
 - Belege im Feld `f`: Ampel g = sicher, y = umstritten oder spätere Überlieferung, r = schwach.
 - Sunniten und Schiiten: nur Information, ausgewogen, beide Sichten fair.
-- Bilder: keine Menschen und keine Gesichter (Embleme sind SVG ohne Personen).
+- Bilder in der App: keine Menschen und keine Gesichter (Embleme sind SVG ohne Personen).
+- Anime-Filme: Propheten und Gefährten ohne Gesicht und Haare (von hinten, Licht statt Gesicht); Mohammed ﷺ nie als Figur, nur Licht oder die Sicht der anderen; Schlachten ohne Blut.
 
 ## Aufbau
 - `app/inhalt.js`: alle Inhalte (window.INHALT: CH Kapitel, EMB Embleme, LEX, QZ, PERS, LIB, HAD, DE, DAY, FILMS, DIFF).
