@@ -43,4 +43,11 @@ Ob die Links auf Dauer halten, ist nicht zugesichert: Der Nutzer lädt jedes ZIP
 - Folge 1: https://www.youtube.com/watch?v=2PGxAK1Rzts (nicht gelistet, Kanal @mfshaham, wird evtl. in Zakiya umbenannt).
 - Ablauf pro Folge: HD-Datei mit vidIQ importieren, Entwurf mit Titel, Kapiteln, Quellen, KI-Hinweis und Vorschaubild anlegen, Nutzer fragt man nach Freigabe und Sichtbarkeit, veröffentlichen (kostenlos, 3 Uploads am Tag). Dann in `app/inhalt.js` bei der Folge `film.yt` eintragen und mit `arbeit/kanal/karte.py` das Titelbild `app/film-<nr>.jpg` bauen.
 - Die App zeigt `film.yt` als YouTube-Spieler, erst nach dem Antippen geladen. `klein` und `hd` (Higgsfield) sind nur noch Reserve.
-- Der Clip liegt noch bei Higgsfield.
+- Clip zu Folge 1: https://www.youtube.com/watch?v=VRWs9XqH-Ts (nicht gelistet, der Nutzer will ihn später als Short öffentlich machen). Clips bekommen `clip.yt` und das Titelbild `app/clip-<nr>.jpg` aus `arbeit/kanal/karte_hoch.py`.
+- Lernfilme: Sobald eine Folge mit `film` eingetragen ist, blendet die App den alten Lernfilm zum selben Kapitel von selbst aus (Wunsch des Nutzers vom 24.12.2026: Filme ersetzen die Lernfilme). Die Daten bleiben in `FILMS`.
+
+## Mehrere Sprachen auf YouTube
+- Ein Video, mehrere Tonspuren: YouTube Studio am Computer, „Sprachen“, Tonspur als reine Audiodatei hochladen, etwa so lang wie das Video. Braucht „Erweiterte Funktionen“ im Kanal. Geht nicht über vidIQ.
+- Untertitel: je Sprache eine SRT-Datei aus `untertitel/` in YouTube Studio hochladen.
+- Automatische Synchronisierung von YouTube auf „Manuell veröffentlichen“ stellen oder abschalten, weil sie Koranverse ungeprüft übersetzt und nicht bearbeitet werden kann.
+- Neue Sprache: `text/<sprache>.json` übersetzen, prüfen lassen, Stimme erzeugen (etwa 2,5 Credits pro Minute), mit den vorhandenen Geräuschen mischen, Tonspur in Länge des Films ausgeben.

@@ -3793,7 +3793,7 @@ const FB='https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI
 const SERIE={name:'Spuren des Lichts',start:'2027-02-07',folgen:[
 {nr:1,t:'Adam und Hawwa',ch:'adam',datum:'2027-02-07',
  film:{yt:'2PGxAK1Rzts',stand:'2026-12-24',dauer:'4:54',mb:32,klein:FB+'12026151-bc5f-4048-8717-61a731c925f7.mp4',hd:FB+'3136bdba-bd89-450d-b882-2e5c04d90724.mp4',hdmb:154,bild:'https://mfshaham.github.io/islam-verstehen/film-1.jpg'},
- clip:{t:'Der erste Feind des Menschen',stand:'2026-12-24',dauer:'0:58',mb:13,klein:FB+'824a7ca4-b3ef-42b0-a958-f5e9632b29a3.mp4',hd:FB+'5231eea5-e5b3-4e15-88d5-12022d5b3d91.mp4',hdmb:38,bild:FB+'9db6c354-c14e-44ab-b10c-d68300af4edb.jpg'},
+ clip:{yt:'VRWs9XqH-Ts',t:'Der erste Feind des Menschen',stand:'2026-12-24',dauer:'0:58',mb:13,klein:FB+'824a7ca4-b3ef-42b0-a958-f5e9632b29a3.mp4',hd:FB+'5231eea5-e5b3-4e15-88d5-12022d5b3d91.mp4',hdmb:38,bild:'https://mfshaham.github.io/islam-verstehen/clip-1.jpg'},
  q:'Koran 2:30–39, 7:11–25, 15:29, 18:50, 20:115–123, 39:6. Hadith: Abu Dawud 4693, Buchari 3326.'},
 {nr:2,t:'Die zwei Söhne Adams',ch:'adam',datum:'2027-02-08'},
 {nr:3,t:'Nuh und die Arche',ch:'nuh',datum:'2027-02-09'},
