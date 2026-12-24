@@ -51,3 +51,4 @@ Ob die Links auf Dauer halten, ist nicht zugesichert: Der Nutzer lädt jedes ZIP
 - Untertitel: je Sprache eine SRT-Datei aus `untertitel/` in YouTube Studio hochladen.
 - Automatische Synchronisierung von YouTube auf „Manuell veröffentlichen“ stellen oder abschalten, weil sie Koranverse ungeprüft übersetzt und nicht bearbeitet werden kann.
 - Neue Sprache: `text/<sprache>.json` übersetzen, prüfen lassen, Stimme erzeugen (etwa 2,5 Credits pro Minute), mit den vorhandenen Geräuschen mischen, Tonspur in Länge des Films ausgeben.
+- Stand 24.12.2026: Deutsche und englische Untertitel für Folge 1 sind fertig (`01-adam/untertitel/`), noch nicht bei YouTube hochgeladen und noch nicht von einem Kenner geprüft. Englischer Serienname: „Traces of Light“. Weitere Sprachen hat der Nutzer auf später verschoben, nicht von selbst weitermachen.
