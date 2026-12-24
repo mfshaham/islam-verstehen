@@ -49,12 +49,21 @@ def pruef(ds):
             f=[i for i in soll if i not in J(f'{B}{d}/zeiten.json')['film']]
             if f: ok=False;print(d,'ohne Zeit',f)
     print('Alles in Ordnung' if ok else 'FEHLER');sys.exit(0 if ok else 1)
+def umbruch(s,n=42):
+    if len(s)<=n: return s
+    w=s.split(' ');i=min(range(1,len(w)),key=lambda i:abs(len(' '.join(w[:i]))-len(' '.join(w[i:]))));return ' '.join(w[:i])+'\n'+' '.join(w[i:])
 def srt(d,l):
-    f=lambda t:'%02d:%02d:%02d,%03d'%(t//3600,t%3600//60,t%60,round(t%1*1000)%1000);t=J(f'{B}{d}/text/{l}.json')['saetze'];z=J(f'{B}{d}/zeiten.json')
+    """Untertitel. Kurze Sätze bleiben etwas länger stehen (mind. 1,2 s, 15 Zeichen pro Sekunde), nie bis in den nächsten Satz.
+    Andere Sprachen übersetzen auch die deutsche Schrift im Bild (zeiten.json: schrift_film)."""
+    f=lambda t:'%02d:%02d:%02d,%03d'%(t//3600,t%3600//60,t%60,round(t%1*1000)%1000);q=J(f'{B}{d}/text/{l}.json');t=q['saetze'];z=J(f'{B}{d}/zeiten.json')
     for w in('film','clip'):
         if w not in z: continue
-        r=sorted(z[w].items(),key=lambda q:q[1][0]);o=f'{B}{d}/untertitel/{w}.{l}.srt';os.makedirs(os.path.dirname(o),exist_ok=True)
-        open(o,'w',encoding='utf-8').write(''.join(f'{n}\n{f(a)} --> {f(b)}\n{t[i]}\n\n' for n,(i,(a,b)) in enumerate(r,1)));print(o,len(r))
+        r=[(a,b,umbruch(t[i])) for i,(a,b) in z[w].items()]
+        if l!='de': r+=[(x['von'],x['bis'],'\n'.join(re.sub(r'(\w+):(\d+)',lambda m:q[m[1]][int(m[2])],y) for y in x['text'])) for x in z.get('schrift_'+w,[])]
+        r.sort();o=f'{B}{d}/untertitel/{w}.{l}.srt';os.makedirs(os.path.dirname(o),exist_ok=True)
+        e=[max(b,min(max(b,a+max(1.2,len(s)/15)),(r[n+1][0]-.08) if n+1<len(r) else z.get('laenge_'+w,1e9))) for n,(a,b,s) in enumerate(r)]
+        open(o,'w',encoding='utf-8').write(''.join(f'{n}\n{f(a)} --> {f(x)}\n{s}\n\n' for n,((a,b,s),x) in enumerate(zip(r,e),1)))
+        v=[(round(len(s)/(x-a)),s) for (a,b,s),x in zip(r,e) if len(s)/(x-a)>20];print(o,len(r),'Einträge, schnellste:',sorted(v,reverse=True)[:4] or 'alle gut lesbar')
 def doc(d):
     titel,sz=lies(d)
     for s,(a,b) in zip(sz,zeiten(sz)): print(f"## {s['id']}. {s['titel']} ({mmss(a)}–{mmss(b)})\n\n{s['text']}\n\n**Bild:** {s['bild']}\n\n**Ton:** {s['ton']}\n\n**Quelle:** {s['quelle']}\n")

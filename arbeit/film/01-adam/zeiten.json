@@ -460,5 +460,30 @@
   ]
  },
  "laenge_film": 294.43,
- "laenge_clip": 57.64
+ "laenge_clip": 57.64,
+ "schrift_film": [
+  {
+   "von": 28.7,
+   "bis": 33.4,
+   "text": [
+    "titelbild:0 – titelbild:1",
+    "titelbild:2"
+   ]
+  },
+  {
+   "von": 287.4,
+   "bis": 290.8,
+   "text": [
+    "abspann:0",
+    "abspann:1"
+   ]
+  },
+  {
+   "von": 290.9,
+   "bis": 294.3,
+   "text": [
+    "abspann:2"
+   ]
+  }
+ ]
 }

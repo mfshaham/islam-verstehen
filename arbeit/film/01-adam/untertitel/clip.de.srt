@@ -1,5 +1,5 @@
 1
-00:00:00,120 --> 00:00:01,090
+00:00:00,120 --> 00:00:01,170
 Ein Garten.
 
 2
@@ -7,7 +7,7 @@ Ein Garten.
 Kein Hunger.
 
 3
-00:00:02,340 --> 00:00:03,460
+00:00:02,340 --> 00:00:03,540
 Kein Durst.
 
 4
@@ -27,8 +27,9 @@ Doch jemand wartet.
 Er ist aus Feuer.
 
 8
-00:00:11,130 --> 00:00:14,330
-Und er hat geschworen, den Menschen in die Irre zu führen.
+00:00:11,130 --> 00:00:14,700
+Und er hat geschworen, den
+Menschen in die Irre zu führen.
 
 9
 00:00:14,780 --> 00:00:16,880
@@ -39,35 +40,36 @@ Iblis kommt nicht mit Gewalt.
 Er kommt mit einem Flüstern.
 
 11
-00:00:19,280 --> 00:00:22,030
-„Soll ich euch den Baum der Ewigkeit zeigen?
+00:00:19,280 --> 00:00:22,213
+„Soll ich euch den Baum
+der Ewigkeit zeigen?
 
 12
-00:00:22,480 --> 00:00:23,450
+00:00:22,480 --> 00:00:23,680
 Und dann …
 
 13
-00:00:27,150 --> 00:00:28,160
+00:00:27,150 --> 00:00:28,350
 essen sie.
 
 14
-00:00:28,560 --> 00:00:29,610
+00:00:28,560 --> 00:00:29,760
 Alle beide.
 
 15
-00:00:30,460 --> 00:00:32,720
+00:00:30,460 --> 00:00:32,890
 Sofort merken sie, was geschehen ist.
 
 16
-00:00:32,970 --> 00:00:33,970
+00:00:32,970 --> 00:00:34,010
 Sie sagen:
 
 17
-00:00:34,090 --> 00:00:35,180
+00:00:34,090 --> 00:00:35,220
 „Unser Herr,
 
 18
-00:00:35,300 --> 00:00:37,470
+00:00:35,300 --> 00:00:37,633
 wir haben uns selbst Unrecht getan.
 
 19
