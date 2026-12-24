@@ -13,6 +13,7 @@
 
 - Neuer Teil 3 „Gefährten und Schlachten“ (Kennung k): badr, uhud, graben (mit Salmans Weg), chalid; Quellen gegen Bukhari/Muslim/Tirmidhi-Texte und Koran geprüft; Personen, Quiz, Zeitstrahl, Karte, Lexikon ergänzt. Teile danach neu nummeriert (Weggabelung 4, Heute 5, Alltag 6, Endzeit 7)
 - 24.12.2026: Name „Zakiya“ für App und Internetseite. Filmseite mit Serie „Spuren des Lichts“: Folge 1 und Kurzclip (Fassung 24.12.2026), Termine für Folge 2 bis 5. Clip-Ende nennt jetzt Zakiya
+- 24.12.2026: Bereich „Stimmt das?“ mit 56 eingeordneten Behauptungen in 33 Kapiteln (STIMMT in inhalt.js), dazu eine Szene in den Drehbüchern 2 bis 5. Noch ohne Einträge: vor allem Schlachten, Kalifen Abu Bakr und Uthman, Gelehrte, Schiiten-Pfad
 
 ## Nächste Schritte (bei „weiter“ der Reihe nach)
 1. Teil 3 ausbauen: Bilal, Hamza, Musab ibn Umair, Mu'ta/Dschafar, Hunain und Tabuk, Abu Huraira, Thumama ibn Uthal (Bukhari 4372), Abu Dharr
