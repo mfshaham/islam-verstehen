@@ -1,8 +1,9 @@
 {
- "hinweis": "Name und Datum für alle Filme und Clips, nur hier ändern. Name vorläufig, der Nutzer hat ihn am 24.12.2026 noch nicht bestätigt. 'Islam verstehen' nicht für Filme nehmen: gleichnamige Sendung von MTA (Ahmadiyya), @islamverstehen ist vergeben.",
+ "hinweis": "Namen und Datum für alle Filme und Clips, nur hier ändern. Serie bestätigt am 24.12.2026. Name von App und Webseite noch offen (Vorschlag: Zakiya). 'Islam verstehen' nicht verwenden: gleichnamige Sendung von MTA (Ahmadiyya), @islamverstehen ist vergeben. Islamify, Safa und Fitra gibt es schon als Islam-Apps.",
  "name": "Spuren des Lichts",
- "name_bestaetigt": false,
+ "name_bestaetigt": true,
  "film_jetzt": "Jeden Tag im Ramadan eine neue Folge",
  "clip_wo": "Der ganze Film in der App",
- "clip_wann": "Ab 7. Februar jeden Tag eine Folge"
+ "clip_wann": "Ab 7. Februar jeden Tag eine Folge",
+ "app_name": null
 }
