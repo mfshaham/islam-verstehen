@@ -1,0 +1,205 @@
+{
+ "ordner": "02-soehne",
+ "nr": 2,
+ "vorlage_app": "adam (Abschnitt „Der erste Mord“)",
+ "status": "Drehbuch fertig, noch keine Bilder",
+ "szenen": [
+  {
+   "id": "1",
+   "plan_start": 0,
+   "plan_ende": 38.7,
+   "bild": "Ein weites Feld im Abendrot. Eine Figur im dunklen Umhang von hinten. Vor ihr nur ein helles Tuch im hohen Gras, kein Körper. Ein schwarzer Rabe landet. Dann der Titel.",
+   "ton": "Wind im Gras, Flügelschlag, Kratzen in der Erde. Beim Titel Stille.",
+   "quelle": "Koran 5:30–31, Bukhari 3335",
+   "saetze": [
+    "1.01",
+    "1.02",
+    "1.03",
+    "1.04",
+    "1.05",
+    "1.06",
+    "1.07",
+    "1.08",
+    "1.09",
+    "1.10",
+    "1.11"
+   ]
+  },
+  {
+   "id": "2",
+   "plan_start": 38.7,
+   "plan_ende": 78.0,
+   "bild": "Zwei Figuren in Umhängen von hinten, eine hell, eine dunkel, zwischen ihnen zwei flache Steine mit verhüllten Gaben. Auf eine Seite fällt warmes Licht, die andere bleibt grau.",
+   "ton": "Lagerfeuer, Schafe aus der Ferne, dann ein kalter Windstoß.",
+   "quelle": "Koran 5:27. Die Namen Habil und Qabil stehen nicht im Koran.",
+   "saetze": [
+    "2.01",
+    "2.02",
+    "2.03",
+    "2.04",
+    "2.05",
+    "2.06",
+    "2.07",
+    "2.08",
+    "2.09",
+    "2.10",
+    "2.11"
+   ]
+  },
+  {
+   "id": "3",
+   "plan_start": 78.0,
+   "plan_ende": 116.7,
+   "bild": "Zwei lange Schatten auf der Erde, einer hebt die Hand. Die helle Figur von hinten, die Hände aus Licht bleiben offen und unten.",
+   "ton": "Wind wird stärker, tiefes Grollen in der Ferne.",
+   "quelle": "Koran 5:27–28",
+   "saetze": [
+    "3.01",
+    "3.02",
+    "3.03",
+    "3.04",
+    "3.05",
+    "3.06",
+    "3.07",
+    "3.08",
+    "3.09"
+   ]
+  },
+  {
+   "id": "4",
+   "plan_start": 116.7,
+   "plan_ende": 145.3,
+   "bild": "Dunkle Wolken ziehen über das Feld. Der dunkle Schatten wächst, der helle verschwindet. Die Tat selbst sieht man nicht. Ein leerer Hirtenstab fällt ins Gras.",
+   "ton": "Herzschlag, der schneller wird. Dann drei Sekunden völlige Stille.",
+   "quelle": "Koran 5:30",
+   "saetze": [
+    "4.01",
+    "4.02",
+    "4.03",
+    "4.04",
+    "4.05",
+    "4.06",
+    "4.07",
+    "4.08",
+    "4.09"
+   ]
+  },
+  {
+   "id": "5",
+   "plan_start": 145.3,
+   "plan_ende": 181.3,
+   "bild": "Der Rabe ganz nah, Erde fliegt. Die dunkle Figur sinkt von hinten auf die Knie. Später ein kleiner Hügel aus Erde im ersten Morgenlicht.",
+   "ton": "Kratzen in der Erde, ein einzelner Rabenruf, dann leiser Regen.",
+   "quelle": "Koran 5:31",
+   "saetze": [
+    "5.01",
+    "5.02",
+    "5.03",
+    "5.04",
+    "5.05",
+    "5.06",
+    "5.07",
+    "5.08",
+    "5.09"
+   ]
+  },
+  {
+   "id": "6",
+   "plan_start": 181.3,
+   "plan_ende": 222.0,
+   "bild": "Aus dem dunklen Feld werden viele kleine Lichter, Häuser, Städte, ein Meer aus Lichtern. Eine Hand aus Licht fängt ein fallendes Licht auf.",
+   "ton": "Tiefer Wind, dann ruhige Nacht mit fernen Stimmen.",
+   "quelle": "Bukhari 3335, Koran 5:32. „Unschuldig“ fasst den Vers zusammen: jemand, der nicht gemordet und kein Unheil auf der Erde gestiftet hat.",
+   "saetze": [
+    "6.01",
+    "6.02",
+    "6.03",
+    "6.04",
+    "6.05",
+    "6.06"
+   ]
+  },
+  {
+   "id": "7",
+   "plan_start": 222.0,
+   "plan_ende": 276.0,
+   "bild": "Ein Jugendlicher von heute von hinten auf einer Treppe, das Handy leuchtet in seiner Hand. Andere lachen als Schatten im Hintergrund. Er steht auf und geht zu ihnen ins Licht.",
+   "ton": "Stadt am Abend, Lachen aus der Ferne, Schritte.",
+   "quelle": "Ibn Kathir zu Koran 5:27, Bukhari 6065",
+   "saetze": [
+    "7.01",
+    "7.02",
+    "7.03",
+    "7.04",
+    "7.05",
+    "7.06",
+    "7.07",
+    "7.08",
+    "7.09",
+    "7.10",
+    "7.11",
+    "7.12",
+    "7.13",
+    "7.14",
+    "7.15",
+    "7.16",
+    "7.17",
+    "7.18"
+   ]
+  },
+  {
+   "id": "8",
+   "plan_start": 276.0,
+   "plan_ende": 316.0,
+   "bild": "Zelte werden zu Dörfern, Generationen ziehen als Umrisse über einen Hügel. Dann fünf schlichte Steine ohne Gesicht in der Dämmerung, eine kleine Flamme flackert dahinter. Weit weg eine Figur mit Kapuze.",
+   "ton": "Kinderlachen, das leiser wird. Wind. Ein fernes Donnern über dem Meer.",
+   "quelle": "Ibn Abbas bei al-Hakim (zehn Generationen). Vorschau auf Folge 3: Bukhari 4920, Koran 29:14",
+   "saetze": [
+    "8.01",
+    "8.02",
+    "8.03",
+    "8.04",
+    "8.05",
+    "8.06",
+    "8.07",
+    "8.08",
+    "8.09",
+    "8.10",
+    "8.11",
+    "8.12"
+   ]
+  }
+ ],
+ "clip": {
+  "saetze": [
+   "1.01",
+   "1.02",
+   "1.04",
+   "1.05",
+   "1.06",
+   "2.01",
+   "2.03",
+   "2.10",
+   "2.11",
+   "3.01",
+   "3.02",
+   "3.03",
+   "3.04",
+   "3.05",
+   "3.08",
+   "3.09",
+   "4.04",
+   "4.05",
+   "4.06",
+   "4.08",
+   "4.09",
+   "5.05",
+   "5.06",
+   "5.07",
+   "7.01",
+   "7.02",
+   "7.03",
+   "7.11"
+  ]
+ }
+}

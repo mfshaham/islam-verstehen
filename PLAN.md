@@ -16,5 +16,5 @@
 ## Nächste Schritte (bei „weiter“ der Reihe nach)
 1. Teil 3 ausbauen: Bilal, Hamza, Musab ibn Umair, Mu'ta/Dschafar, Hunain und Tabuk, Abu Huraira, Thumama ibn Uthal (Buchari 4372), Abu Dharr
 2. Kalifen-Kapitel (abu-bakr, umar, uthman, ali-kalif) weiter ausbauen
-3. Anime-Filme (Ramadan 2027): Drehbücher für Folge 2 bis 4 fertig, nächstes Drehbuch: Yusuf. Alles liegt getrennt nach Szenen, Text, Zeiten in arbeit/film/ (Regeln in arbeit/film/README.md, Werkzeug tools/film.py). Fertige Filme in die App einbauen
+3. Anime-Filme (Ramadan 2027): Drehbücher für Folge 2 bis 5 fertig (2 = Die zwei Söhne Adams, neu eingeschoben), nächstes Drehbuch: Yusuf. Alles liegt getrennt nach Szenen, Text, Zeiten in arbeit/film/ (Regeln in arbeit/film/README.md, Werkzeug tools/film.py). Fertige Filme in die App einbauen
 4. Gesamttest, bauen, veröffentlichen

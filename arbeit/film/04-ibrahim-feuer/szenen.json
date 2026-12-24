@@ -1,8 +1,38 @@
 {
- "ordner": "03-ibrahim-feuer",
- "nr": 3,
+ "ordner": "04-ibrahim-feuer",
+ "nr": 4,
  "vorlage_app": "ibrahim",
  "status": "Drehbuch fertig, noch keine Bilder",
+ "clip": {
+  "saetze": [
+   "1.01",
+   "1.02",
+   "1.05",
+   "1.06",
+   "1.07",
+   "1.08",
+   "1.09",
+   "1.10",
+   "1.11",
+   "4.16",
+   "5.07",
+   "5.08",
+   "5.09",
+   "5.10",
+   "5.19",
+   "5.20",
+   "5.21",
+   "6.05",
+   "6.06",
+   "6.07",
+   "6.08",
+   "6.09",
+   "6.10",
+   "6.11",
+   "8.12",
+   "8.13"
+  ]
+ },
  "szenen": [
   {
    "id": "1",
@@ -186,7 +216,7 @@
    "plan_ende": 413.3,
    "bild": "Ibrahim von hinten auf einem Weg in die Weite, Morgenlicht. Kurz ein Jugendlicher von heute allein auf einem Schulhof, von hinten. Am Ende ein leeres, helles Tal mit zwei fernen Umrissen.",
    "ton": "Wind, Schritte auf Sand. Kurz ein Schulhof. Zum Schluss nur heißer Wind.",
-   "quelle": "Koran 37:99, 29:26, Bukhari 4563. Vorschau auf Folge 4: Bukhari 3364",
+   "quelle": "Koran 37:99, 29:26, Bukhari 4563. Vorschau auf Folge 5: Bukhari 3364",
    "saetze": [
     "8.01",
     "8.02",
@@ -210,35 +240,5 @@
     "8.20"
    ]
   }
- ],
- "clip": {
-  "saetze": [
-   "1.01",
-   "1.02",
-   "1.05",
-   "1.06",
-   "1.07",
-   "1.08",
-   "1.09",
-   "1.10",
-   "1.11",
-   "4.16",
-   "5.07",
-   "5.08",
-   "5.09",
-   "5.10",
-   "5.19",
-   "5.20",
-   "5.21",
-   "6.05",
-   "6.06",
-   "6.07",
-   "6.08",
-   "6.09",
-   "6.10",
-   "6.11",
-   "8.12",
-   "8.13"
-  ]
- }
+ ]
 }
