@@ -1,0 +1,33 @@
+# Filme: alles getrennt gespeichert
+
+Ziel: Jede Folge und jeder Clip kann später in anderen Sprachen erscheinen, ohne neue Bilder zu bezahlen.
+Darum liegt alles getrennt: Szenen (ohne Sprache), Texte (pro Sprache), Zeiten und Mediendateien.
+
+## Ein Ordner pro Folge
+| Datei | Inhalt | Sprache |
+|---|---|---|
+| `drehbuch.de.txt` | Drehbuch zum Schreiben: Text, Bild, Ton, Quelle | deutsch |
+| `szenen.json` | Szenen mit Bild, Ton, Quelle, Zeiten und Satznummern, dazu die Satzliste für den Clip | keine |
+| `text/<sprache>.json` | Titel, Sätze nach Nummer (z. B. `3.02`), Aufhänger für den Clip | je Sprache |
+| `zeiten.json` | Start und Ende jedes Satzes in Film und Clip (erst nach dem Schnitt) | keine |
+| `einstellungen.json` | jede Einstellung mit Bilddatei, Kamerafahrt und Effekten (erst nach dem Schnitt) | keine |
+| `untertitel/` | fertige Untertitel (SRT) | je Sprache |
+
+Folge 1 ist fertig, dort gibt es alle Dateien. `drehbuch.de.txt` fehlt dort, weil der Text direkt aus dem fertigen Film kommt.
+
+## Mediendateien (zu groß für GitHub)
+Pro Folge ein ZIP, Link in `szenen.json` unter `archiv`. Inhalt: Film und Clip **ohne Stimme und ohne Schrift**, Geräusche und Stimme als eigene Spuren, alle Bilder, Animationen, Bauplan, LIESMICH.txt.
+Ob die Links auf Dauer halten, ist nicht zugesichert: Der Nutzer lädt jedes ZIP zusätzlich selbst herunter.
+
+## Pflicht bei jeder neuen Folge
+1. `drehbuch.de.txt` schreiben, `python3 tools/film.py bau <ordner>`, Clip-Sätze in `szenen.json`, Aufhänger in `text/de.json`, `python3 tools/film.py pruef`.
+2. Schrift nie in Bilder malen lassen. Titel, Abspann und Untertitel erst beim Schnitt darüberlegen.
+3. Nach Bildern, Animation, Stimme und Schnitt jeweils zwischenspeichern (ZIP hochladen), nicht erst am Ende. Die Arbeitsumgebung löscht Dateien nach etwa 24 Stunden.
+4. Am Ende speichern: Film und Clip ohne Schrift, Geräusche und Stimme getrennt, `zeiten.json`, `einstellungen.json`, Untertitel, ZIP-Link.
+
+## Neue Sprache
+1. `text/de.json` nach `text/<sprache>.json` übersetzen, Nummern gleich lassen. Koranverse nach einer anerkannten Übersetzung in dieser Sprache, Hadithe nach sunnah.com. Von einem Muttersprachler mit Islamwissen prüfen lassen.
+2. `python3 tools/film.py pruef` meldet fehlende Sätze, `python3 tools/film.py srt <ordner> <sprache>` baut die Untertitel für Film und Clip.
+3. Stimme aufnehmen. Regeln wie im Deutschen: keine Stimme für Propheten, keine KI-Koranrezitation.
+4. Passt die Stimme in die alten Zeiten: Film ohne Schrift + Geräusche + neue Stimme zusammenlegen. Ist sie länger: mit dem Bauplan neu bauen, die Bilder passen sich an die Stimme an. Beides kostet nur die neue Stimme.
+5. Geräusche für eine neue Fassung neu laden (Lizenz pro Video).

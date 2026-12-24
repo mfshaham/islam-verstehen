@@ -1,0 +1,208 @@
+{
+ "ordner": "01-adam",
+ "nr": 1,
+ "status": "Film und Clip fertig (Dezember 2026)",
+ "laenge": 294.43,
+ "szenen": [
+  {
+   "id": "1",
+   "start": 0,
+   "ende": 34.39,
+   "bild": "Wilder Garten, zwei Figuren von hinten, der Baum, eine Flamme im Laub. Dann der Titel.",
+   "ton": "Wald, Lagerfeuer, tiefes Grollen, beim Titel ein tiefer Schlag",
+   "quelle": "Koran 20:117–120, 7:16–17",
+   "saetze": [
+    "1.01",
+    "1.02",
+    "1.03",
+    "1.04",
+    "1.05",
+    "1.06",
+    "1.07",
+    "1.08",
+    "1.09",
+    "1.10",
+    "1.11"
+   ]
+  },
+  {
+   "id": "2",
+   "start": 34.39,
+   "ende": 70.41,
+   "bild": "Leere Erde unter Sternen, Engel als Lichtformen, bunte Erde wirbelt von allein zusammen.",
+   "ton": "Wüstenwind, Grollen, wirbelnder Sand",
+   "quelle": "Koran 2:30, Abu Dawud 4693",
+   "saetze": [
+    "2.01",
+    "2.02",
+    "2.03",
+    "2.04",
+    "2.05",
+    "2.06",
+    "2.07",
+    "2.08",
+    "2.09",
+    "2.10",
+    "2.11"
+   ]
+  },
+  {
+   "id": "3",
+   "start": 70.41,
+   "ende": 98.48,
+   "bild": "Im Gewand geht warmes Licht an. Eine leuchtende Hand öffnet sich. Vögel, Berge und Meer erscheinen.",
+   "ton": "Wüstenwind, Meer, Wald",
+   "quelle": "Koran 15:29, 2:31–33, Bukhari 3326",
+   "saetze": [
+    "3.01",
+    "3.02",
+    "3.03",
+    "3.04",
+    "3.05",
+    "3.06",
+    "3.07",
+    "3.08"
+   ]
+  },
+  {
+   "id": "4",
+   "start": 98.48,
+   "ende": 144.76,
+   "bild": "Die Lichtformen sinken nieder. Eine Flamme bleibt aufrecht, wird dunkler und stürzt in die Tiefe.",
+   "ton": "Wüstenwind, Grollen, Flammen, Sturz mit Feuerball",
+   "quelle": "Koran 2:34, 7:11–17, 18:50. „Als Ehrung“ ist die Erklärung der Gelehrten, nicht der Vers selbst.",
+   "saetze": [
+    "4.01",
+    "4.02",
+    "4.03",
+    "4.04",
+    "4.05",
+    "4.06",
+    "4.07",
+    "4.08",
+    "4.09",
+    "4.10",
+    "4.11",
+    "4.12",
+    "4.13",
+    "4.14",
+    "4.15",
+    "4.16",
+    "4.17",
+    "4.18"
+   ]
+  },
+  {
+   "id": "5",
+   "start": 144.75,
+   "ende": 175.75,
+   "bild": "Zwei Figuren in langen Gewändern gehen durch den Garten. Der Baum steht allein im Licht.",
+   "ton": "Wald, am Ende Lagerfeuer und Grollen",
+   "quelle": "Koran 39:6, 2:35, 20:117. Der Name Hawwa stammt aus Hadithen, nicht aus dem Koran.",
+   "saetze": [
+    "5.01",
+    "5.02",
+    "5.03",
+    "5.04",
+    "5.05",
+    "5.06",
+    "5.07",
+    "5.08",
+    "5.09",
+    "5.10",
+    "5.11"
+   ]
+  },
+  {
+   "id": "6",
+   "start": 175.75,
+   "ende": 206.61,
+   "bild": "Wind, kaltes Licht, eine leuchtende Hand vor der Frucht. Dann völlige Stille und zwei angebissene Früchte.",
+   "ton": "Flüstern, Grollen, Windböen, Herzschlag, dann Stille",
+   "quelle": "Koran 20:120–121, 7:20–22",
+   "saetze": [
+    "6.01",
+    "6.02",
+    "6.03",
+    "6.04",
+    "6.05",
+    "6.06",
+    "6.07",
+    "6.08",
+    "6.09"
+   ]
+  },
+  {
+   "id": "7",
+   "start": 206.6,
+   "ende": 239.74,
+   "bild": "Blätter fallen über die Gewänder. Zwei Paar leuchtende Hände beten. Das warme Licht kehrt zurück.",
+   "ton": "Windböen, Wüstenwind, am Ende Wald",
+   "quelle": "Koran 7:16, 7:22–23, 2:37",
+   "saetze": [
+    "7.01",
+    "7.02",
+    "7.03",
+    "7.04",
+    "7.05",
+    "7.06",
+    "7.07",
+    "7.08",
+    "7.09"
+   ]
+  },
+  {
+   "id": "8",
+   "start": 239.74,
+   "ende": 287.43,
+   "bild": "Karge Berge, erster Regen, zwei Figuren gehen in den Sonnenaufgang. Kurz eine Stadt von heute. Am Ende zwei Schatten auf einem Feld.",
+   "ton": "Regen, Wald, Lagerfeuer, Stadt, zum Schluss Windböen und Regen",
+   "quelle": "Koran 7:24–25, 2:38, 5:27–31",
+   "saetze": [
+    "8.01",
+    "8.02",
+    "8.03",
+    "8.04",
+    "8.05",
+    "8.06",
+    "8.07",
+    "8.08",
+    "8.09",
+    "8.10",
+    "8.11",
+    "8.12",
+    "8.13",
+    "8.14"
+   ]
+  }
+ ],
+ "clip": {
+  "laenge": 55.44,
+  "saetze": [
+   "1.01",
+   "1.02",
+   "1.03",
+   "1.04",
+   "1.05",
+   "1.06",
+   "1.07",
+   "1.08",
+   "6.01",
+   "6.02",
+   "6.03",
+   "6.07",
+   "6.08",
+   "6.09",
+   "7.01",
+   "7.05",
+   "7.06",
+   "7.07",
+   "7.09",
+   "8.08",
+   "8.09",
+   "8.10",
+   "8.11"
+  ]
+ },
+ "archiv": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/f46d36bb-40e9-44ed-a769-20a1f9c521e7.zip"
+}

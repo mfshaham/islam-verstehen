@@ -17,6 +17,7 @@
 - `app/inhalt.js`: alle Inhalte (window.INHALT: CH Kapitel, EMB Embleme, LEX, QZ, PERS, LIB, HAD, DE, DAY, FILMS, DIFF).
 - `app/index.html`: die App (Quelle).
 - `docs/`: gebaute Web-App, wird veröffentlicht. Nie von Hand ändern, immer neu bauen.
+- `arbeit/film/`: Filme und Clips, Szenen, Texte und Zeiten getrennt nach Sprache (README.md dort lesen). Pflicht: nach jedem Schritt zwischenspeichern, Film und Clip immer auch ohne Stimme und ohne Schrift sichern, damit andere Sprachen möglich bleiben.
 - `tools/`: Werkzeuge. `arbeit/`: Rohtexte (roman/*.txt) und neue Kapitel (neu/*.json).
 
 ## Werkzeuge (im Projektordner aufrufen)
@@ -26,6 +27,7 @@
 - `python3 tools/setitems.py <json>`, `python3 tools/fix.py <json>`: kleine Änderungen.
 - `python3 tools/newch.py <meta.json>`: neues Kapitel einfügen.
 - `python3 tools/smoke.py`: alle Kapitel im Browser testen (Playwright).
+- `python3 tools/film.py`: Drehbücher in Szenen und Texte zerlegen, Sprachen prüfen, Untertitel bauen.
 - Bauen: `python3 tools/standalone.py && python3 tools/pwa.py`
 
 ## Veröffentlichen
