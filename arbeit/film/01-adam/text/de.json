@@ -2,7 +2,8 @@
  "sprache": "de",
  "titel": "Adam und Hawwa",
  "titelbild": [
-  "FOLGE 1",
+  "{name}",
+  "Folge 1",
   "Adam und Hawwa",
   "Friede sei mit ihnen"
  ],
@@ -10,7 +11,10 @@
  "clip_ende": [
   "Adam und Hawwa",
   "Friede sei mit ihnen",
-  "Der ganze Film: Folge 1",
+  "{clip_wo}",
+  "{name}",
+  "{clip_wann}",
+  "Koran 2:35–37 · 7:11–23 · 20:115–122",
   "Bilder und Stimme mit KI erstellt"
  ],
  "szenentitel": {
@@ -115,5 +119,14 @@
   "8.12": "Doch auf der Erde wartet schon die nächste Prüfung.",
   "8.13": "Zwei Söhne.",
   "8.14": "Und der erste Mord."
- }
+ },
+ "abspann": [
+  "Fortsetzung folgt",
+  "Folge 2: Die zwei Söhne Adams",
+  "{film_jetzt}",
+  "{name}",
+  "Quellen: Koran 2:30–39 · 7:11–25 · 15:29 · 18:50 · 20:115–123 · 39:6",
+  "Hadith: Abu Dawud 4693 · Bukhari 3326",
+  "Bilder und Stimme wurden mit KI erstellt."
+ ]
 }

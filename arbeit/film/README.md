@@ -15,6 +15,10 @@ Darum liegt alles getrennt: Szenen (ohne Sprache), Texte (pro Sprache), Zeiten u
 
 Folge 1 ist fertig, dort gibt es alle Dateien. `drehbuch.de.txt` fehlt dort, weil der Text direkt aus dem fertigen Film kommt.
 
+## Name und Datum
+`marke.json` enthält den Namen der Reihe und das Datum für Titel, Abspann und Clip-Ende. In den Texten stehen dafür Platzhalter wie `{name}`. Änderung = nur die Schrift-Szenen neu rendern, keine Credits.
+Jeder Clip endet mit: Titel, wo der ganze Film läuft, Name, Datum, Quellen, KI-Hinweis.
+
 ## Mediendateien (zu groß für GitHub)
 Pro Folge ein ZIP, Link in `szenen.json` unter `archiv`. Inhalt: Film und Clip **ohne Stimme und ohne Schrift**, Geräusche und Stimme als eigene Spuren, alle Bilder, Animationen, Bauplan, LIESMICH.txt.
 Ob die Links auf Dauer halten, ist nicht zugesichert: Der Nutzer lädt jedes ZIP zusätzlich selbst herunter.
