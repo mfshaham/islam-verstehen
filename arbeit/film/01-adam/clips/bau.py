@@ -177,7 +177,15 @@ def ton(c):
     e=np.abs(vo).max(1);w=int(.2*SR);cs=np.cumsum((e>.012).astype(np.float32));env=np.zeros(N,np.float32);env[w:]=(cs[w:]-cs[:-w])/w;env=np.roll(env,-w//2)
     duck=10**(-5*np.clip(env*1.4,0,1)/20)[:,None];mix=np.tanh((vo+bed*duck+hit*(.55+.45*duck))*1.1)/1.1;mix[-int(.3*SR):]*=np.linspace(1,0,int(.3*SR))[:,None]
     mix.astype(np.float32).tofile(f'teile/{c}.f32')
-    subprocess.run(f'ffmpeg -nostdin -v error -y -f f32le -ar 48000 -ac 2 -i teile/{c}.f32 -af "loudnorm=I=-14.5:TP=-2.5:LRA=9,aresample=48000,aformat=channel_layouts=stereo:sample_fmts=dbl,alimiter=limit=0.7:attack=3:release=80:level=disabled" -ar 48000 -ac 2 -c:a pcm_s16le teile/{c}.wav',shell=True,check=True)
+    # Lautheit: so lange nachstellen, bis -14 LUFS erreicht sind (YouTube, Instagram, TikTok)
+    import re;g=0.
+    for _ in range(4):
+        subprocess.run(f'ffmpeg -nostdin -v error -y -f f32le -ar 48000 -ac 2 -i teile/{c}.f32 -af "volume={g:.2f}dB,aresample=192000,alimiter=limit=0.8:attack=2:release=90:level=disabled,aresample=48000" -ar 48000 -ac 2 -c:a pcm_s16le teile/{c}.wav',shell=True,check=True)
+        r=subprocess.run(f'ffmpeg -nostdin -hide_banner -i teile/{c}.wav -af ebur128=peak=true -f null -',shell=True,capture_output=True,text=True).stderr;I=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',r)[-1]);tp=re.findall(r'Peak:\s+(-?[\d.]+) dBFS',r)[-1]
+        if abs(I+14)<.25: break
+        g+=-14-I
+    db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-6);rest=bed*duck+hit*(.55+.45*duck);an=np.abs(vo).max(1)>.01
+    print(c,f'{I} LUFS, Spitze {tp}, Stimme {db(vo[an]):.0f} dB, Geraeusche unter Stimme {db(rest[an]):.0f} dB, sonst {db(rest[~an]):.0f} dB',flush=True)
     vo.astype(np.float32).tofile(f'teile/{c}_stimme.f32');print('Ton',c,round(b['T'],2),flush=True)
 def zusammen(c):
     n=len(build(c)['o']);open(f'teile/{c}.txt','w').write(''.join(f"file '{c}/{k:02d}.mp4'\n" for k in range(n)));os.makedirs('fertig',exist_ok=True)
