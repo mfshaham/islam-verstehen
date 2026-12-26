@@ -4,18 +4,18 @@ from multiprocessing import Pool
 from PIL import Image,ImageDraw,ImageFont
 from engine9 import *
 from clips import CLIPS,V,SEG
-src=open('post.py').read();ns={};exec(src[src.index('TX='):src.index('o,v,L=build()')],ns);TX=ns['TX']
+src=open('post.py').read();ns={};exec(src[src.index('TX='):src.index('o,v,L=build()')],ns);TX={k:[x.replace(' …','…') for x in v] for k,v in ns['TX'].items()}
 A=json.load(open('asr.json'));A['4']=A['4'][15:]
 A['4a']=[[0,.24,''],[.24,.7,''],[.7,.96,''],[.96,1.26,''],[1.26,1.98,''],[2.18,2.6,''],[2.6,2.74,''],[2.74,3.2,''],[3.2,3.44,''],[3.44,3.9,''],[4.38,4.68,''],[4.68,5.44,''],[5.84,6.04,''],[6.04,6.24,''],[6.24,6.94,'']]
 A['6b']=[[0,.2,''],[.2,.6,''],[.97,1.36,''],[1.36,1.66,''],[2.14,2.36,''],[2.36,2.65,'']]
 def words(s):
     k,j=s.split('.');j=int(j);n=[len(x.split()) for x in TX[k]];i=sum(n[:j-1]);assert k in('6',) or len(A[k])==sum(n),(k,len(A[k]),sum(n));return A[k][i:i+n[j-1]]
-def teile(w,m=21):
+def teile(w,m=25):
     """Woerter in gut lesbare Haeppchen: hoechstens 2 Zeilen, moeglichst gleich lang"""
     n=len(w);L=lambda a,b:len(' '.join(x[2] for x in w[a:b]));best=[1e9]*(n+1);best[0]=0;p=[0]*(n+1)
     for b in range(1,n+1):
         for a in range(max(0,b-5),b):
-            l=L(a,b);c=best[a]+3+(max(0,l-m)*4)+((m-4-l)**2*.05 if l<m-4 else 0)+(3 if b-a==1 and n>2 else 0)
+            l=L(a,b);c=best[a]+3+(max(0,l-m)*4)+((16-l)**2*.05 if l<16 else 0)+(3 if b-a==1 and n>2 else 0)
             if c<best[b]: best[b]=c;p[b]=a
     o=[];b=n
     while b: o.append(w[p[b]:b]);b=p[b]
