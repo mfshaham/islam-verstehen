@@ -26,7 +26,7 @@ def build(c):
         gid,lead,segs,gap,tail,vis=g[:6];x=t+lead;st[gid]=t
         for j,s in enumerate(segs):
             k,a,b=SEG[s];voice.append((V[k],a,b,x));tx=C.get('txt',{}).get(s,TX[k][int(s.split('.')[1])-1]).split();w=words(s);assert len(w)==len(tx),(s,len(w),len(tx))
-            if s in('6.6','7.7') and not tx[-1].endswith('“'): tx[-1]+='“'
+            if (s=='6.6' or s=='7.7' and not any('7.8' in h[2] for h in C['G'])) and not tx[-1].endswith('“'): tx[-1]+='“'
             w=[[max(0,q[0]-a)+x,max(0,q[1]-a)+x,z] for q,z in zip(w,tx)]
             cap+=[list(z) for z in teile(w)];x+=(b-a)+(gap if j<len(segs)-1 else 0)
         L=(x-t)+tail;fx=sum(v['d'] for v in vis if v['t'] in'cw')
