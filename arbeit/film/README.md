@@ -15,6 +15,12 @@ Darum liegt alles getrennt: Szenen (ohne Sprache), Texte (pro Sprache), Zeiten u
 
 Folge 1 ist fertig, dort gibt es alle Dateien. `drehbuch.de.txt` fehlt dort, weil der Text direkt aus dem fertigen Film kommt.
 
+## Mehrere Kurzclips pro Folge (Wunsch des Nutzers vom 26.12.2026)
+Aus jedem fertigen Film werden mehrere Clips (18 bis 31 Sekunden) mit eigenem Hook. Vorlage: `01-adam/clips/`.
+- `clips.py`: Hook, Satznummern, Bilder, Quellen und Geräusche je Clip. `bau.py`: `plan`, `check` (Bildübersicht), `ton`, `voll`.
+- Braucht einen Bauordner mit `panels/` (3_Bilder), `clips/` (4_Animationen), `voice/`, `sfx/`, `depth/`, `fonts/`, dazu `engine9.py`, `plan.py`, `post.py`, `asr.json` (liegen im ZIP, Link in `szenen.json` unter `kurzclips`).
+- Hook ab dem ersten Bild, Quelle klein im Bild, Ende 3 Sekunden mit Quellen und KI-Hinweis, -14 LUFS.
+
 ## Name und Datum
 `marke.json` enthält den Namen der Reihe und das Datum für Titel, Abspann und Clip-Ende. In den Texten stehen dafür Platzhalter wie `{name}`. Änderung = nur die Schrift-Szenen neu rendern, keine Credits.
 Jeder Clip endet mit: Titel, `clip_wo`, App-Name (Zakiya), Serie, `clip_wann`, Quellen, KI-Hinweis.

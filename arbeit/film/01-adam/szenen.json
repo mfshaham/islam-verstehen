@@ -214,5 +214,65 @@
   "bild_film": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/bdf7b8d9-778d-4400-bdcf-350391f17253.jpg",
   "bild_clip": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/9db6c354-c14e-44ab-b10c-d68300af4edb.jpg"
  },
- "archiv_clip_zakiya": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/19054dae-06aa-434f-af27-f56f4fa1c5eb.zip"
+ "archiv_clip_zakiya": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/19054dae-06aa-434f-af27-f56f4fa1c5eb.zip",
+ "kurzclips": {
+  "hinweis": "9 weitere Clips vom 26.12.2026, Bauplan in clips/clips.py, Programm clips/bau.py",
+  "archiv": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/ed5e8f3f-eb51-42d5-a77f-7d1dd8d5b01a.zip",
+  "clips": [
+   {
+    "nr": 2,
+    "id": "engel",
+    "haken": "War der Teufel mal ein Engel?",
+    "datei": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/5973579c-158d-4ede-9ace-e8bab16a46b2.mp4"
+   },
+   {
+    "nr": 3,
+    "id": "apfel",
+    "haken": "War es wirklich ein Apfel?",
+    "datei": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/2efff454-d9d8-4402-98b9-c5ad4ad222ce.mp4"
+   },
+   {
+    "nr": 4,
+    "id": "schuld",
+    "haken": "War Hawwa (Eva) an allem schuld?",
+    "datei": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/31188b25-9fc5-43a0-8f5b-38241502cde7.mp4"
+   },
+   {
+    "nr": 5,
+    "id": "satz",
+    "haken": "Dieser Satz brachte Iblis zu Fall",
+    "datei": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/f7a66430-ade6-4de7-b9fa-9afe7c7fb148.mp4"
+   },
+   {
+    "nr": 6,
+    "id": "schwur",
+    "haken": "Iblis hat etwas über dich geschworen",
+    "datei": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/b6541987-e2d4-4a43-9dfc-3f65205274ff.mp4"
+   },
+   {
+    "nr": 7,
+    "id": "vergeben",
+    "haken": "Warum wurde Adam vergeben und Iblis nicht?",
+    "datei": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/72a51a55-9ea9-44c9-bf21-790cc9259ef7.mp4"
+   },
+   {
+    "nr": 8,
+    "id": "salam",
+    "haken": "Seit wann sagen wir Salam?",
+    "datei": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/1448091c-11f3-466d-8469-40e8103843ac.mp4"
+   },
+   {
+    "nr": 9,
+    "id": "farben",
+    "haken": "Warum sehen wir so verschieden aus?",
+    "datei": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/ee9c1a66-765c-436c-9f1d-5be209805e6e.mp4"
+   },
+   {
+    "nr": 10,
+    "id": "frage",
+    "haken": "Diese Frage stellten die Engel Allah",
+    "datei": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Nt7XKW2oepEpaA0nbZfNDcLNfI/3d7ecd8d-7dc4-4604-a3b9-51af2d608c1f.mp4"
+   }
+  ]
+ }
 }
