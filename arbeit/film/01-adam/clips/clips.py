@@ -1,0 +1,102 @@
+"""Kurzclips aus Folge 1: Bauplan (Hook, Saetze, Bilder, Quellen). Satznummern wie in plan.py: 4a.1-4 = 4.01-4.04, 4.n = 4.(n+4), 6b.1-3 = 6.07-6.09."""
+from plan import V,SEG,I,K,WARM
+def B(d): return dict(t='w',p='clips/main.mp4',ss=6.3,d=d,w=0,k=dict(grade=WARM,x=550,w=900))
+HAND=lambda d:K('clips/main.mp4',9.6,d,crop='608:1080:380:0')
+GEHEN=lambda ss,d:K('clips/main.mp4',ss,d,crop='608:1080:562:0')
+# Gruppe: (id, Vorlauf, Saetze, Pause, Nachlauf, Bilder[, Karte])   Karte = (goldene Zeilen, weisse Zeilen)
+CLIPS={
+'engel':dict(nr=2,kicker='Stimmt das?',hook=['War der Teufel','mal ein Engel?'],q='Koran 2:34 · 18:50 · 55:15 · Muslim 2996',G=[
+ ('a1',.1,['4a.1'],0,.05,[I('R14','in','fire glow embers mist',at=(.5,.5),rate=2.4)]),
+ ('a2',.05,['4a.2'],0,.15,[I('R13','in','glow cloth mist',at=(.5,.55),base=1.1,rate=2)]),
+ ('a3',.05,['4.1','4.2'],.1,.1,[K('clips/main.mp4',0,3.4)]),
+ ('a4',.1,['4.3'],0,.25,[I('G3','in','fire embers',rate=2.2)]),
+ ('a5',.05,['1.7'],0,.3,[K('clips/main.mp4',3.7,1.68)]),
+ ('k1',0,[],0,4.4,[I('B1','in','fire embers sway',rate=1.4)],(['Engel: aus Licht','Dschinn: aus Feuer'],['Die meisten Gelehrten sagen:','Iblis war kein Engel.']))],
+ tags=[('Koran 18:50','a3','a4'),('Hadith: Muslim 2996','a5','k1')],
+ amb=[('fire','a1','a2',-14,0),('fire','a4','k1',-7,20),('deep','a1','k1',-9,0),('wind','a1','a3',-16,3)],hits=[('boom','a1',-8),('boom','a4',-5),('whoosh','a3',-11),('boom','k1',-9)]),
+'apfel':dict(nr=3,kicker='Stimmt das?',hook=['War es wirklich','ein Apfel?'],q='Koran 2:35 · 1. Mose 3',G=[
+ ('a1',.1,['5.5'],0,.1,[I('A4','in','sway motes pulse',at=(.5,.45),rate=2.4)]),
+ ('a2',.05,['5.6'],0,.2,[I('I4','right','sway motes',sweep=(.25,.55),base=1.06)]),
+ ('a3',.05,['5.7'],0,.3,[I('R31','right','sway cloth motes',sweep=(.40,.66),base=1.05)]),
+ ('a4',.15,['5.8'],0,.25,[I('R32','in','sway cloth motes',at=(.50,.36),base=1.35,rate=2)]),
+ ('a5',.1,['5.9'],0,.45,[I('A4','out','sway motes pulse',at=(.5,.42),base=1.05,rate=2.4)]),
+ ('k1',0,[],0,4.4,[I('J1','in','sway glow motes',at=(.5,.45),rate=1.2)],(['Und der Apfel?'],['Den nennt auch','die Bibel nicht.','Er kommt aus','europäischen Bildern.']))],
+ tags=[('Koran 2:35','a3','a5'),('1. Mose 3: „Frucht“','k1','k1')],
+ amb=[('forest','a1','a5',-9,5),('deep','a3','a4',-12,0),('forest','k1','k1',-14,40)],hits=[('boom','a1',-9),('whoosh','a4',-11),('boom','k1',-6)]),
+'schuld':dict(nr=4,kicker='Stimmt das?',hook=['War Hawwa (Eva)','an allem schuld?'],q='Koran 7:20–23 · 20:121 · 2:37',G=[
+ ('a1',.1,['6.1'],0,.1,[I('K2','right','cloth sway embers',sweep=(.70,.40),base=1.05)]),
+ ('a2',.05,['6.2'],0,.2,[I('K1','up','sway embers mist',at=(.5,.5),base=1.15)]),
+ ('a3',.05,['6.5','6.6'],.1,.3,[I('R32','in','sway cloth motes',at=(.49,.5),base=1.03,rate=1.6)]),
+ ('a4',.1,['6b.1'],0,.35,[I('R33','right','gust leaves mist',sweep=(.36,.30),base=1.05)]),
+ ('a5',0,[],0,2.7,[B(2.7)]),
+ ('a6',.4,['6b.2','6b.3'],.4,.7,[I('R34','left','mist motes',sweep=(.35,.60),base=1.02)]),
+ ('a7',.1,['7.5','7.6','7.7'],.12,.25,[HAND(2.3),I('M4','left','mist motes pulse',sweep=(.70,.45),base=1.05)]),
+ ('a8',.15,['7.9'],0,.4,[I('R42','in','motes sway mist pulse',at=(.47,.5),base=1.04)]),
+ ('k1',0,[],0,3.4,[I('R43','out','sway cloth motes',at=(.52,.5),base=1.05)],(['Nicht sie allein.'],['Beide aßen.','Beide bereuten.']))],
+ tags=[('Zu beiden: Koran 7:20–21','a2','a3'),('Koran 20:121','a6','a6'),('Koran 7:23','a7','a7'),('Koran 2:37','a8','a8')],
+ amb=[('forest','a1','a3',-17,10),('whisper','a1','a3',-14,3),('deep','a1','a4',-9,0),('wind','a4','a4',-3,8),('heart','a5','a5',0,0),('wind','a7','a7',-14,20),('forest','a8','k1',-9,60)],hits=[('boom','a1',-8),('boom','a6',-3),('whoosh','a4',-11),('whoosh','a7',-13)]),
+'satz':dict(nr=5,kicker=None,hook=['Dieser Satz brachte','Iblis zu Fall'],q='Koran 7:12–13 · 38:76',txt={'4.5':'„Ich bin besser als er.“','4.6':'„Ich bin aus Feuer,'},G=[
+ ('a1',.35,['4.5'],0,.35,[I('G3','in','fire embers',rate=2.6)]),
+ ('a2',.05,['4.6','4.7'],.15,.35,[I('R21','left','fire embers sway',sweep=(.42,.56),base=1.06)]),
+ ('a3',.1,['4.8'],0,.2,[K('clips/main.mp4',3.6,2.38)]),
+ ('a4',.05,['4.9'],0,.35,[I('H1','down','fire embers mist',rate=2.2)]),
+ ('a5',0,[],0,1.2,[I('H2','in','fire embers mist',rate=2.4)]),
+ ('k1',0,[],0,3.4,[I('R52','in','motes',at=(.505,.55),rate=1.6)],(['Hast du das auch','schon mal gedacht?'],[]))],
+ tags=[('Koran 7:12','a2','a2'),('Koran 7:13','a4','a5')],
+ amb=[('fire','a1','a5',-6,1),('deep','a1','a5',-7,0),('wind','k1','k1',-16,5)],hits=[('boom','a1',-3),('boom','a4',-4),('whoosh','a3',-10),('whoosh','k1',-12)]),
+'schwur':dict(nr=6,kicker=None,hook=['Iblis hat etwas','über dich geschworen'],q='Koran 7:16–17 · 17:62 · 2:38',G=[
+ ('a1',.15,['4.11'],0,.15,[I('R21','in','fire embers sway',at=(.5,.55),rate=2.6)]),
+ ('a2',.05,['4.12'],0,.15,[I('R52','in','embers mist',at=(.505,.55),rate=2.4)]),
+ ('a3',.05,['4.13'],0,.1,[I('R22','in','fire embers mist sway',at=(.5,.45),rate=2)]),
+ ('a4',.05,['4.14'],0,.35,[I('R22','right','fire embers mist sway',sweep=(.66,.36),base=1.25)]),
+ ('a5',.1,['6.1'],0,.1,[I('K1','up','sway embers mist',at=(.5,.5),base=1.15)]),
+ ('a6',.05,['6.2'],0,.4,[I('P2','right','embers mist',sweep=(.62,.76),base=1.08)]),
+ ('a7',.15,['8.5'],0,.1,[I('R42','in','motes sway mist pulse',at=(.47,.45),base=1.04,rate=1.8)]),
+ ('a8',.1,['8.6','8.7'],.2,.8,[GEHEN(12.1,2.8),I('R53','in','motes pulse',at=(.45,.5),base=1.04)])],
+ tags=[('Koran 7:16–17','a2','a4'),('Koran 2:38','a7','a8')],
+ amb=[('fire','a1','a4',-7,2),('deep','a1','a6',-7,0),('whisper','a5','a6',-13,5),('wind','a7','a8',-15,30)],hits=[('boom','a1',-3),('boom','a3',-8),('boom','a4',-6),('whoosh','a2',-11),('whoosh','a7',-10)]),
+'vergeben':dict(nr=7,kicker=None,hook=['Warum wurde Adam','vergeben und','Iblis nicht?'],q='Koran 7:12–16 · 7:23 · 2:37',G=[
+ ('a1',.1,['8.8'],0,.15,[I('R21','in','fire embers sway',at=(.5,.55),rate=2.2)]),
+ ('a2',.05,['8.9'],0,.3,[I('R52','in','motes',at=(.505,.55),rate=1.8)]),
+ ('a3',.1,['7.3'],0,.25,[I('G3','out','fire embers',base=1.05,rate=2)]),
+ ('a4',.1,['7.4'],0,.15,[I('M3','in','sway cloth mist',at=(.46,.6),base=1.25,rate=1.8)]),
+ ('a5',.05,['7.5','7.6','7.7'],.12,.2,[HAND(2.3),I('M4','left','mist motes pulse',sweep=(.70,.50),base=1.05)]),
+ ('a6',.05,['7.8'],0,.35,[I('M4','right','mist motes pulse',sweep=(.28,.40),base=1.12)]),
+ ('a7',.15,['7.9'],0,.4,[I('R42','in','motes sway mist pulse',at=(.47,.5),base=1.04)]),
+ ('a8',.05,['8.10'],0,.25,[I('R14','in','fire glow embers mist',at=(.5,.5),rate=2)]),
+ ('a9',.1,['8.11'],0,.6,[I('R53','in','motes pulse',at=(.45,.5),base=1.04,w=.75),GEHEN(12.3,2.1)])],
+ tags=[('Koran 7:16','a3','a3'),('Koran 7:23','a5','a6'),('Koran 2:37','a7','a7')],
+ amb=[('deep','a1','a1',-9,0),('wind','a2','a2',-16,0),('deep','a3','a3',-6,8),('wind','a4','a6',-14,12),('forest','a7','a7',-9,60),('deep','a8','a8',-7,14),('forest','a9','a9',-11,95)],hits=[('boom','a1',-6),('boom','a3',-6),('whoosh','a4',-12),('boom','a8',-6),('whoosh','a9',-12)]),
+'salam':dict(nr=8,kicker=None,hook=['Seit wann sagen','wir Salam?'],q='Koran 2:31–33 · Bukhari 3326',G=[
+ ('a1',.15,['3.7'],0,.3,[I('F4','right','glow cloth sway',sweep=(.30,.46),base=1.05)]),
+ ('a2',.1,['3.3'],0,.2,[I('F1','in','water motes',at=(.5,.45),rate=2),I('F2','in','water sway',at=(.63,.5),rate=2)]),
+ ('a3',.05,['3.4'],0,.2,[I('E4','in','glow cloth mist',at=(.49,.55),rate=2)]),
+ ('a4',.05,['3.5'],0,.35,[I('F3','right','sway',sweep=(.38,.50),base=1.05)]),
+ ('a5',.1,['3.6'],0,.2,[I('F4','in','glow cloth sway motes',at=(.31,.5),base=1.03,rate=1.4)]),
+ ('a6',.1,['3.7','3.8'],.4,.6,[I('F4','right','glow cloth sway motes',sweep=(.42,.66),base=1.15)]),
+ ('k1',0,[],0,3.6,[I('B3','up','motes glow',at=(.5,.5),rate=1.4)],(['Schick diesen Gruß','jemandem weiter.'],['Er gilt für alle','Kinder Adams.']))],
+ tags=[('Koran 2:31–33','a2','a4'),('Hadith: Bukhari 3326','a5','k1')],
+ amb=[('wind','a1','a1',-16,0),('ocean','a2','a2',-8,3),('wind','a3','k1',-17,10)],hits=[('boom','a1',-9),('whoosh','a2',-12),('whoosh','a5',-13),('boom','k1',-10)]),
+'farben':dict(nr=9,kicker=None,hook=['Warum sehen wir','so verschieden aus?'],q='Abu Dawud 4693 · Koran 15:29',G=[
+ ('a1',.1,['2.7'],0,.2,[I('D4','in','dustmix pulse mist',at=(.5,.5),base=1.04,rate=2)]),
+ ('a2',.05,['2.8'],0,.1,[I('D1','in','dustred',rate=2.6)]),
+ ('a3',.05,['2.9'],0,.1,[I('D2','left','dustwhite',sweep=(.42,.62),base=1.08)]),
+ ('a4',.05,['2.10'],0,.25,[I('D3','in','dustblack mist',rate=2.6)]),
+ ('a5',.1,['2.11'],0,.4,[I('R44','right','rain',sweep=(.24,.52),base=1.05)]),
+ ('a6',.1,['3.1'],0,.2,[I('E1','in','dustgold glow motes pulse',at=(.5,.5),rate=2)]),
+ ('a7',.1,['3.2'],0,.9,[I('E3','left','motes pulse',sweep=(.30,.50),base=1.05),I('E2','in','sway cloth motes',at=(.64,.5),base=1.05,rate=2)])],
+ tags=[('Hadith: Abu Dawud 4693','a1','a5'),('Koran 15:29','a6','a7')],
+ amb=[('wind','a1','a4',-9,0),('deep','a1','a4',-11,0),('wind','a5','a5',-15,20),('wind','a6','a7',-11,40)],hits=[('boom','a1',-7),('boom','a2',-7),('boom','a3',-7),('boom','a4',-6),('whoosh','a5',-11),('boom','a7',-5)]),
+'frage':dict(nr=10,kicker=None,hook=['Diese Frage stellten','die Engel Allah'],q='Koran 2:30–33',G=[
+ ('a1',.1,['2.1'],0,.15,[I('R11','in','glow stars mist',at=(.5,.55),base=1.05,rate=2)]),
+ ('a2',.1,['2.2'],0,.1,[I('C1','right','stars mist',sweep=(.52,.78),base=1.05)]),
+ ('a3',.05,['2.3'],0,.35,[I('R11','left','glow stars mist',at=(.7,.6),base=1.35)]),
+ ('a4',.05,['2.4'],0,.1,[I('R12','right','glow stars',sweep=(.42,.58),base=1.05)]),
+ ('a5',.05,['2.5'],0,.5,[I('C4','left','fire embers mist',sweep=(.26,.66),base=1.05)]),
+ ('a6',.15,['2.6'],0,.4,[I('R12','out','glow stars',at=(.5,.42),base=1.2,rate=1.6)]),
+ ('k1',0,[],0,3.8,[I('B3','in','motes glow',at=(.5,.4),rate=1.4)],(['Was wusste Allah,','das die Engel','nicht wussten?'],['Die Antwort:','Koran 2:31–33']))],
+ tags=[('Koran 2:30','a2','a6')],
+ amb=[('wind','a1','a4',-11,0),('deep','a1','a4',-11,0),('fire','a5','a5',-7,5),('deep','a5','a5',-5,10),('wind','a6','k1',-13,30)],hits=[('boom','a1',-7),('whoosh','a4',-12),('boom','a5',-4),('whoosh','a6',-11),('boom','k1',-8)]),
+}
+ENDE=3.2
+for c in CLIPS.values(): c['G'].append(('z1',0,[],0,ENDE,[I('B4','in','stars',base=1.1,rate=.4)]))
