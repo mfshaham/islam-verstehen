@@ -12,7 +12,7 @@ CLIPS={
  ('a3',.05,['4.1','4.2'],.1,.1,[K('clips/main.mp4',0,3.4)]),
  ('a4',.1,['4.3'],0,.25,[I('G3','in','fire embers',rate=2.2)]),
  ('a5',.05,['1.7'],0,.3,[I('B1','in','fire embers sway',rate=2.4)]),
- ('k1',0,[],0,4.4,[I('R14','out','fire glow embers mist',at=(.5,.5),base=1.25,rate=1.6)],(['Engel: aus Licht','Dschinn: aus Feuer'],['Die meisten Gelehrten sagen:','Iblis war kein Engel.']))],
+ ('k1',0,[],0,5.4,[I('R14','out','fire glow embers mist',at=(.5,.5),base=1.25,rate=1.6)],(['Engel: aus Licht','Dschinn: aus Feuer'],['Der Koran nennt ihn Dschinn.','Ob er vorher ein Engel war,','darüber sind sich','Gelehrte uneinig.']))],
  tags=[('Koran 18:50','a3','a4'),('Hadith: Muslim 2996','a5','k1')],
  amb=[('fire','a1','a2',-14,0),('fire','a4','k1',-7,20),('deep','a1','k1',-9,0),('wind','a1','a3',-16,3)],hits=[('boom','a1',-8),('boom','a4',-5),('whoosh','a3',-11),('boom','k1',-9)]),
 'apfel':dict(nr=3,kicker='Stimmt das?',hook=['War es wirklich','ein Apfel?'],q='Koran 2:35 · 1. Mose 3',G=[
