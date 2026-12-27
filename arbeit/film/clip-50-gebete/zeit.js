@@ -20,8 +20,8 @@ const TEXT=[
  {id:'f1',s:'Und Allah sagt: Es sind fünf.',cap:'Und Allah sagt:|„Es sind fünf.',gap:1.3},
  {id:'f2',s:'Und es sind fünfzig.',cap:'Und es sind 50.“',gap:.75},
  {id:'f3',s:'Fünf Gebete. Mit dem Lohn von fünfzig.',cap:'5 Gebete.|Mit dem Lohn|von 50.',gap:.9},
- {id:'g1',s:'Und war das am siebenundzwanzigsten Radschab?',cap:'',gap:.3,v:2},
+ {id:'g1',s:'Und war das am siebenundzwanzigsten Radschab?',cap:'',gap:.3},
  {id:'g2',s:'Dass die Reise geschah, steht im Koran. Der genaue Tag ist nicht sicher überliefert.',cap:'',gap:.7},
- {id:'h1',s:'Welches der fünf fällt dir am schwersten?',cap:'',gap:2.4,v:2},
+ {id:'h1',s:'Welches der fünf fällt dir am schwersten?',cap:'',gap:2.4},
 ];
 if(typeof module!=='undefined')module.exports=TEXT;
