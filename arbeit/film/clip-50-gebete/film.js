@@ -5,9 +5,9 @@ const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.i
 // ---------- Zeiten
 const S={};let cur=.15;for(const x of TEXT){const d=ZEITEN.d[x.id];S[x.id]={a:cur,b:cur+d,d};cur+=d+x.gap}
 const TOT=Math.round(cur*30)/30;
-const wt=(id,f)=>S[id].a+S[id].d*f;
-const Z={ B:S.b1.a-.45, J1:wt('b1',.6), J2:wt('b1',.97), UP:S.b2.a-.05, TOP:S.c1.a+.35, GEB:wt('c1',.72), DN:S.d1.a-.35, MU:S.d1.a+1.15,
-  n40:wt('e2',.5), n30:S.e4.a+.06, n20:S.e5.a+.06, n10:S.e6.a+.06, n5:wt('e7',.62), F:S.f1.a-.4, F5:wt('f1',.68), F50:wt('f2',.42), G:S.g1.a-.35, G2:S.g2.a, H:S.h1.a-.3 };
+const ME=ZEITEN.m||{},wt=(id,f)=>S[id].a+S[id].d*(f<.9&&ME[id]!=null?ME[id]:f);
+const Z={ B:S.b1.a-.45, J1:wt('b1',.6)-.5, J2:wt('b1',.97), UP:S.b2.a-.05, TOP:S.c1.a+.35, GEB:wt('c1',.72), DN:S.d1.a-.35, MU:S.d1.a+1.15,
+  n40:wt('e2',.5), n30:S.e4.a+.08, n20:S.e5.a+.08, n10:S.e6.a+.08, n5:wt('e7',.62), F:S.f1.a-.4, F5:wt('f1',.68), F50:wt('f2',.42), G:S.g1.a-.35, G2:S.g2.a, H:S.h1.a-.3 };
 const RED=[[Z.n40,50,40],[Z.n30,40,30],[Z.n20,30,20],[Z.n10,20,10],[Z.n5,10,5]];
 if(typeof document==='undefined'){module.exports={S,Z,TOT,RED}}else{
 // ---------- Hilfsbilder
@@ -31,7 +31,7 @@ const OHNE=location.search.includes('ohne'); // film.html?ohne = Bild ganz ohne 
 function txt(s,x,y,f,px,col,{st=0,a=1,al='center',sh=16}={}){if(a<=.003||OHNE)return;g.globalAlpha=a;g.font=F(f,px);g.textAlign=al;g.textBaseline='alphabetic';g.lineJoin='round';if(sh){g.shadowColor='rgba(8,5,12,.75)';g.shadowBlur=sh}if(st){g.lineWidth=st*2;g.strokeStyle=INK;g.strokeText(s,x,y)}g.fillStyle=col;g.fillText(s,x,y);g.shadowBlur=0;g.shadowColor='transparent'}
 function pille(s,y,a,{px=38,bg='rgba(20,14,8,.78)',fg=WH,h=70}={}){if(a<=.003||OHNE)return;g.globalAlpha=a;g.font=F(MO,px);const w=g.measureText(s).width;g.fillStyle=bg;g.beginPath();g.roundRect(540-w/2-30,y,w+60,h,h/2);g.fill();txt(s,540,y+h/2+px*.36,MO,px,fg,{a,sh:0})}
 // Untertitel mit mitlaufendem Wort
-const CAP=[];for(const x of TEXT){if(!x.cap)continue;const s=S[x.id],hp=x.cap.split('|').map(h=>h.split(' ')),n=hp.flat().map(w=>w.replace(/[^\wäöüßÄÖÜﷺ]/g,'').length+2+(/^\d+/.test(w)?6:0)+(w==='ﷺ'?14:0)+(/[.:?!]/.test(w)?2:0)),tot=n.reduce((a,b)=>a+b,0);let i=0,c=0;const wz=ZEITEN.w&&ZEITEN.w[x.id];hp.forEach(h=>{const ws=h.map(w=>{const a=wz?wz[i][0]:s.a+s.d*c/tot;c+=n[i];const b=wz?wz[i][1]:s.a+s.d*c/tot;i++;return[w,a,b]});CAP.push(ws)})}
+const CAP=[];for(const x of TEXT){if(!x.cap)continue;const s=S[x.id],hp=x.cap.split('|').map(h=>h.split(' ')),n=hp.flat().map(w=>w.replace(/[^\wäöüßÄÖÜﷺ]/g,'').length+2+(/^\d+/.test(w)?6:0)+(w==='ﷺ'?14:0)+(/[.:?!]/.test(w)?2:0)),tot=n.reduce((a,b)=>a+b,0);let i=0,c=0;const wz=ZEITEN.w&&ZEITEN.w[x.id];hp.forEach(h=>{const ws=h.map(w=>{const a=wz?s.a+wz[i][0]:s.a+s.d*c/tot;c+=n[i];const b=wz?s.a+wz[i][1]:s.a+s.d*c/tot;i++;return[w,a,b]});CAP.push(ws)})}
 CAP.forEach((c,i)=>{const nx=CAP[i+1]?CAP[i+1][0][1]:1e9;c.end=Math.min(nx-.02,c[c.length-1][2]+.5)});
 function untertitel(t){for(const c of CAP){if(t<c[0][1]-.05||t>=c.end)continue;const px=80;const wd=w=>{g.font=w==='ﷺ'?F(AM,96):F(MO,px);return g.measureText(w).width},sp=(g.font=F(MO,px),g.measureText(' ').width);let L=[[]],wi=0;c.forEach((w,i)=>{const b=wd(w[0]);if(wi&&wi+sp+b>880){L.push([]);wi=0}L[L.length-1].push([i,w[0],b]);wi+=(wi?sp:0)+b});let on=0;c.forEach((w,i)=>{if(w[1]-.04<=t)on=i});const p=out((t-c[0][1]+.05)/.14);let y=1370-(L.length-1)*49;for(const l of L){let x=540-(l.reduce((a,q)=>a+q[2],0)+sp*(l.length-1))/2;for(const[i,w,b]of l){txt(w,x,y+(1-p)*18+(w==='ﷺ'?6:0),w==='ﷺ'?AM:MO,w==='ﷺ'?96:px,i===on?GOLD:WH,{st:w==='ﷺ'?3:7,al:'left',a:p,sh:14});x+=b+sp}y+=99}}}
 // ---------- Kamera (Hoehe ueber dem Boden, waagrecht)
