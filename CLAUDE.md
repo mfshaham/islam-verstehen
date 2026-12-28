@@ -18,7 +18,7 @@ App und Internetseite heißen **Zakiya**, die Filmserie heißt **Spuren des Lich
 - Anime-Filme: Propheten, Kalifen, alle Gefährten (auch Khalid, Bilal, Salman, Musab) und die Familie des Propheten nie mit Gesicht oder Haaren, ohne Ausnahme: nur von hinten, mit Umhang und Licht statt Gesicht (Entscheidung des Nutzers vom 24.12.2026: im Zweifel die strengere Meinung). Muhammad ﷺ nie als Figur, nur Licht oder die Sicht der anderen. Schlachten ohne Blut.
 
 ## Aufbau
-- `app/inhalt.js`: alle Inhalte (window.INHALT: CH Kapitel, EMB Embleme, LEX, QZ, PERS, LIB, HAD, DE, DAY, FILMS, DIFF, SERIE). SERIE = Filmserie mit Links, Fassung und Terminen.
+- `app/inhalt.js`: alle Inhalte (window.INHALT: CH Kapitel, EMB Embleme, LEX, QZ, PERS, LIB, HAD, DE, DAY, FILMS, DIFF, BELEG, SERIE). SERIE = Filmserie mit Links, Fassung und Terminen.
 - `app/index.html`: die App (Quelle).
 - `docs/`: gebaute Web-App, wird veröffentlicht. Nie von Hand ändern, immer neu bauen.
 - `arbeit/film/`: Filme und Clips, Szenen, Texte und Zeiten getrennt nach Sprache (README.md dort lesen). Pflicht: nach jedem Schritt zwischenspeichern, Film und Clip immer auch ohne Stimme und ohne Schrift sichern, damit andere Sprachen möglich bleiben.

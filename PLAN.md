@@ -15,6 +15,8 @@
 - 24.12.2026: Name „Zakiya“ für App und Internetseite. Filmseite mit Serie „Spuren des Lichts“: Folge 1 und Kurzclip (Fassung 24.12.2026), Termine für Folge 2 bis 5. Clip-Ende nennt jetzt Zakiya
 - 24.12.2026: Bereich „Stimmt das?“ mit 56 eingeordneten Behauptungen in 33 Kapiteln (STIMMT in inhalt.js), dazu eine Szene in den Drehbüchern 2 bis 5. Noch ohne Einträge: vor allem Schlachten, Kalifen Abu Bakr und Uthman, Gelehrte, Schiiten-Pfad
 
+- 28.12.2026: Neues Kapitel „Vom Streit zur Spaltung“ (riss, Teil 4, nach gabelung): 632 bis heute in zehn Schritten, sunnitische, schiitische und zaiditische Sicht. Dazu Tabelle `BELEG` (14 Belege beider Seiten mit Ampel und Streitpunkt), in `DIFF` neue Spalte „Woher kommt das?“, 6 Einträge „Stimmt das?“, 2 Quizfragen, 3 Begriffe, Zeitstrahl. Teil 4 darf jetzt mehrere Kapitel haben (GG, GL in index.html)
+
 ## Nächste Schritte (bei „weiter“ der Reihe nach)
 1. Teil 3 ausbauen: Bilal, Hamza, Musab ibn Umair, Mu'ta/Dschafar, Hunain und Tabuk, Abu Huraira, Thumama ibn Uthal (Bukhari 4372), Abu Dharr
 2. Kalifen-Kapitel (abu-bakr, umar, uthman, ali-kalif) weiter ausbauen
